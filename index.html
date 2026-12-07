@@ -1077,6 +1077,135 @@ html.dark .card.aihero{background:#262A3D!important}
 .sitem:hover>.sname em{opacity:0}
 .aihero .c-head .ic{display:grid!important;place-items:center;padding:0;line-height:1;flex:none}
 .aihero .c-head .ic svg{display:block;width:16px;height:16px;margin:0}
+
+/* ===== v9: 디자인 다듬기 (부드러운 면 · 알약 버튼 · 은은한 빛) ===== */
+:root{
+  --bg:#F4F4F6;--card:#FFFFFF;--sub-bg:#F0F0F3;--hover:#F3F3F6;
+  --line:rgba(17,17,26,.07);--line2:rgba(17,17,26,.045);
+  --blue:#4353E0;--blue-d:#3542C4;--blue-l:#EEF0FD;--blue-m:#C9CEF8;--blue-rgb:67,83,224;
+  --sh:0 1px 2px rgba(17,17,26,.04),0 10px 30px -14px rgba(17,17,26,.12);
+  --sh-h:0 2px 4px rgba(17,17,26,.05),0 18px 40px -16px rgba(17,17,26,.18);
+}
+html.dark{--bg:#141416;--card:#1C1C1F;--sub-bg:#26262A;--hover:#232327;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.045);--blue:#8A96FF;--blue-l:rgba(138,150,255,.13);--blue-m:rgba(138,150,255,.32);--blue-rgb:138,150,255;--sh:0 1px 2px rgba(0,0,0,.4);--sh-h:0 1px 2px rgba(0,0,0,.4),0 20px 40px -16px rgba(0,0,0,.6)}
+body{background:var(--bg);letter-spacing:-.012em}
+#main{background:radial-gradient(1200px 520px at 70% -180px,rgba(var(--blue-rgb),.07),transparent 70%),var(--bg)}
+.card{border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh);transition:box-shadow .25s var(--out),transform .25s var(--out)}
+.btn{border-radius:999px;padding:0 14px}
+.btn.sm{padding:0 13px}
+.chip{border-radius:999px;padding:3px 10px}
+.d-top h1{font-size:21px;font-weight:700;letter-spacing:-.035em}
+.c-head h3{letter-spacing:-.02em}
+.kpi:hover,.qcard:hover,.d-right .card:hover{box-shadow:var(--sh-h)}
+.k4 .kpi .v b{letter-spacing:-.04em}
+.qp{border-radius:999px}
+.seg2,.seg2 button{border-radius:999px}
+.side{background:transparent;border-right:1px solid var(--line)}
+html.dark .side{background:transparent}
+.snew{border-radius:12px}
+.si.on,.sitem.on .sname{box-shadow:var(--sh)}
+/* 홈: 인사말 뒤 은은한 빛 */
+.home2::before{content:'';position:absolute;left:50%;top:18%;width:780px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(var(--blue-rgb),.16),rgba(150,120,255,.08) 55%,transparent);filter:blur(10px);pointer-events:none;z-index:0}
+.hcol{position:relative;z-index:1}
+.hello{font-size:34px;font-weight:600;letter-spacing:-.045em}
+.hmk{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#8B6CFF);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(var(--blue-rgb),.6)}
+.hmk svg{width:24px;height:24px}
+.comp{border-radius:26px;box-shadow:0 1px 2px rgba(17,17,26,.04),0 24px 50px -24px rgba(17,17,26,.22);border-color:var(--line)}
+.comp:focus-within{box-shadow:0 0 0 4px rgba(var(--blue-rgb),.12),0 24px 50px -24px rgba(17,17,26,.25)}
+.hchip{border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+html.dark .hchip{background:rgba(255,255,255,.04)}
+.rcard{border-radius:20px;box-shadow:var(--sh);transition:transform .25s var(--out),box-shadow .25s var(--out)}
+.rcard:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+/* AI 요약 카드: 남색 빛이 도는 먹색 */
+.card.aihero{background:linear-gradient(135deg,#15161C 0%,#1D2140 100%)!important;box-shadow:0 20px 50px -24px rgba(30,40,120,.55)}
+.card.aihero::before{background:radial-gradient(closest-side,rgba(120,140,255,.42),rgba(120,140,255,0))}
+.card.aihero::after{content:'';position:absolute;left:-60px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(160,110,255,.22),transparent);pointer-events:none}
+.aihero li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.aihero .rpb{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.aihero .rpb:hover{background:rgba(255,255,255,.16)}
+.aihero .c-head .btn{height:32px}
+.qc-t{font-size:14.5px;font-weight:650;flex:none;letter-spacing:-.02em}
+/* 상태 칩 · 목표 */
+.stc{display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:filter .15s}
+.stc:hover{filter:brightness(.96)}
+.stc .live{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:livePulse 2s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(47,143,103,.45)}70%{box-shadow:0 0 0 6px rgba(47,143,103,0)}100%{box-shadow:0 0 0 0 rgba(47,143,103,0)}}
+.kgoal{display:inline-block;width:64px;height:6px;border-radius:6px;background:var(--sub-bg);margin-right:8px;vertical-align:middle;overflow:hidden}
+.kgoal i{display:block;height:100%;border-radius:6px;background:var(--blue);transition:width .6s var(--out)}
+.gs{display:flex;flex-direction:column;gap:4px}
+.gs-row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line2)}
+.gs-l{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:0}.gs-l>.i{color:var(--t3);margin-top:2px;flex:none}
+.gs-l b{display:block;font-size:14.5px;font-weight:650}.gs-l small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px}
+.gs-in{display:flex;align-items:center;gap:6px;background:var(--sub-bg);border-radius:12px;padding:0 12px;height:40px;flex:none}
+.gs-in input{border:0;outline:0;background:transparent;font-size:14px;font-weight:600;color:var(--t1);width:84px;text-align:right}
+.gs-in input[type=datetime-local]{width:196px;text-align:left}
+.gs-in span{font-size:13px;color:var(--t3)}
+.gs-prog{background:var(--sub-bg);border-radius:14px;padding:12px 14px;margin-top:10px}
+.gp-h{display:flex;justify-content:space-between;font-size:13px;color:var(--t3)}.gp-h b{color:var(--t1);font-weight:650}
+.gp-bar{height:8px;border-radius:8px;background:var(--card);margin-top:8px;overflow:hidden}.gp-bar i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.gs-note{font-size:12.5px;color:var(--t3);margin-top:10px;line-height:1.55}
+/* 문항 점검 */
+.ck-sum{display:flex;gap:14px;align-items:center;padding:4px 0 14px}
+.ck-ring{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ck-ring.ok{background:var(--green-l);color:var(--green)}.ck-ring.warn{background:var(--orange-l);color:var(--orange)}
+.ck-sum b{display:block;font-size:15.5px;font-weight:650}.ck-sum small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px}
+.ck-items{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding-right:2px}
+.ck-item{border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:opacity .3s,background .3s}
+.ck-item.fixd{opacity:.55;background:var(--sub-bg)}
+.ci-h{display:flex;align-items:center;gap:8px}
+.ci-no{font-size:12px;font-weight:700;color:var(--blue)}
+.ci-q{font-size:14px;font-weight:600;margin-top:8px}
+.ci-why{font-size:13px;color:var(--t2);margin-top:4px;line-height:1.55}
+.ci-fix{margin-top:10px;background:var(--blue-l);border-radius:12px;padding:10px 12px}
+.ci-fix small{display:block;font-size:11.5px;color:var(--blue);font-weight:600}.ci-fix b{font-size:13.5px;font-weight:600;color:var(--t1)}
+.ci-go{margin-top:10px}
+.ci-done{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--green)}
+/* 결과 보고서 */
+.rpw{background:var(--bg);display:flex;flex-direction:column}
+.rp-tools{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.rp-tools .sp{flex:1}
+.rp-st{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);font-weight:500}
+.rp-st.ok{color:var(--green)}.rp-st.warn{color:var(--orange)}
+.rp-scroll{flex:1;overflow:auto;padding:32px 20px 60px}
+.report{width:min(820px,100%);margin:0 auto;background:#fff;color:#17171C;border-radius:20px;box-shadow:var(--sh-h);padding:52px 56px;display:flex;flex-direction:column;gap:30px}
+.rp-brand{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#4353E0;background:#EEF0FD;border-radius:999px;padding:4px 10px}
+.rp-h h1{font-size:30px;font-weight:700;letter-spacing:-.045em;margin-top:14px}
+.rp-meta{font-size:13px;color:#8A8A93;margin-top:6px}
+.rp-lead{background:linear-gradient(135deg,#15161C,#1D2140);color:#fff;border-radius:18px;padding:24px 26px}
+.rp-k{font-size:12px;font-weight:600;color:#AEB8FF}
+.rp-lead h2{font-size:21px;font-weight:650;letter-spacing:-.03em;margin-top:6px;line-height:1.4}
+.rp-lead p{font-size:14px;color:rgba(255,255,255,.75);margin-top:8px;line-height:1.65}
+.rp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rp-kpi div{background:#F4F4F6;border-radius:14px;padding:14px 16px}
+.rp-kpi small{display:block;font-size:12px;color:#8A8A93}
+.rp-kpi b{font-size:24px;font-weight:700;letter-spacing:-.04em}.rp-kpi em{font-style:normal;font-size:13px;color:#55555E;margin-left:2px}
+.report h3{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.rp-find{counter-reset:f;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rp-find li{counter-increment:f;display:flex;gap:12px;font-size:14.5px;line-height:1.65;color:#2C2C33}
+.rp-find li::before{content:counter(f);flex:none;width:24px;height:24px;border-radius:8px;background:#EEF0FD;color:#4353E0;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.rp-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-q{border:1px solid #EBEBEF;border-radius:16px;padding:16px 18px;break-inside:avoid}
+.rq-h{display:flex;gap:8px;align-items:baseline}.rq-h span{font-size:12px;font-weight:700;color:#4353E0;flex:none}.rq-h b{font-size:14px;font-weight:650;line-height:1.45}
+.rp-q p{font-size:12.5px;color:#8A8A93;margin:4px 0 10px}
+.rq-b{display:flex;flex-direction:column;gap:6px}
+.rq-b div{display:grid;grid-template-columns:84px 1fr 38px;gap:8px;align-items:center;font-size:12.5px}
+.rq-b .rk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#55555E}
+.rq-b em{font-style:normal;font-weight:650;text-align:right}
+.rb{height:8px;border-radius:8px;background:#F0F0F3;overflow:hidden}.rb i{display:block;height:100%;border-radius:8px;background:#4353E0}
+.rp-act ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rp-act li{display:flex;gap:10px;align-items:flex-start;background:#F4F4F6;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
+.rp-act li .i{color:#2F8F67;flex:none;margin-top:3px}
+.rp-f{font-size:12px;color:#A0A0A8;border-top:1px solid #EBEBEF;padding-top:16px}
+@media print{
+  body.printing>*:not(.rpw){display:none!important}
+  body.printing .rpw{position:static;inset:auto;background:#fff;display:block}
+  body.printing .rp-tools{display:none}
+  body.printing .rp-scroll{overflow:visible;padding:0}
+  body.printing .report{box-shadow:none;border-radius:0;padding:0;width:100%}
+  body.printing .rp-lead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing .rp-kpi div,body.printing .rb i,body.printing .rp-act li,body.printing .rp-find li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:16mm}
+}
+@media (max-width:1000px){.report{padding:28px 22px}.rp-kpi{grid-template-columns:1fr 1fr}.rp-qs{grid-template-columns:1fr}.gs-in input[type=datetime-local]{width:150px}.hello{font-size:24px}.hmk{width:34px;height:34px}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -1594,7 +1723,7 @@ function renderEditor(){
   $('#stage').innerHTML='<div class="view ed"><section class="ed-l">'+
    '<div class="toolbar"><span class="save" id="saveI">저장됨</span><span style="flex:1"></span>'+
    '<button class="icon-btn" id="undoB" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button><button class="icon-btn" id="redoB" title="다시 하기 (Ctrl+Shift+Z)" aria-label="다시 하기">↷</button>'+
-   '<button class="btn sm" id="ePlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="eShare">'+ic('share',15)+'공유</button><button class="btn sm" id="toRes">결과 보기 ›</button></div>'+
+   '<button class="btn sm" id="eCheck">'+ic('shield',15)+'문항 점검</button><button class="btn sm" id="ePlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="eShare">'+ic('share',15)+'공유</button><button class="btn sm" id="toRes">결과 보기 ›</button></div>'+
    '<form class="aibar" id="aiF"><span class="spark">'+ic('spark',18)+'</span><input id="aiI" placeholder="주제를 적으면 AI가 문항을 만들어 드려요. 예) 학식 메뉴 선호도" autocomplete="off"><button class="btn sm pri" id="aiB">AI로 문항 만들기</button></form>'+
    '<div class="doc"><textarea class="t" id="sT" rows="1" placeholder="설문 제목">'+esc(s.title)+'</textarea>'+
    '<textarea class="d" id="sD" rows="1" placeholder="응답자에게 보여 줄 안내 문구 (선택)">'+esc(s.desc||'')+'</textarea>'+
@@ -1874,7 +2003,7 @@ function renderResults(update){
   const first=!update||!$('#dash');
   if(first){
     const dates=N?fmtDate(Math.min(...all.map(r=>r.at)))+' ~ '+fmtDate(Math.max(...all.map(r=>r.at))):'아직 응답 없음';
-    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+(N?'<span class="chip green">응답 받는 중</span>':'<span class="chip gray">작성 중</span>')+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="fbar" id="fbar"></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm" id="expB">'+ic('download',15)+'내보내기</button>':'')+'</div></div>';
+    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+stChip(s,N)+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="fbar" id="fbar"></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm" id="expB">'+ic('download',15)+'내보내기</button>':'')+'</div></div>';
     if(!N){
       h+='<div class="card up" style="flex:1"><div class="empty"><div class="ill">'+ic('inbox',26)+'</div><h4>아직 응답이 없어요</h4><p>응답 화면을 열어 직접 답해 보거나, 견본 응답으로 결과 화면을 먼저 볼 수 있어요.</p><div class="acts"><button class="btn" id="o2">견본 응답 30개 넣기</button><button class="btn pri" id="o1">응답 화면 열기</button></div></div></div></div>';
       $('#stage').innerHTML=h;
@@ -2075,7 +2204,7 @@ function localInsights(s,F){
 }
 function renderAI(s,F,anim){
   const card=$('#aiCard');const mine=state.aiText&&state.aiFor===s.id+JSON.stringify(state.filters);const items=mine?state.aiText:localInsights(s,F);
-  card.innerHTML='<div class="c-head"><span class="ic">'+ic('spark',16)+'</span><h3>한눈에 보는 요약</h3><span class="sp"></span><button class="btn sm soft" id="aiRe">'+(mine?'다시 정리하기':'AI로 정리하기')+'</button></div><ul id="aiUl">'+items.map((t,k)=>'<li class="'+(anim?'up':'')+'" style="animation-delay:'+(.4+k*.1)+'s"><i>'+(k+1)+'</i><span>'+t+'</span></li>').join('')+'</ul>'+
+  card.innerHTML='<div class="c-head"><span class="ic">'+ic('spark',16)+'</span><h3>한눈에 보는 요약</h3><span class="sp"></span><button class="btn sm rpb" id="rpB">'+ic('report',15)+'보고서 만들기</button><button class="btn sm soft" id="aiRe">'+(mine?'다시 정리하기':'AI로 정리하기')+'</button></div><ul id="aiUl">'+items.map((t,k)=>'<li class="'+(anim?'up':'')+'" style="animation-delay:'+(.4+k*.1)+'s"><i>'+(k+1)+'</i><span>'+t+'</span></li>').join('')+'</ul>'+
    '<div class="foot"><span>'+(mine?'Claude가 응답 숫자를 읽고 정리했어요':'응답 숫자로 바로 계산했어요')+'</span><span class="sp"></span>'+(mine?'<button class="icon-btn" data-fb="up" aria-label="도움이 됐어요" style="width:30px;height:30px">👍</button><button class="icon-btn" data-fb="down" aria-label="아쉬워요" style="width:30px;height:30px">👎</button>':'')+'</div>';
   $('#aiRe').onclick=()=>aiSummary(s);
   $$('[data-fb]',card).forEach(b=>b.onclick=()=>{b.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.4},{transform:'scale(1)'}],{duration:450,easing:E.spr});toast(b.dataset.fb==='up'?'좋게 봐 주셔서 고마워요':'의견 고마워요. 다시 정리해 볼게요')});
@@ -2519,13 +2648,13 @@ const isCloud=()=>!!(AUTH.sb&&AUTH.user);
 async function cloudPull(){
   if(!isCloud())return;
   const sb=AUTH.sb;
-  const {data:sv,error}=await sb.from('surveys').select('id,title,descr,qs,starts,created_at,updated_at').order('updated_at',{ascending:false});
+  const {data:sv,error}=await sb.from('surveys').select('id,title,descr,qs,starts,created_at,updated_at,open,goal,until').order('updated_at',{ascending:false});
   if(error){console.warn(error);return}
   const ids=sv.map(x=>x.id);cloudKnown=new Set(ids);
   let rs=[];if(ids.length){const {data}=await sb.from('responses').select('id,survey_id,at,dur,a').in('survey_id',ids).order('at');rs=data||[]}
   /* 이 기기에만 있던 설문(견본 제외)은 계정으로 올려요 */
   const localOnly=DB.surveys.filter(s=>!isDemo(s)&&!cloudKnown.has(s.id)&&(s.title.trim()||s.qs.length));
-  const merged=sv.map(x=>{const l=S(x.id);return {id:x.id,title:x.title,desc:x.descr,qs:x.qs||[],starts:Math.max(x.starts||0,l?l.starts||0:0),created:Date.parse(x.created_at),updated:Math.max(Date.parse(x.updated_at),l?l.updated:0),cloud:true,
+  const merged=sv.map(x=>{const l=S(x.id);return {id:x.id,title:x.title,desc:x.descr,qs:x.qs||[],starts:Math.max(x.starts||0,l?l.starts||0:0),created:Date.parse(x.created_at),updated:Math.max(Date.parse(x.updated_at),l?l.updated:0),cloud:true,closed:x.open===false,goal:x.goal||null,until:x.until?Date.parse(x.until):null,
     res:rs.filter(r=>r.survey_id===x.id).map(r=>({id:r.id,at:Date.parse(r.at),dur:r.dur,a:r.a||{}}))}});
   DB.surveys=[...merged,...localOnly.map(s=>({...s,cloud:true,_dirty:true})),...DB.surveys.filter(isDemo)];
   _persistLocal();cloudReady=true;
@@ -2538,7 +2667,7 @@ async function cloudPush(){
     const mine=DB.surveys.filter(s=>!isDemo(s)&&(s.title.trim()||s.qs.length));
     const dirty=mine.filter(s=>s._dirty||!cloudKnown.has(s.id));
     if(dirty.length){
-      const {error}=await AUTH.sb.from('surveys').upsert(dirty.map(s=>({id:s.id,title:s.title||'',descr:s.desc||'',qs:s.qs,updated_at:new Date(s.updated||Date.now()).toISOString()})));
+      const {error}=await AUTH.sb.from('surveys').upsert(dirty.map(s=>({id:s.id,title:s.title||'',descr:s.desc||'',qs:s.qs,updated_at:new Date(s.updated||Date.now()).toISOString(),open:!s.closed,goal:s.goal||null,until:s.until?new Date(s.until).toISOString():null})));
       if(!error)dirty.forEach(s=>{delete s._dirty;s.cloud=true;cloudKnown.add(s.id)});
       /* 이 기기에서 답한 응답 중 아직 서버에 없는 것 */
       for(const s of dirty){const loc=s.res.filter(r=>r._local);if(loc.length){const {error:e2}=await AUTH.sb.from('responses').insert(loc.map(r=>({id:r.id,survey_id:s.id,at:new Date(r.at).toISOString(),dur:r.dur,a:r.a})));if(!e2)loc.forEach(r=>delete r._local)}}
@@ -2736,8 +2865,7 @@ function dashBody(s){
       kpi(1,'끝까지 답한 비율 <span class="help" data-tip="응답 화면에서 ‘시작하기’를 누른 사람 중 제출까지 한 비율이에요">?</span>','<span id="k2" class="num">0</span><small>%</small>','','k2d')+
       kpi(2,rq?'평균 만족도':'문항 수','<span id="k3" class="num">0</span><small>'+(rq?'점':'개')+'</small>','','k3d')+
       kpi(3,'평균 응답 시간','<span id="k4" class="num">-</span>','','k4d')+'</div></div>'+
-    '<div class="d-main r2"><section class="card qcard up" style="animation-delay:.1s"><div class="qc-head"><div class="seg2" id="rmode"><button data-m="q" class="'+(m==='q'?'on':'')+'">문항별 결과</button><button data-m="x" class="'+(m==='x'?'on':'')+'">두 문항 비교</button></div>'+
-      '<div class="qpills" id="qpills"'+(m==='x'?' hidden':'')+'></div></div><div class="qc-body" id="qcBody">'+(m==='x'?'<div class="crossc" id="cross"></div>':'<div class="qview" id="qview"></div>')+'</div></section>'+
+    '<div class="d-main r2"><section class="card qcard up" style="animation-delay:.1s"><div class="qc-head"><span class="qc-t">문항별 결과</span><div class="qpills" id="qpills"></div></div><div class="qc-body" id="qcBody"><div class="qview" id="qview"></div></div></section>'+
     '<aside class="d-right"><div class="card trendc up" style="animation-delay:.16s"><div class="c-head"><h3>날짜별 응답</h3><span class="sp"></span><span class="chip gray">최근 14일</span></div><div class="trend" id="trend"></div></div>'+
       '<div class="card recent up" id="recent" style="animation-delay:.22s"></div></aside></div>';
 }
@@ -2806,6 +2934,174 @@ async function phoneSheet(s){
        $('#qrImg',sh).innerHTML='<img src="'+url+'" alt="응답 화면 QR 코드">'}
      catch(e){$('#qrImg',sh).innerHTML='<p class="qrerr">인터넷에 연결되지 않아 QR 코드를 만들지 못했어요. 링크를 복사해 휴대폰으로 보내 주세요.</p>'}}});
 }
+
+
+/* ========= v9 ① 목표 인원 · 마감 ========= */
+Object.assign(IC,{flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',report:'<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-2"/>',shield:'<path d="M12 3 5 6v5c0 4.4 3 8.2 7 9.5 4-1.3 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/>'});
+function rstate(s){
+  const n=s.res.length;
+  if(s.closed)return {open:false,why:'직접 마감했어요'};
+  if(s.goal&&n>=s.goal)return {open:false,why:'목표 '+s.goal+'명을 채웠어요'};
+  if(s.until&&Date.now()>s.until)return {open:false,why:'마감일이 지났어요'};
+  return {open:true};
+}
+function dday(t){const d=Math.ceil((new Date(new Date(t).toDateString())-new Date(new Date().toDateString()))/864e5);return d<=0?'오늘 마감':'D-'+d}
+function stChip(s,N){
+  const st=rstate(s);
+  if(!N&&!s.goal&&!s.until&&!s.closed)return '<button class="chip gray stc" id="stC">'+ic('flag',12)+'작성 중 · 목표 정하기</button>';
+  const extra=st.open?(s.until?' · '+dday(s.until):'')+(s.goal?' · '+N+'/'+s.goal+'명':''):'';
+  return '<button class="chip '+(st.open?'green':'gray')+' stc" id="stC" data-tip="눌러서 목표 인원·마감일 정하기">'+(st.open?'<i class="live"></i>응답 받는 중':ic('lock',12)+'응답 마감')+extra+'</button>';
+}
+function goalSheet(s){
+  const pad=n=>String(n).padStart(2,'0');
+  const toLocal=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+  const st=rstate(s);
+  sheet('응답 받기 설정','<div class="gs">'+
+    '<div class="gs-row"><div class="gs-l">'+ic('users',18)+'<div><b>목표 인원</b><small>이만큼 모이면 응답을 자동으로 마감해요</small></div></div><div class="gs-in"><input id="gGoal" type="number" min="1" max="100000" inputmode="numeric" placeholder="없음" value="'+(s.goal||'')+'"><span>명</span></div></div>'+
+    '<div class="gs-row"><div class="gs-l">'+ic('calendar',18)+'<div><b>마감일</b><small>이 시간이 지나면 응답을 자동으로 마감해요</small></div></div><div class="gs-in"><input id="gUntil" type="datetime-local" value="'+(s.until?toLocal(s.until):'')+'"></div></div>'+
+    '<div class="gs-row"><div class="gs-l">'+ic('lock',18)+'<div><b>응답 받기</b><small>'+(st.open?'지금 응답을 받고 있어요':esc(st.why))+'</small></div></div><button class="sw'+(s.closed?'':' on')+'" id="gOpen" role="switch" aria-checked="'+!s.closed+'" aria-label="응답 받기"></button></div>'+
+    (s.goal?'<div class="gs-prog"><div class="gp-h"><span>목표까지</span><b>'+s.res.length+' / '+s.goal+'명</b></div><div class="gp-bar"><i style="width:'+Math.min(100,s.res.length/s.goal*100).toFixed(1)+'%"></i></div></div>':'')+
+    '<p class="gs-note">'+(isCloud()?'공유한 링크에도 바로 적용돼요. 마감되면 링크를 연 사람에게 ‘응답이 마감됐어요’가 보여요.':'Google로 로그인하면 공유한 링크에서도 자동으로 마감돼요.')+'</p></div>',
+   {foot:'<button class="btn" data-x style="flex:1">닫기</button><button class="btn pri" id="gSave" style="flex:2">저장하기</button>',onMount:(sh,close)=>{
+     $('#gOpen',sh).onclick=e=>{const b=e.currentTarget;b.classList.toggle('on');b.setAttribute('aria-checked',b.classList.contains('on'))};
+     $('#gSave',sh).onclick=()=>{
+       const g=parseInt($('#gGoal',sh).value,10),u=$('#gUntil',sh).value;
+       s.goal=g>0?Math.min(100000,g):null;s.until=u?new Date(u).getTime():null;s.closed=!$('#gOpen',sh).classList.contains('on');
+       s.updated=Date.now();s._dirty=true;persist();close();renderResults();renderSide();
+       const st2=rstate(s);toast(st2.open?'응답 받기 설정을 저장했어요':'응답을 마감했어요')}}});
+}
+document.addEventListener('click',e=>{if(e.target.closest('#stC')){const s=S(state.sid);if(s)goalSheet(s)}});
+/* 목표를 채우는 순간 알려 줘요 */
+function goalWatch(s){const o=rstate(s).open;if(s._wasOpen===true&&!o&&s.goal&&s.res.length>=s.goal)toast('목표 '+s.goal+'명을 채워서 응답을 마감했어요');s._wasOpen=o}
+const _openRespond9=openRespond;
+openRespond=function(id){const s=S(id);if(s&&!rstate(s).open)toast('응답이 마감된 설문이에요 · 미리보기로 열어요');return _openRespond9(id)};
+
+/* ========= v9 ② AI 결과 보고서 ========= */
+const plain=h=>String(h||'').replace(/<[^>]+>/g,'');
+function reportStats(s){
+  const F=s.res,N=F.length,rq=s.qs.find(q=>q.type==='rating');
+  const rv=rq?F.map(r=>r.a[rq.id]).filter(v=>v!=null):[];
+  const qs=s.qs.map((q,i)=>{const [c,n]=countBy(F,q);let top=[];
+    if(hasOpts(q.type))top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>({k,p:n?v/n*100:0,v}));
+    else if(q.type==='rating')top=[5,4,3,2,1].map(k=>({k:k+'점',p:n?(c[k]||0)/n*100:0,v:c[k]||0}));
+    else if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const g={추천:0,중립:0,비추천:0};v.forEach(x=>g[npsGroup(x)]++);top=['추천','중립','비추천'].map(k=>({k,p:v.length?g[k]/v.length*100:0,v:g[k]}))}
+    else{const ths=themesFor(q,s);const t={};let m=0;F.forEach(r=>{if(r.a[q.id]){m++;themeOf(r.a[q.id],ths).forEach(x=>t[x]=(t[x]||0)+1)}});top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>({k,p:m?v/m*100:0,v}))}
+    return {i:i+1,q,n,sum:plain(qSummary(q,F,s)),top}});
+  return {N,avg:rv.length?avg(rv):null,comp:s.starts?Math.min(100,Math.round(N/s.starts*100)):100,dur:N?fmtDur(avg(F.map(r=>r.dur))):'-',
+    from:N?fmtDate(Math.min(...F.map(r=>r.at))):'',to:N?fmtDate(Math.max(...F.map(r=>r.at))):'',qs};
+}
+function localReport(s,st){
+  const ins=localInsights(s,s.res).map(plain);
+  const acts=[];const rq=s.qs.find(q=>q.type==='rating'),sq=s.qs.find(q=>q.type==='single');
+  if(rq&&sq){const g=sq.opts.map(o=>{const rr=s.res.filter(r=>r.a[sq.id]===o&&r.a[rq.id]!=null);return {o,n:rr.length,av:avg(rr.map(r=>r.a[rq.id]))}}).filter(x=>x.n>=4).sort((a,b)=>a.av-b.av);if(g[0])acts.push('만족도가 가장 낮은 ‘'+g[0].o+'’ 응답자 몇 명을 따로 만나 이유를 들어 보세요.')}
+  const tq=s.qs.find(q=>q.type==='long'||q.type==='short');if(tq){const t=st.qs.find(x=>x.q===tq);if(t&&t.top[0])acts.push('자유 의견에서 가장 많이 나온 ‘'+t.top[0].k+'’ 문제부터 먼저 다뤄 보세요.')}
+  if(st.comp<90)acts.push('끝까지 답한 비율이 '+st.comp+'%예요. 문항 수를 줄이면 이탈을 줄일 수 있어요.');
+  acts.push('한 달 뒤 같은 설문을 다시 돌려 바뀐 점을 비교해 보세요.');
+  return {headline:(st.avg!=null?'평균 만족도 '+st.avg.toFixed(1)+'점, ':'')+'응답 '+st.N+'명의 결과를 정리했어요',summary:'응답자의 '+st.comp+'%가 끝까지 답했고, 한 사람이 답하는 데 평균 '+st.dur+' 걸렸어요.',findings:ins.slice(0,3),actions:acts.slice(0,3),ai:false};
+}
+async function openReport(s){
+  if(!s||!s.res.length)return toast('응답이 모이면 보고서를 만들 수 있어요');
+  const st=reportStats(s);
+  const w=document.createElement('div');w.className='full rpw';
+  w.innerHTML='<div class="rp-tools"><span class="rp-st" id="rpSt"><span class="dots"><i></i><i></i><i></i></span>AI가 보고서를 쓰고 있어요</span><span class="sp"></span><button class="btn sm" id="rpAI" hidden>'+ic('spark',15)+'AI로 다시 쓰기</button><button class="btn sm pri" id="rpPdf">'+ic('download',15)+'PDF로 저장</button><button class="btn sm" id="rpX">'+ic('x',15)+'닫기</button></div><div class="rp-scroll"><article class="report" id="rpDoc"></article></div>';
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  const close=()=>{w.remove();document.body.style.overflow='';document.removeEventListener('keydown',k)};
+  const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+  $('#rpX',w).onclick=close;
+  $('#rpPdf',w).onclick=()=>{document.body.classList.add('printing');const t=document.title;document.title=(s.title||'설문')+' 결과 보고서';setTimeout(()=>{print();document.title=t},60)};
+  const draw=(R,anim)=>{$('#rpDoc',w).innerHTML=reportHTML(s,st,R);if(anim)$$('#rpDoc .rp-sec',w).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*70,easing:E.out,fill:'both'}))};
+  draw(localReport(s,st),true);
+  const run=async()=>{
+    const tag=$('#rpSt',w);tag.innerHTML='<span class="dots"><i></i><i></i><i></i></span>AI가 보고서를 쓰고 있어요';tag.className='rp-st';$('#rpAI',w).hidden=true;
+    let R=null;
+    try{const brief={title:s.title,n:st.N,period:st.from+' ~ '+st.to,completion:st.comp,avgRating:st.avg,questions:st.qs.map(x=>({no:x.i,q:x.q.title,type:x.q.type,summary:x.sum,top:x.top.map(t=>t.k+' '+Math.round(t.p)+'%')})),
+        cross:localInsights(s,s.res).map(plain)};
+      const t=await askClaude('너는 설문 결과로 한 장짜리 보고서를 쓰는 데이터 분석가야. 한국어 해요체, 숫자를 근거로, 쉽고 짧게. 반드시 JSON만 출력한다.',
+        '아래 설문 집계로 보고서를 써 줘. 형식: {"headline":"35자 안쪽 한 줄 결론","summary":"2문장 요약","findings":["발견 1(숫자 포함, 60자 안팎)","발견 2","발견 3"],"actions":["다음에 할 일 1","2","3"]}\n'+JSON.stringify(brief),1400);
+      const j=parseJSON(t);if(j&&j.headline&&Array.isArray(j.findings))R={headline:String(j.headline),summary:String(j.summary||''),findings:j.findings.map(String).slice(0,3),actions:(j.actions||[]).map(String).slice(0,3),ai:true};
+    }catch(e){}
+    if(!document.body.contains(w))return;
+    if(R){draw(R,true);tag.innerHTML=ic('check',14)+'Claude가 응답 '+st.N+'개를 읽고 썼어요';tag.className='rp-st ok'}
+    else{tag.innerHTML=window.AIERR==='login'?'Google로 로그인하면 AI가 써 줘요 · 지금은 숫자로 계산한 보고서예요':window.AIERR==='limit'?'오늘 AI 사용 횟수를 다 썼어요 · 숫자로 계산한 보고서예요':'AI에 연결하지 못해 숫자로 계산한 보고서를 보여 드려요';tag.className='rp-st warn'}
+    $('#rpAI',w).hidden=false;
+  };
+  $('#rpAI',w).onclick=run;run();
+}
+function reportHTML(s,st,R){
+  const bar=(p,on)=>'<span class="rb"><i style="width:'+Math.max(1.5,p).toFixed(1)+'%'+(on?'':';opacity:.38')+'"></i></span>';
+  return '<header class="rp-sec rp-h"><div class="rp-brand">'+ic('askly',14,2.2)+'Askly 결과 보고서</div><h1>'+esc(s.title||'제목 없는 설문')+'</h1><p class="rp-meta">'+esc(st.from+' ~ '+st.to)+' · 응답 '+st.N+'명 · 문항 '+s.qs.length+'개 · '+fmtDate(Date.now())+' 작성</p></header>'+
+   '<section class="rp-sec rp-lead"><span class="rp-k">'+(R.ai?'AI 결론':'한 줄 결론')+'</span><h2>'+esc(R.headline)+'</h2>'+(R.summary?'<p>'+esc(R.summary)+'</p>':'')+'</section>'+
+   '<section class="rp-sec rp-kpi"><div><small>응답 수</small><b>'+st.N+'<em>명</em></b></div><div><small>끝까지 답한 비율</small><b>'+st.comp+'<em>%</em></b></div><div><small>평균 만족도</small><b>'+(st.avg!=null?st.avg.toFixed(1):'-')+'<em>'+(st.avg!=null?'점':'')+'</em></b></div><div><small>평균 응답 시간</small><b>'+esc(st.dur)+'</b></div></section>'+
+   '<section class="rp-sec"><h3>핵심 발견</h3><ol class="rp-find">'+R.findings.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ol></section>'+
+   '<section class="rp-sec"><h3>문항별 결과</h3><div class="rp-qs">'+st.qs.map(x=>'<div class="rp-q"><div class="rq-h"><span>Q'+x.i+'</span><b>'+esc(x.q.title||'(제목 없음)')+'</b></div><p>'+esc(x.sum)+'</p>'+
+      (x.top.length?'<div class="rq-b">'+x.top.map((t,j)=>'<div><span class="rk">'+esc(String(t.k))+'</span>'+bar(t.p,j===0)+'<em>'+Math.round(t.p)+'%</em></div>').join('')+'</div>':'')+'</div>').join('')+'</div></section>'+
+   '<section class="rp-sec rp-act"><h3>다음에 할 일</h3><ul>'+R.actions.map(a=>'<li>'+ic('check',14)+'<span>'+esc(a)+'</span></li>').join('')+'</ul></section>'+
+   '<footer class="rp-sec rp-f">Askly · '+(R.ai?'Claude가 응답 숫자를 읽고 쓴 보고서예요. 중요한 결정 전에는 원자료를 함께 확인해 주세요.':'응답 숫자로 바로 계산한 보고서예요.')+'</footer>';
+}
+addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+document.addEventListener('click',e=>{if(e.target.closest('#rpB'))openReport(S(state.sid))});
+
+/* ========= v9 ③ AI 문항 점검 ========= */
+const LEAD=['훌륭한','좋은','만족스러운','편리한','유익한','최고의','멋진','정말','매우','너무','당연히','역시'];
+function checkQs(s){
+  const out=[];
+  s.qs.forEach((q,i)=>{const t=(q.title||'').trim(),no=i+1;
+    if(!t){out.push({no,qi:i,kind:'빈 문항',level:'red',why:'문항 제목이 비어 있어요. 응답 화면에서 빠져요.'});return}
+    const lw=LEAD.filter(w=>new RegExp('(^|\\s)'+w+'(\\s|$)').test(t));
+    if(lw.length&&q.type!=='long'&&q.type!=='short'){const fix=lw.reduce((a,w)=>a.replace(new RegExp('(^|\\s)'+w+'\\s'),'$1'),t).replace(/\s{2,}/g,' ').trim();
+      out.push({no,qi:i,kind:'유도 질문',level:'orange',why:'‘'+lw.join('’, ‘')+'’ 같은 말은 응답을 한쪽으로 이끌어요.',fix,act:'title'})}
+    if(/( 및 | 그리고 |[가-힣](와|과) [가-힣]+(에|을|를|이|가) )/.test(t)&&q.type!=='long'&&q.type!=='short')
+      out.push({no,qi:i,kind:'두 가지를 한 번에',level:'orange',why:'한 문항에 두 가지를 묻고 있어요. 한쪽만 만족한 사람은 답하기 어려워요.',act:'split'});
+    if(/(않|없)(나요|습니까|는지|았나요|었나요)/.test(t))out.push({no,qi:i,kind:'부정문',level:'gray',why:'‘~지 않나요?’ 같은 물음은 헷갈리기 쉬워요. 긍정문으로 바꿔 보세요.'});
+    if(/(이름|성함|전화|연락처|학번|이메일|주소|주민)/.test(t))out.push({no,qi:i,kind:'개인정보',level:'red',why:'개인정보를 묻고 있어요. 꼭 필요한지 확인하고, 필수가 아니게 두는 편이 좋아요.',act:q.req?'optional':null});
+    if(t.length>50)out.push({no,qi:i,kind:'긴 문항',level:'gray',why:'문항이 '+t.length+'자예요. 40자 안쪽이면 휴대폰에서도 한눈에 읽혀요.'});
+    if(hasOpts(q.type)){const o=(q.opts||[]).map(x=>String(x).trim()).filter(Boolean);
+      if(o.length<2)out.push({no,qi:i,kind:'보기 부족',level:'red',why:'보기가 '+o.length+'개예요. 두 개 이상 있어야 고를 수 있어요.'});
+      if(new Set(o).size<o.length)out.push({no,qi:i,kind:'겹치는 보기',level:'orange',why:'같은 보기가 두 번 들어 있어요.',act:'dedupe'});
+      if(o.length>=4&&!o.some(x=>/기타|없음|해당 없/.test(x)))out.push({no,qi:i,kind:'‘기타’ 없음',level:'gray',why:'보기에 맞는 답이 없는 사람을 위해 ‘기타’를 두면 좋아요.',act:'etc'})}
+  });
+  if(s.qs.length>15)out.push({no:0,kind:'문항 수',level:'orange',why:'문항이 '+s.qs.length+'개예요. 많을수록 끝까지 답하는 사람이 줄어요.'});
+  return out;
+}
+const ACT_LABEL={title:'이렇게 고치기',split:'두 문항으로 나누기',optional:'필수 아니게 바꾸기',dedupe:'겹친 보기 지우기',etc:'‘기타’ 넣기',ai:'이렇게 고치기'};
+function applyFix(s,it){
+  const q=s.qs[it.qi];if(!q)return;
+  if(it.act==='title'||it.act==='ai')q.title=it.fix;
+  else if(it.act==='split'){const c=JSON.parse(JSON.stringify(q));c.id=uid();s.qs.splice(it.qi+1,0,c);toast('두 문항으로 나눴어요. 각각 한 가지만 묻도록 고쳐 주세요')}
+  else if(it.act==='optional')q.req=false;
+  else if(it.act==='dedupe')q.opts=[...new Set(q.opts.map(x=>String(x).trim()))];
+  else if(it.act==='etc')q.opts=[...q.opts,'기타'];
+  s.updated=Date.now();s._dirty=true;persist();if(state.view==='edit')renderEditor();
+}
+function checkSheet(s){
+  if(!s||!s.qs.length)return toast('먼저 문항을 하나 이상 만들어 주세요');
+  let items=checkQs(s),aiOn=false;
+  const body=()=>{
+    const head='<div class="ck-sum"><span class="ck-ring '+(items.length?'warn':'ok')+'">'+ic(items.length?'shield':'check',20)+'</span><div><b>'+(items.length?'고쳐 볼 곳이 '+items.length+'군데 있어요':'문제를 찾지 못했어요')+'</b><small>'+(aiOn?'Claude가 문항 '+s.qs.length+'개를 읽고 찾았어요':'유도 질문 · 두 가지를 한 번에 묻기 · 개인정보 · 보기 문제를 살펴봤어요')+'</small></div></div>';
+    return head+'<div class="ck-items">'+items.map((it,k)=>'<div class="ck-item" data-k="'+k+'"><div class="ci-h"><span class="ci-no">'+(it.no?'Q'+it.no:'전체')+'</span><span class="chip '+(it.level||'gray')+'">'+esc(it.kind)+'</span></div>'+
+      (it.no?'<p class="ci-q">'+esc(s.qs[it.qi]?s.qs[it.qi].title:'')+'</p>':'')+'<p class="ci-why">'+esc(it.why)+'</p>'+
+      (it.fix?'<div class="ci-fix"><small>이렇게 바꿔 보세요</small><b>'+esc(it.fix)+'</b></div>':'')+
+      (it.act?'<button class="btn sm ci-go" data-k="'+k+'">'+ACT_LABEL[it.act]+'</button>':'')+'</div>').join('')+'</div>';
+  };
+  sheet('문항 점검',body(),{foot:'<button class="btn" data-x style="flex:1">닫기</button><button class="btn pri" id="ckAI" style="flex:2">'+ic('spark',15)+'AI로 더 꼼꼼히 보기</button>',onMount:(sh,close)=>{
+    const host=$('.sb',sh);
+    const bind=()=>$$('.ci-go',sh).forEach(b=>b.onclick=()=>{const it=items[+b.dataset.k];applyFix(s,it);const card=b.closest('.ck-item');card.classList.add('fixd');b.outerHTML='<span class="ci-done">'+ic('check',14)+'고쳤어요</span>'});
+    bind();
+    $('#ckAI',sh).onclick=async e=>{const btn=e.currentTarget;btn.classList.add('loading');btn.disabled=true;
+      try{const t=await askClaude('너는 설문 문항을 검토하는 조사 방법론 전문가야. 한국어로 짧고 쉽게. 반드시 JSON만 출력한다.',
+          '아래 문항들에서 유도 질문, 한 문항에 두 가지 묻기, 모호한 표현, 보기 문제, 개인정보를 찾아 줘. 문제없는 문항은 빼. 형식: {"items":[{"no":문항번호,"kind":"문제 이름(8자 안쪽)","why":"이유 한 문장","fix":"고친 문항 제목(없으면 빈 문자열)"}]}\n'+JSON.stringify(s.qs.map((q,i)=>({no:i+1,type:q.type,title:q.title,opts:q.opts||undefined}))),1400);
+        const j=parseJSON(t);const arr=(j&&j.items||[]).filter(x=>x&&x.no>=1&&x.no<=s.qs.length);
+        items=arr.map(x=>({no:+x.no,qi:+x.no-1,kind:String(x.kind||'고칠 점'),level:'orange',why:String(x.why||''),fix:x.fix?String(x.fix):'',act:x.fix?'ai':null}));aiOn=true;
+        host.innerHTML=body();bind();toast(items.length?'AI가 '+items.length+'군데를 찾았어요':'AI도 문제를 찾지 못했어요')}
+      catch(err){toast(window.AIERR==='login'?'Google로 로그인하면 AI가 점검해 줘요':window.AIERR==='limit'?'오늘 AI 사용 횟수를 다 썼어요':'AI에 연결하지 못했어요. 기본 점검 결과를 보여 드려요')}
+      btn.classList.remove('loading');btn.disabled=false}}});
+}
+document.addEventListener('click',e=>{if(e.target.closest('#eCheck'))checkSheet(S(state.sid))});
+
+const _rr9=renderResults;
+renderResults=function(u){_rr9(u);const s=S(state.sid);if(!s||state.view!=='results')return;goalWatch(s);
+  const c=$('#stC');if(c){const t=document.createElement('div');t.innerHTML=stChip(s,s.res.length);if(c.outerHTML!==t.innerHTML)c.replaceWith(t.firstChild)}
+  const d=$('#k1d');if(d&&s.goal&&!state.filters.length){const p=Math.min(100,s.res.length/s.goal*100);d.innerHTML='<span class="kgoal"><i style="width:'+p.toFixed(1)+'%"></i></span>목표 '+s.goal+'명 중 '+Math.round(p)+'%'}};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
