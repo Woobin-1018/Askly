@@ -2835,7 +2835,6 @@ function openAcct(anchor){
    (u?'<div class="async"><i></i>설문이 Google 계정에 저장되고 있어요</div>'
      :'<button class="aglog" id="aLogin">'+GLOGO+'<span>Google로 로그인</span></button><p class="anote">로그인하면 설문이 계정에 저장되고, 다른 기기에서도 이어서 볼 수 있어요</p>')+
    '<div class="arow"><span class="al">'+ic(dark?'moon':'sun',16)+'화면 모드</span><div class="aseg" id="aSeg"><button data-m="light" class="'+(dark?'':'on')+'">밝게</button><button data-m="dark" class="'+(dark?'on':'')+'">어둡게</button></div></div>'+
-   '<button class="aitem" id="aReset">'+ic('refresh',16)+'<span>견본 데이터로 되돌리기</span></button>'+
    (u?'<button class="aitem" id="aOut">'+ic('logout',16)+'<span>로그아웃</span></button>':'')+
    '<div class="afoot">Askly 1.0 · AI 데이터자동화 기말과제 · 조우빈</div>';
   const r=anchor.getBoundingClientRect();
@@ -2845,7 +2844,6 @@ function openAcct(anchor){
   const li=$('#aLogin',m);if(li)li.onclick=()=>{closeMenu();AUTH.login()};
   const lo=$('#aOut',m);if(lo)lo.onclick=()=>{closeMenu();AUTH.logout()};
   $$('#aSeg button',m).forEach(b=>b.onclick=()=>{const want=b.dataset.m==='dark';if(want!==document.documentElement.classList.contains('dark')){toggleTheme();openAcct($('#sAcct'))}});
-  $('#aReset',m).onclick=()=>{closeMenu();popup({title:'견본 데이터로 되돌릴까요?',desc:'지금까지 만든 설문과 응답이 모두 지워져요.',ok:'되돌리기',cancel:'닫기',danger:true,onOk:()=>{DB={surveys:[makeDemo(),makeDemo2()],seen:{}};persist();go('home');toast('견본 데이터로 되돌렸어요')}})};
 }
 
 addEventListener('resize',()=>{if(innerWidth<=1000&&isMini()){document.body.classList.remove('smini');renderSide()}});
