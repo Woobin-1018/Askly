@@ -1970,7 +1970,7 @@ Object.assign(IC,{askly:'<path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.
 const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>';
 
 /* ========= Google 로그인 (Supabase) ========= */
-const CFG={url:'https://qdjdcaaftpznzvjhmmgt.supabase.co',key:'sb_publishable_B2RknsbS_zQEJsVvjORkoQ_tod7UKrm',web:'https://woobin-1018.github.io/Askly/'};
+const CFG={url:'https://xcixnpvpbavvldklqynf.supabase.co',key:'sb_publishable_fIyGL4O7ABjGQJaFPaolAA_WJ0VPtCo',web:'https://woobin-1018.github.io/Askly/'};
 const AUTH={sb:null,user:null,online:location.protocol.startsWith('http'),
   async init(){
     if(!this.online)return;
@@ -2273,6 +2273,125 @@ askClaude=async function(system,prompt,max){
   }
   throw new Error('ticket');
 };
+
+/* ========= Askly 전용 서버 연결 (웹 주소판) ========= */
+/* 설문은 로그인한 사람 계정에 저장하고, 공유 링크로 들어온 응답은 서버에 모아 실시간으로 결과에 쌓아요 */
+const REST=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.key,'content-type':'application/json',...(opt.headers||{})}});
+const rid=()=>(crypto.randomUUID?crypto.randomUUID():'r'+uid()+uid());
+let cloudKnown=new Set(),cloudTm=null,cloudBusy=false,rtChan=null,cloudReady=false;
+const isDemo=s=>!!s.demo||/^demo\d/.test(s.id);
+const isCloud=()=>!!(AUTH.sb&&AUTH.user);
+
+async function cloudPull(){
+  if(!isCloud())return;
+  const sb=AUTH.sb;
+  const {data:sv,error}=await sb.from('surveys').select('id,title,descr,qs,starts,created_at,updated_at').order('updated_at',{ascending:false});
+  if(error){console.warn(error);return}
+  const ids=sv.map(x=>x.id);cloudKnown=new Set(ids);
+  let rs=[];if(ids.length){const {data}=await sb.from('responses').select('id,survey_id,at,dur,a').in('survey_id',ids).order('at');rs=data||[]}
+  /* 이 기기에만 있던 설문(견본 제외)은 계정으로 올려요 */
+  const localOnly=DB.surveys.filter(s=>!isDemo(s)&&!cloudKnown.has(s.id)&&(s.title.trim()||s.qs.length));
+  const merged=sv.map(x=>{const l=S(x.id);return {id:x.id,title:x.title,desc:x.descr,qs:x.qs||[],starts:Math.max(x.starts||0,l?l.starts||0:0),created:Date.parse(x.created_at),updated:Math.max(Date.parse(x.updated_at),l?l.updated:0),cloud:true,
+    res:rs.filter(r=>r.survey_id===x.id).map(r=>({id:r.id,at:Date.parse(r.at),dur:r.dur,a:r.a||{}}))}});
+  DB.surveys=[...merged,...localOnly.map(s=>({...s,cloud:true,_dirty:true})),...DB.surveys.filter(isDemo)];
+  _persistLocal();cloudReady=true;
+  if(localOnly.length)await cloudPush();
+  render();cloudLive();
+}
+async function cloudPush(){
+  if(!isCloud()||cloudBusy||!cloudReady)return;cloudBusy=true;
+  try{
+    const mine=DB.surveys.filter(s=>!isDemo(s)&&(s.title.trim()||s.qs.length));
+    const dirty=mine.filter(s=>s._dirty||!cloudKnown.has(s.id));
+    if(dirty.length){
+      const {error}=await AUTH.sb.from('surveys').upsert(dirty.map(s=>({id:s.id,title:s.title||'',descr:s.desc||'',qs:s.qs,updated_at:new Date(s.updated||Date.now()).toISOString()})));
+      if(!error)dirty.forEach(s=>{delete s._dirty;s.cloud=true;cloudKnown.add(s.id)});
+      /* 이 기기에서 답한 응답 중 아직 서버에 없는 것 */
+      for(const s of dirty){const loc=s.res.filter(r=>r._local);if(loc.length){const {error:e2}=await AUTH.sb.from('responses').insert(loc.map(r=>({id:r.id,survey_id:s.id,at:new Date(r.at).toISOString(),dur:r.dur,a:r.a})));if(!e2)loc.forEach(r=>delete r._local)}}
+    }
+    const gone=[...cloudKnown].filter(id=>!mine.some(s=>s.id===id));
+    if(gone.length){const {error}=await AUTH.sb.from('surveys').delete().in('id',gone);if(!error)gone.forEach(id=>cloudKnown.delete(id))}
+    _persistLocal();
+  }catch(e){console.warn(e)}finally{cloudBusy=false}
+}
+function cloudLive(){
+  if(!isCloud()||rtChan)return;
+  rtChan=AUTH.sb.channel('askly-responses').on('postgres_changes',{event:'INSERT',schema:'public',table:'responses'},p=>{
+    const r=p.new,s=S(r.survey_id);if(!s||s.res.some(x=>x.id===r.id))return;
+    s.res.push({id:r.id,at:Date.parse(r.at),dur:r.dur,a:r.a||{}});s.updated=Date.now();_persistLocal();renderSide();
+    toast('‘'+shortQ(s.title)+'’에 새 응답이 들어왔어요');
+    if(state.view==='results'&&state.sid===s.id)renderResults(true);
+    else if(state.view==='home')drawRecent2();
+  }).subscribe();
+}
+const _persistLocal=persist;
+persist=function(){_persistLocal();if(isCloud()&&cloudReady){DB.surveys.forEach(s=>{if(!isDemo(s)&&state.sid===s.id)s._dirty=true});clearTimeout(cloudTm);cloudTm=setTimeout(cloudPush,900)}};
+/* 로그인·로그아웃할 때 */
+if(AUTH.online){const _set2=AUTH.set.bind(AUTH);AUTH.set=function(u){const was=this.user&&this.user.id;_set2(u);
+  if(this.user&&this.user.id!==was)cloudPull();
+  if(!this.user&&was){cloudKnown=new Set();cloudReady=false;if(rtChan){AUTH.sb.removeChannel(rtChan);rtChan=null}DB.surveys=DB.surveys.filter(isDemo);_persistLocal();render()}}}
+
+/* AI: 웹 주소판은 Askly 서버의 askly-ai를 불러요 */
+askClaude=async function(system,prompt,max){
+  window.AIERR='';
+  if(CL.code)return _askClaude(system,prompt,max);
+  if(!isCloud()){window.AIERR='login';throw new Error('login')}
+  const {data}=await AUTH.sb.auth.getSession();const jwt=data.session&&data.session.access_token;
+  const r=await fetch(CFG.url+'/functions/v1/askly-ai',{method:'POST',headers:{authorization:'Bearer '+jwt,apikey:CFG.key,'content-type':'application/json'},body:JSON.stringify({system,prompt,max_tokens:max})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){window.AIERR='login';throw new Error('login')}
+  if(r.status===429){window.AIERR='limit';throw new Error(j.error||'limit')}
+  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  return j.text||'';
+};
+
+/* 응답 화면: 서버 설문이면 응답을 서버로 보내요 */
+openRespond=function(id){
+  const s=S(id);if(!s||!s.qs.filter(q=>q.title.trim()).length)return toast('먼저 문항을 하나 이상 만들어 주세요');
+  const w=document.createElement('div');w.className='full';
+  w.innerHTML='<button class="btn sm rs-x" id="rsX">✕ 나가기</button><div id="rsH" style="height:100%"></div>';document.body.appendChild(w);document.body.style.overflow='hidden';
+  const close=()=>{w.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc_);render()};
+  const esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);$('#rsX',w).onclick=close;
+  const c=mountRespond($('#rsH',w),s,{onDone:r=>{r.id=rid();if(isCloud()&&cloudKnown.has(s.id)){REST('responses',{method:'POST',headers:{prefer:'return=minimal'},body:JSON.stringify({id:r.id,survey_id:s.id,dur:r.dur,a:r.a})}).catch(()=>{})}else r._local=true;
+      s.res.push(r);s.updated=Date.now();_persistLocal();renderSide()},onResults:()=>{close();go('results',s.id)}});
+  setTimeout(()=>c.focus(),50);
+};
+
+/* 공유: 로그인하면 짧은 서버 링크, 아니면 이 기기용 링크 */
+const _shareSheet=shareSheet;
+shareSheet=async function(s){
+  if(!isCloud()){
+    if(AUTH.sb){return sheet('응답 링크를 보내 주세요','<div class="memo" style="margin-top:0">Google로 로그인하면 짧은 링크가 만들어지고, 여러 사람의 응답이 내 결과 화면에 <b>실시간으로</b> 모여요. 로그인하지 않으면 응답이 링크를 연 그 브라우저에만 남아요.</div>',
+      {foot:'<button class="btn" id="shOld" style="flex:1">이 기기 링크로 보내기</button><button class="btn pri" id="shIn" style="flex:2">'+GLOGO+'Google로 로그인</button>',onMount:(sh,close)=>{$('#shIn',sh).onclick=()=>AUTH.login();$('#shOld',sh).onclick=()=>{close();_shareSheet(s)}}})}
+    return _shareSheet(s);
+  }
+  if(!s.qs.filter(q=>q.title.trim()).length)return toast('먼저 문항을 하나 이상 만들어 주세요');
+  s._dirty=true;cloudReady=true;await cloudPush();
+  if(!cloudKnown.has(s.id))return toast('서버에 저장하지 못했어요. 잠시 뒤 다시 해 주세요');
+  const link=CFG.web+'?s='+encodeURIComponent(s.id);
+  sheet('응답 링크를 보내 주세요','<p style="color:var(--t3);margin-bottom:12px">이 링크를 받은 사람은 로그인 없이 바로 답할 수 있어요. 들어온 응답은 결과 화면에 실시간으로 쌓여요.</p><div class="copy"><input readonly value="'+esc(link)+'" aria-label="응답 링크"><button class="btn sm pri" id="cp">링크 복사하기</button></div>',
+   {foot:'<button class="btn" data-x style="flex:1">닫기</button><a class="btn pri" href="'+esc(link)+'" target="_blank" rel="noopener" style="flex:2">새 창에서 응답 화면 열기</a>',onMount:sh=>{
+     $('#cp',sh).onclick=async()=>{try{await navigator.clipboard.writeText(link)}catch(_){ $('input',sh).select();document.execCommand('copy')}toast('링크를 복사했어요')}}});
+};
+
+/* 링크로 들어온 사람: 설문만 보여 주고 응답을 서버로 보내요 */
+async function visitorOpen(id){
+  document.body.classList.add('visitor');
+  const w=document.createElement('div');w.className='full';w.innerHTML='<div id="rsH" style="height:100%;display:grid;place-items:center"><span class="dots"><i></i><i></i><i></i></span></div>';document.body.appendChild(w);
+  let sv=null;
+  try{const r=await REST('rpc/get_survey',{method:'POST',body:JSON.stringify({p_id:id})});const j=await r.json();sv=Array.isArray(j)?j[0]:null}catch(e){}
+  if(!sv){$('#rsH',w).innerHTML='<div class="empty"><div class="ill">'+ic('search',26)+'</div><h4>설문을 찾지 못했어요</h4><p>링크가 바뀌었거나 응답을 더 받지 않는 설문이에요.</p><div class="acts"><a class="btn pri" href="'+esc(CFG.web)+'">Askly 둘러보기</a></div></div>';return}
+  const s={id:sv.id,title:sv.title,desc:sv.descr,qs:sv.qs||[],res:[]};
+  let started=false;
+  const c=mountRespond($('#rsH',w),s,{onDone:r=>{REST('responses',{method:'POST',headers:{prefer:'return=minimal'},body:JSON.stringify({id:rid(),survey_id:s.id,dur:r.dur,a:r.a})}).then(x=>{if(!x.ok)toast('응답을 보내지 못했어요. 인터넷 연결을 확인해 주세요')}).catch(()=>toast('응답을 보내지 못했어요. 인터넷 연결을 확인해 주세요'))}});
+  $('#rsH',w).addEventListener('click',e=>{if(!started&&e.target.closest('#go')){started=true;REST('rpc/bump_start',{method:'POST',body:JSON.stringify({p_id:s.id})}).catch(()=>{})}},true);
+  /* 다 끝나면 '한 번 더'와 함께 Askly 소개를 보여 줘요 */
+  new MutationObserver(()=>{const d=$('.done',w);if(d&&!$('#vMake',d)){d.insertAdjacentHTML('beforeend','<p style="margin-top:22px;font-size:13px;color:var(--t3)">나도 설문을 만들고 싶다면 <a id="vMake" href="'+esc(CFG.web)+'" style="color:var(--blue);font-weight:600">Askly로 만들기 ›</a></p>');const a=$('#again',d);if(a)a.remove()}}).observe(w,{childList:true,subtree:true});
+  setTimeout(()=>c.focus(),50);
+}
+(function(){const p=new URLSearchParams(location.search).get('s');if(p&&AUTH.online)visitorOpen(p)})();
+
+document.head.insertAdjacentHTML('beforeend','<style>.visitor .sopen,.visitor .side{display:none!important}</style>');
 
 AUTH.init();
 
