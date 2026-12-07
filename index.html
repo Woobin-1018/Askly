@@ -1070,6 +1070,13 @@ html.dark .card.aihero{background:#262A3D!important}
 .qcard .tsplit .hb{padding:11px 8px}
 .qcard .quotes{gap:8px}
 @media (max-width:1000px){.k4 .kpi .v svg{display:none}}
+.sitem{position:relative}
+.smore{position:absolute;right:5px;top:5px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--t3);opacity:0;transition:opacity .12s,background .12s}
+.sitem:hover .smore,.smore:focus-visible{opacity:1}
+.smore:hover{background:var(--sub-bg);color:var(--t1)}
+.sitem:hover>.sname em{opacity:0}
+.aihero .c-head .ic{display:grid!important;place-items:center;padding:0;line-height:1;flex:none}
+.aihero .c-head .ic svg{display:block;width:16px;height:16px;margin:0}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -2671,7 +2678,7 @@ function renderSide(){
    '<button class="si" id="sBell"'+T('알림')+'>'+ic('bell',18)+'<span class="lb">알림</span>'+(n?'<em class="bdg">'+(n>99?'99+':n)+'</em>':'')+'</button></nav>'+
    '<div class="sgh"><span class="lb">내 설문</span><em class="lb">'+list.length+'</em><button class="sadd" id="sAdd" aria-label="새 설문" data-tip="새 설문">'+ic('plus',14,2.2)+'</button></div>'+
    '<div class="slist">'+(list.length?list.map(s=>{const on=s.id===cur;
-      return '<div class="sitem'+(on?' on':'')+'" data-id="'+s.id+'"><button class="sname"'+T(esc(s.title||'제목 없는 설문')+' · 응답 '+s.res.length+'개')+'><span class="dot tint-'+tintOf(s.title)+'">'+esc((s.title||'설').trim().charAt(0))+'</span><span class="tt lb">'+esc(s.title||'제목 없는 설문')+'</span><em class="lb">'+s.res.length+'</em></button>'+
+      return '<div class="sitem'+(on?' on':'')+'" data-id="'+s.id+'"><button class="sname"'+T(esc(s.title||'제목 없는 설문')+' · 응답 '+s.res.length+'개')+'><span class="dot tint-'+tintOf(s.title)+'">'+esc((s.title||'설').trim().charAt(0))+'</span><span class="tt lb">'+esc(s.title||'제목 없는 설문')+'</span><em class="lb">'+s.res.length+'</em></button>'+(mini?'':'<button class="smore" aria-label="설문 메뉴"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>')+
       (on&&!mini?'<div class="ssubs">'+sub('edit','만들기','edit')+sub('chart','결과','results')+'<button class="ssub" data-act="play">'+ic('play',14)+'<span>응답 화면 열기</span></button></div>':'')+'</div>'}).join(''):'<p class="sempty lb">아직 만든 설문이 없어요</p>')+'</div>'+
    '<div class="sfoot"><button class="acct" id="sAcct"'+T(AUTH.user?esc(AUTH.user.name):'게스트 · Google로 로그인')+'>'+ava+
      '<span class="acn lb"><b>'+(AUTH.user?esc(AUTH.user.name):'게스트')+'</b><small>'+(AUTH.user?esc(AUTH.user.email):'Google로 로그인')+'</small></span><span class="lb chv">'+ic('chevDown',15)+'</span></button></div>';
@@ -2681,7 +2688,11 @@ function renderSide(){
   $('#sBell').onclick=e=>{e.stopPropagation();if(openMenuEl&&openMenuEl.classList.contains('notif')){closeMenu();return}openBell(e.currentTarget)};
   $$('.sitem',side).forEach(el=>{const s=S(el.dataset.id);
     $('.sname',el).onclick=()=>go(s.res.length?'results':'edit',s.id);
-    $$('.ssub',el).forEach(b=>b.onclick=()=>b.dataset.act?openRespond(s.id):go(b.dataset.v,s.id))});
+    $$('.ssub',el).forEach(b=>b.onclick=()=>b.dataset.act?openRespond(s.id):go(b.dataset.v,s.id));
+    const mo=$('.smore',el);if(mo)mo.onclick=e=>{e.stopPropagation();menu(mo,[
+      {ic:'edit',t:'문항 고치기',fn:()=>go('edit',s.id)},{ic:'chart',t:'결과 보기',fn:()=>go('results',s.id)},{ic:'play',t:'응답 화면 열기',fn:()=>openRespond(s.id)},
+      {ic:'copy',t:'복제하기',fn:()=>{const c=JSON.parse(JSON.stringify(s));c.id=uid();c.title=(s.title||'제목 없는 설문')+' (복사본)';c.res=[];c.starts=0;c.updated=Date.now();c.demo=false;DB.surveys.push(c);persist();renderSide();if(state.view==='home')drawRecent2();toast('설문을 복제했어요')}},
+      '-',{ic:'trash',t:'삭제하기',danger:true,fn:()=>askDel(s)}])}});
   $('#sAcct').onclick=e=>{e.stopPropagation();if(openMenuEl&&openMenuEl.classList.contains('acm')){closeMenu();return}openAcct(e.currentTarget)};
 }
 
@@ -2709,6 +2720,11 @@ function openAcct(anchor){
 }
 
 addEventListener('resize',()=>{if(innerWidth<=1000&&isMini()){document.body.classList.remove('smini');renderSide()}});
+
+function askDel(s){
+  popup({title:'이 설문을 삭제할까요?',desc:'‘'+(s.title||'제목 없는 설문')+'’의 문항과 응답 '+s.res.length+'개가 함께 지워져요. 삭제한 뒤 아래 알림에서 되돌릴 수 있어요.',ok:'삭제하기',cancel:'닫기',danger:true,onOk:()=>{
+    const here=state.view!=='home'&&state.sid===s.id;delSurvey(s);if(here)go('home')}});
+}
 
 
 /* ========= v8: 결과 화면 새 구성 ========= */
