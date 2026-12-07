@@ -503,7 +503,7 @@ html:not(.dark) .xsel select{background-color:#F2F4F6}
 .pag button:hover{background:var(--sub-bg)}.pag button.on{background:var(--blue-l);color:var(--blue)}
 
 /* 폰처럼 좁은 화면에서는 무대를 풀고 스크롤로 */
-@media (max-width:760px){
+@media (max-width:1000px){
   #main{height:auto;overflow:visible}.stage{position:static;width:auto;height:auto;transform:none!important}
   .view{height:auto}.gnb{padding:0 14px;gap:10px}.crumb{display:none}#gnbActs .btn:first-child{padding:0 10px}
   .home,.ed{grid-template-columns:1fr;padding:8px 14px 30px}.hero{padding:20px 4px}.hero h1{font-size:32px}.how{grid-template-columns:1fr}.mylist{min-height:420px}
@@ -791,7 +791,7 @@ html.dark .ai{background:linear-gradient(155deg,#23283A 0%,#272334 100%)!importa
 .save{font-size:13px;font-weight:500}
 .type-btn{font-size:12px;font-weight:600}
 
-@media (max-width:760px){
+@media (max-width:1000px){
   .side{transform:translateX(-100%);box-shadow:var(--sh2)}
   body.sopen-m .side{transform:none}
   #main{margin-left:0!important;height:auto}
@@ -830,6 +830,8 @@ html.dark .ai{background:linear-gradient(155deg,#23283A 0%,#272334 100%)!importa
 .gf-st.err .dot{border-color:var(--red)}
 .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue-m);border-top-color:var(--blue);animation:spin .9s linear infinite;display:block}
 a.btn{text-decoration:none}
+@media (max-width:1000px){.hello{font-size:22px;gap:10px}.hello .hmk svg{width:24px;height:24px}.chint{display:none}.comp{padding:14px 12px 10px 16px}}
+@media (min-width:640px) and (max-width:1000px){.rcards{grid-template-columns:repeat(3,1fr)}}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -1950,7 +1952,7 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(
 /* ========= 한 화면 무대 맞추기 ========= */
 function fit(){
   const st=$('#stage'),m=$('#main');if(!st)return;
-  if(innerWidth<=760){st.style.transform='';return}
+  if(innerWidth<=1000){st.style.transform='';return}
   const W=m.clientWidth,H=m.clientHeight,k=Math.min(W/1364,H/836);
   st.style.transform='translate('+Math.max(0,(W-1364*k)/2)+'px,0) scale('+k+')';
 }
@@ -1968,7 +1970,7 @@ Object.assign(IC,{askly:'<path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.
 const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>';
 
 /* ========= Google 로그인 (Supabase) ========= */
-const CFG={url:'https://qdjdcaaftpznzvjhmmgt.supabase.co',key:'sb_publishable_B2RknsbS_zQEJsVvjORkoQ_tod7UKrm',web:'https://woobin-1018.github.io/askly/'};
+const CFG={url:'https://qdjdcaaftpznzvjhmmgt.supabase.co',key:'sb_publishable_B2RknsbS_zQEJsVvjORkoQ_tod7UKrm',web:'https://woobin-1018.github.io/Askly/'};
 const AUTH={sb:null,user:null,online:location.protocol.startsWith('http'),
   async init(){
     if(!this.online)return;
@@ -2117,7 +2119,7 @@ function delSurvey(s,el){
 /* ========= 화면 맞추기: 넓으면 그대로 채우고, 작으면 살짝 줄여 한 화면에 ========= */
 function fit(){
   const st=$('#stage'),m=$('#main');if(!st)return;
-  if(innerWidth<=760){st.style.cssText='';return}
+  if(innerWidth<=1000){st.style.cssText='';return}
   const W=m.clientWidth,H=m.clientHeight,k=Math.min(1,W/1180,H/880);
   st.style.width=(W/k)+'px';st.style.height=(H/k)+'px';st.style.transform='scale('+k+')';
 }
@@ -2130,8 +2132,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
   if(e.target.closest('#dPlay,#ePlay'))openRespond(state.sid);
   if(e.target.closest('#dShare,#eShare'))shareSheet(S(state.sid));
-  if(e.target.closest('#sopen')){if(innerWidth<=760)document.body.classList.toggle('sopen-m');else{document.body.classList.remove('sclosed');setTimeout(()=>{fit();if(state.view==='results')renderResults(true)},320)}}
-  else if(innerWidth<=760&&document.body.classList.contains('sopen-m')&&!e.target.closest('#side'))document.body.classList.remove('sopen-m');
+  if(e.target.closest('#sopen')){if(innerWidth<=1000)document.body.classList.toggle('sopen-m');else{document.body.classList.remove('sclosed');setTimeout(()=>{fit();if(state.view==='results')renderResults(true)},320)}}
+  else if(innerWidth<=1000&&document.body.classList.contains('sopen-m')&&!e.target.closest('#side'))document.body.classList.remove('sopen-m');
 });
 
 /* ========= 문항 개수: 원하는 만큼 ========= */

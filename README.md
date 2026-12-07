@@ -2,7 +2,7 @@
 
 AI survey builder — describe a topic, get the questions, collect answers one at a time, and explore results in linked charts.
 
-**Live:** https://woobin-1018.github.io/askly/
+**Live:** https://woobin-1018.github.io/Askly/
 
 - 주제를 적으면 AI가 문항 초안을 만들어요 (문항 개수 자유)
 - 한 문항씩 넘기며 답하는 응답 화면
