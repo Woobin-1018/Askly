@@ -1206,6 +1206,114 @@ html.dark .hchip{background:rgba(255,255,255,.04)}
   @page{margin:16mm}
 }
 @media (max-width:1000px){.report{padding:28px 22px}.rp-kpi{grid-template-columns:1fr 1fr}.rp-qs{grid-template-columns:1fr}.gs-in input[type=datetime-local]{width:150px}.hello{font-size:24px}.hmk{width:34px;height:34px}}
+
+/* ===== v10: 리포트형 · 장식 없이 (흰 종이 + 회색 + 파랑 하나) ===== */
+:root{--blue:#1F5ED8;--blue-d:#174BB0;--blue-l:#EAF1FD;--blue-m:#BCD0F5;--blue-rgb:31,94,216;--bar:#D5D7DC;--ink2:#1A1A1A;
+  --bg:#F5F5F4;--card:#FFFFFF;--sub-bg:#F1F1EF;--hover:#F4F4F2;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.06);
+  --sh:none;--sh-h:none}
+html.dark{--blue:#7EA6FF;--blue-l:rgba(126,166,255,.12);--blue-m:rgba(126,166,255,.3);--blue-rgb:126,166,255;--bar:#3A3A3E;--ink2:#EDEDEB;--bg:#161616;--card:#1D1D1D;--sub-bg:#262626;--hover:#232323;--sh:none;--sh-h:none}
+#main{background:var(--bg)}
+.card{box-shadow:none;border-radius:14px}
+.kpi:hover,.qcard:hover,.d-right .card:hover,.rcard:hover{box-shadow:none;transform:none}
+.btn{border-radius:9px}.chip{border-radius:6px}
+.si.on,.sitem.on .sname{box-shadow:none}
+/* 홈: 빛·그라데이션 빼기 */
+.home2::before{display:none}
+.hmk{width:auto;height:auto;background:none;box-shadow:none;color:var(--t1)}
+.hmk svg{width:28px;height:28px}
+.hello{font-weight:600;letter-spacing:-.04em}
+.comp{box-shadow:none;border-radius:18px;border:1px solid rgba(0,0,0,.14)}
+html.dark .comp{border-color:rgba(255,255,255,.14)}
+.comp:focus-within{box-shadow:none;border-color:var(--t1)}
+.hchip{background:var(--card);backdrop-filter:none;border-radius:999px}
+.rcard{box-shadow:none}
+.stc .live{animation:none;box-shadow:none}
+
+/* 결과: 한 장의 리포트 */
+.rpage{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rside{border-right:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:0;min-height:0;overflow:auto;scrollbar-width:thin}
+.rs-sec{padding:18px 0;border-bottom:1px solid var(--line2)}
+.rs-sec:first-child{padding-top:0}
+.rs-k{display:flex;align-items:baseline;gap:8px;font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.02em;margin-bottom:10px}
+.rs-k span{font-weight:500;color:var(--t4)}
+/* 핵심 결론 (AI 요약을 종이 위 글로) */
+.aiplain .c-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.aiplain .c-head .ic{display:none}
+.aiplain .c-head h3{font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.02em;margin-right:auto}
+.aiplain .c-head .sp{display:none}
+.aiplain .c-head .btn{height:28px;padding:0 10px;font-size:12px;border-radius:7px;background:var(--card);border:1px solid var(--line);color:var(--t1)}
+.aiplain .c-head .btn:hover{background:var(--hover)}
+.aiplain .c-head .btn svg{display:none}
+.aiplain ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.aiplain li{display:flex;gap:10px;font-size:14px;line-height:1.65;color:var(--t1);font-weight:500}
+.aiplain li i{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--blue);width:14px;margin-top:2px}
+.aiplain li b{font-weight:700;color:var(--t1);box-shadow:inset 0 -6px 0 var(--blue-l)}
+.aiplain .foot{display:flex;align-items:center;gap:4px;margin-top:12px;font-size:11.5px;color:var(--t4)}
+.aiplain .foot .sp{flex:1}
+.aiplain .foot .icon-btn{width:26px!important;height:26px!important;font-size:12px}
+/* 숫자 */
+.rs-kpi{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.rk{padding:12px 0}
+.rk:nth-child(odd){padding-right:14px;border-right:1px solid var(--line2)}.rk:nth-child(even){padding-left:16px}
+.rk:nth-child(-n+2){border-bottom:1px solid var(--line2)}
+.rk small{display:block;font-size:12px;color:var(--t3);font-weight:500}
+.rk>b{display:block;font-size:26px;font-weight:700;letter-spacing:-.04em;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--t1)}
+.rk>b em{font-style:normal;font-size:13px;font-weight:600;color:var(--t3);margin-left:2px}
+.rk p{font-size:11.5px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk p .up{color:var(--blue);font-weight:650}.rk p .down{color:var(--red);font-weight:650}
+.rs-trend .trend{height:118px}
+.rs-trend .trend .ln{stroke:var(--t1)}
+.rs-trend .trend .ar{fill:rgba(0,0,0,.04)}
+html.dark .rs-trend .trend .ar{fill:rgba(255,255,255,.05)}
+.rs-link{margin-top:auto;padding-top:16px;text-align:left;font-size:13px;font-weight:600;color:var(--blue)}
+.rs-link:hover{text-decoration:underline}
+/* 오른쪽: 문항 하나를 기사처럼 */
+.rmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.rq-top{display:flex;align-items:center;gap:6px;padding:14px 26px;border-bottom:1px solid var(--line2)}
+.rq-nav{display:flex;flex-wrap:wrap;gap:4px}
+.rq-nav button{position:relative;min-width:30px;height:30px;padding:0 6px;border-radius:7px;font-size:13px;font-weight:600;color:var(--t3);font-variant-numeric:tabular-nums}
+.rq-nav button:hover{background:var(--hover);color:var(--t1)}
+.rq-nav button.on{background:var(--t1);color:var(--card)}
+.rq-nav button.f::after{content:'';position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.rq-arrow{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--t2)}
+.rq-arrow:hover:not(:disabled){background:var(--hover)}.rq-arrow:disabled{opacity:.3}
+.rq-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:30px 40px 22px;overflow:auto}
+.rq-eye{font-size:12px;font-weight:600;color:var(--blue)}
+.rq-head h2{font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1.32;margin-top:8px;color:var(--t1);max-width:760px}
+.rq-q{font-size:14px;color:var(--t3);margin-top:8px}
+.rq-chart{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:22px 0 10px}
+.rq-chart.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.rq-rows{display:flex;flex-direction:column;gap:4px}
+.rq-row{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;align-items:center;gap:16px;padding:9px 10px;margin:0 -10px;border-radius:8px;text-align:left;transition:background .12s}
+.rq-row:hover{background:var(--hover)}
+.rl{font-size:14px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl small{display:block;font-size:11.5px;font-weight:500;color:var(--t3)}
+.rt{position:relative;height:24px}
+.rt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--bar);transition:width .7s cubic-bezier(.22,1,.36,1),background .2s}
+.rq-row.top .rt i,.rq-row.on .rt i{background:var(--blue)}
+.rt u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--t1);border-radius:1px;transform:translateX(-1px)}
+.rv{display:flex;align-items:baseline;gap:6px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.rv b{font-size:15px;font-weight:700;color:var(--t1)}.rv small{font-size:12px;color:var(--t3)}
+.rq-row.on{background:var(--blue-l)}
+.rq-quotes blockquote{margin:0 0 12px;padding:2px 0 2px 14px;border-left:2px solid var(--t1);font-size:14px;line-height:1.6;color:var(--t1)}
+.rq-quotes blockquote small{display:block;font-size:11.5px;color:var(--t3);margin-top:2px}
+.rq-empty{font-size:13px;color:var(--t3)}
+.rq-foot{font-size:11.5px;color:var(--t4);padding-top:12px;border-top:1px solid var(--line2)}
+@media (max-width:1000px){
+  .rpage{display:flex;flex-direction:column}.rside{border-right:0;border-bottom:1px solid var(--line)}
+  .rq-body{padding:22px 18px}.rq-head h2{font-size:21px}.rq-row{grid-template-columns:96px minmax(0,1fr) 70px;gap:10px}
+  .rq-chart.split{grid-template-columns:1fr}
+}
+.rs-kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rk{min-width:0}
+.rq-chart{justify-content:flex-start;padding-top:28px}
+.rq-rows{flex:1;min-height:0;gap:2px}
+.rq-chart.split .rq-rows{height:100%}
+.rq-row{flex:1 1 0;max-height:80px;min-height:46px}
+.rq-rows:has(.rq-row:nth-child(3):last-child) .rq-row{max-height:110px}
+.rt{height:46%;min-height:20px;max-height:36px}
+.rq-chart.split{align-items:stretch}
+.rq-quotes{display:flex;flex-direction:column;justify-content:center}
+.rk p b{font-weight:650;color:var(--blue)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -2041,7 +2149,7 @@ function renderResults(update){
   if($('#trend'))drawTrend(s,F);
   if($('#cross'))drawCross(s,F);
   if(!state.aiBusy)renderAI(s,F,first);
-  drawRecent(s,F,first);
+  if($('#recent'))drawRecent(s,F,first);
 }
 function kpi(i,l,v,extra,did){const K=[['users','blue'],['check','green'],['star','orange'],['clock','purple']][i];return '<div class="card kpi up" style="animation-delay:'+(i*.06)+'s"><div class="l"><span class="tile sm tint-'+K[1]+'">'+ic(K[0],15)+'</span>'+l+'</div><div class="v"><b>'+v+'</b>'+extra+'</div><div class="d" id="'+did+'"></div></div>'}
 
@@ -2204,7 +2312,7 @@ function localInsights(s,F){
 }
 function renderAI(s,F,anim){
   const card=$('#aiCard');const mine=state.aiText&&state.aiFor===s.id+JSON.stringify(state.filters);const items=mine?state.aiText:localInsights(s,F);
-  card.innerHTML='<div class="c-head"><span class="ic">'+ic('spark',16)+'</span><h3>한눈에 보는 요약</h3><span class="sp"></span><button class="btn sm rpb" id="rpB">'+ic('report',15)+'보고서 만들기</button><button class="btn sm soft" id="aiRe">'+(mine?'다시 정리하기':'AI로 정리하기')+'</button></div><ul id="aiUl">'+items.map((t,k)=>'<li class="'+(anim?'up':'')+'" style="animation-delay:'+(.4+k*.1)+'s"><i>'+(k+1)+'</i><span>'+t+'</span></li>').join('')+'</ul>'+
+  card.innerHTML='<div class="c-head"><span class="ic">'+ic('spark',16)+'</span><h3>핵심 결론</h3><span class="sp"></span><button class="btn sm rpb" id="rpB">'+ic('report',15)+'보고서 만들기</button><button class="btn sm soft" id="aiRe">'+(mine?'다시 정리하기':'AI로 정리하기')+'</button></div><ul id="aiUl">'+items.map((t,k)=>'<li class="'+(anim?'up':'')+'" style="animation-delay:'+(.4+k*.1)+'s"><i>'+(k+1)+'</i><span>'+t+'</span></li>').join('')+'</ul>'+
    '<div class="foot"><span>'+(mine?'Claude가 응답 숫자를 읽고 정리했어요':'응답 숫자로 바로 계산했어요')+'</span><span class="sp"></span>'+(mine?'<button class="icon-btn" data-fb="up" aria-label="도움이 됐어요" style="width:30px;height:30px">👍</button><button class="icon-btn" data-fb="down" aria-label="아쉬워요" style="width:30px;height:30px">👎</button>':'')+'</div>';
   $('#aiRe').onclick=()=>aiSummary(s);
   $$('[data-fb]',card).forEach(b=>b.onclick=()=>{b.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.4},{transform:'scale(1)'}],{duration:450,easing:E.spr});toast(b.dataset.fb==='up'?'좋게 봐 주셔서 고마워요':'의견 고마워요. 다시 정리해 볼게요')});
@@ -3100,6 +3208,65 @@ const _rr9=renderResults;
 renderResults=function(u){_rr9(u);const s=S(state.sid);if(!s||state.view!=='results')return;goalWatch(s);
   const c=$('#stC');if(c){const t=document.createElement('div');t.innerHTML=stChip(s,s.res.length);if(c.outerHTML!==t.innerHTML)c.replaceWith(t.firstChild)}
   const d=$('#k1d');if(d&&s.goal&&!state.filters.length){const p=Math.min(100,s.res.length/s.goal*100);d.innerHTML='<span class="kgoal"><i style="width:'+p.toFixed(1)+'%"></i></span>목표 '+s.goal+'명 중 '+Math.round(p)+'%'}};
+
+
+/* ========= v10: 리포트형 결과 화면 (Pew · Qualtrics 참고) ========= */
+function dashBody(s){
+  const rq=s.qs.find(q=>q.type==='rating');
+  const k=(id,l,unit,help)=>'<div class="rk"><small>'+l+(help?' <span class="help" data-tip="'+help+'">?</span>':'')+'</small><b><span id="'+id+'" class="num">0</span><em>'+unit+'</em></b><p id="'+id+'d"></p></div>';
+  return '<div class="rpage up"><aside class="rside">'+
+     '<section class="rs-sec"><div id="aiCard" class="aiplain"></div></section>'+
+     '<section class="rs-sec rs-kpi">'+k('k1','응답 수','명')+k('k2','끝까지 답한 비율','%','응답 화면에서 ‘시작하기’를 누른 사람 중 제출까지 한 비율이에요')+k('k3',rq?'평균 만족도':'문항 수',rq?'점':'개')+'<div class="rk"><small>평균 응답 시간</small><b><span id="k4" class="num">-</span></b><p id="k4d"></p></div></section>'+
+     '<section class="rs-sec rs-trend"><div class="rs-k">날짜별 응답<span>최근 14일</span></div><div class="trend" id="trend"></div></section>'+
+     '<button class="rs-link" id="rsAll">응답 '+s.res.length+'개 모두 보기 →</button>'+
+   '</aside><section class="rmain" id="rq"></section></div>';
+}
+function takeaway(q,F,s){
+  const [c,n]=countBy(F,q);if(!n)return '이 조건에 맞는 답이 없어요';
+  if(hasOpts(q.type)){const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];const p=Math.round(t[1]/n*100);
+    return q.type==='multi'?'가장 많이 고른 건 ‘'+t[0]+'’'+jo(t[0],'이가')+'에요 · '+p+'%':'‘'+t[0]+'’'+jo(t[0],'을를')+' 고른 사람이 '+p+'%로 가장 많아요'}
+  if(q.type==='rating'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);return '평균 '+avg(v).toFixed(1)+'점 · '+Math.round(v.filter(x=>x>=4).length/v.length*100)+'%가 4점 이상을 줬어요'}
+  if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const a=v.filter(x=>x>=9).length,b=v.filter(x=>x<=6).length,sc=Math.round((a-b)/v.length*100);
+    return '추천 점수 '+(sc>0?'+':'')+sc+' · '+(sc>=0?'추천하겠다는 사람이 조금 더 많아요':'추천하지 않겠다는 사람이 더 많아요')}
+  const ths=themesFor(q,s);const t={};let m=0;F.forEach(r=>{if(r.a[q.id]){m++;themeOf(r.a[q.id],ths).forEach(x=>t[x]=(t[x]||0)+1)}});
+  const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];return top?'‘'+top[0]+'’ 이야기가 가장 많았어요 · '+Math.round(top[1]/m*100)+'%':m+'명이 의견을 남겼어요';
+}
+function rqRows(q,s,F,all){
+  let rows=[];const [cF,nF]=countBy(F,q),[cA,nA]=countBy(all,q);
+  if(hasOpts(q.type))rows=q.opts.map(o=>({k:o,v:o,c:cF[o]||0,p:nF?(cF[o]||0)/nF*100:0,pa:nA?(cA[o]||0)/nA*100:0})).sort((a,b)=>b.c-a.c);
+  else if(q.type==='rating')rows=[5,4,3,2,1].map(n=>({k:n+'점',v:n,c:cF[n]||0,p:nF?(cF[n]||0)/nF*100:0,pa:nA?(cA[n]||0)/nA*100:0}));
+  else if(q.type==='nps'){const g=(arr)=>{const o={추천:0,중립:0,비추천:0};let n=0;arr.forEach(r=>{const x=r.a[q.id];if(x!=null){n++;o[npsGroup(x)]++}});return [o,n]};const [gF,n1]=g(F),[gA,n2]=g(all);
+    rows=[['추천','9~10점'],['중립','7~8점'],['비추천','0~6점']].map(([k,d])=>({k,d,v:'g:'+k,c:gF[k],p:n1?gF[k]/n1*100:0,pa:n2?gA[k]/n2*100:0}))}
+  else{const ths=themesFor(q,s);const tF={},tA={};let mF=0,mA=0;F.forEach(r=>{if(r.a[q.id]){mF++;themeOf(r.a[q.id],ths).forEach(x=>tF[x]=(tF[x]||0)+1)}});all.forEach(r=>{if(r.a[q.id]){mA++;themeOf(r.a[q.id],ths).forEach(x=>tA[x]=(tA[x]||0)+1)}});
+    rows=Object.keys(tA).map(k=>({k,v:k,c:tF[k]||0,p:mF?(tF[k]||0)/mF*100:0,pa:mA?tA[k]/mA*100:0})).sort((a,b)=>b.c-a.c).slice(0,6)}
+  const rq=s.qs.find(x=>x.type==='rating');
+  if(rq&&q.type==='single'&&q!==rq)rows.forEach(r=>{const v=F.filter(x=>x.a[q.id]===r.v&&x.a[rq.id]!=null).map(x=>x.a[rq.id]);if(v.length>=3)r.d='만족도 '+avg(v).toFixed(1)+'점'});
+  return rows;
+}
+function drawRQ(s,F,anim){
+  const box=$('#rq');if(!box)return;const all=s.res;
+  if(!state.qsel||!s.qs.find(q=>q.id===state.qsel))state.qsel=s.qs[0]&&s.qs[0].id;
+  const q=s.qs.find(x=>x.id===state.qsel),qi=s.qs.indexOf(q);const [,nF]=countBy(F,q);
+  const rows=rqRows(q,s,F,all);const mx=Math.max(1,...rows.map(r=>r.p));const top=rows.length?Math.max(...rows.map(r=>r.c)):0;const filt=state.filters.length>0;
+  const isText=q.type==='long'||q.type==='short';
+  const quotes=isText?F.filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at).slice(0,5):[];
+  box.innerHTML='<div class="rq-top"><div class="rq-nav" role="tablist" aria-label="문항">'+s.qs.map((x,i)=>'<button class="'+(x.id===q.id?'on':'')+(state.filters.some(f=>f.qid===x.id)?' f':'')+'" data-id="'+x.id+'" data-tip="'+esc(x.title||'(제목 없음)')+'">'+(i+1)+'</button>').join('')+'</div><span class="sp"></span>'+
+      '<button class="rq-arrow" id="rqP" aria-label="이전 문항"'+(qi?'':' disabled')+'>'+ic('left',16)+'</button><button class="rq-arrow" id="rqN" aria-label="다음 문항"'+(qi<s.qs.length-1?'':' disabled')+'><span style="display:inline-block;transform:scaleX(-1)">'+ic('left',16)+'</span></button></div>'+
+    '<div class="rq-body"><div class="rq-head"><div class="rq-eye">문항 '+(qi+1)+' · '+typeName(q)+' · '+nF+'명 답함</div><h2>'+esc(takeaway(q,F,s))+'</h2><p class="rq-q">Q. '+esc(q.title||'(제목 없음)')+'</p></div>'+
+    '<div class="rq-chart'+(isText?' split':'')+'"><div class="rq-rows">'+(rows.length?rows.map(r=>{const on=hasF(q.id,r.v);return '<button class="rq-row'+(r.c===top&&top>0?' top':'')+(on?' on':'')+'" data-v="'+esc(String(r.v))+'"><span class="rl">'+esc(String(r.k))+(r.d?'<small>'+r.d+'</small>':'')+'</span><span class="rt"><i data-w="'+(r.p/mx*100).toFixed(1)+'%" style="width:'+(anim?0:(r.p/mx*100).toFixed(1))+'%"></i>'+(filt?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 '+Math.round(r.pa)+'%"></u>':'')+'</span><span class="rv"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span></button>'}).join(''):'<p class="rq-empty">아직 정리할 답이 없어요</p>')+'</div>'+
+      (isText?'<div class="rq-quotes"><div class="rs-k">최근에 남긴 의견</div>'+(quotes.length?quotes.map(r=>'<blockquote>“'+esc(r.a[q.id])+'”<small>'+ago(r.at)+'</small></blockquote>').join(''):'<p class="rq-empty">이 조건에 맞는 의견이 없어요</p>')+'</div>':'')+'</div>'+
+    '<p class="rq-foot">Askly · 응답 '+nF+'명 기준'+(filt?' · 세로선은 전체 응답의 비율이에요':' · 막대를 누르면 그 응답자만 골라서 모든 결과가 함께 바뀌어요')+'</p></div>';
+  if(anim)requestAnimationFrame(()=>$$('.rt i',box).forEach((b,i)=>{b.style.transitionDelay=(i*40)+'ms';b.style.width=b.dataset.w}));
+  $$('.rq-nav button',box).forEach(b=>b.onclick=()=>{if(state.qsel===b.dataset.id)return;state.qsel=b.dataset.id;drawRQ(s,filtered(s),true)});
+  $('#rqP',box).onclick=()=>{if(qi>0){state.qsel=s.qs[qi-1].id;drawRQ(s,filtered(s),true)}};
+  $('#rqN',box).onclick=()=>{if(qi<s.qs.length-1){state.qsel=s.qs[qi+1].id;drawRQ(s,filtered(s),true)}};
+  $$('.rq-row',box).forEach(b=>b.onclick=()=>{const raw=b.dataset.v;const v=q.type==='rating'?+raw:raw;toggleF(q.id,v,fLabel(q,v))});
+}
+const _rr10=renderResults;
+renderResults=function(u){const first=!u||!$('#dash');_rr10(u);const s=S(state.sid);if(!s||state.view!=='results'||!s.res.length)return;
+  drawRQ(s,filtered(s),first);const a=$('#rsAll');if(a){a.textContent='응답 '+s.res.length+'개 모두 보기 →';a.onclick=()=>tableSheet(s)}};
+document.addEventListener('keydown',e=>{if(state.view!=='results'||e.target.matches('input,textarea,select')||$('.full,.sheet'))return;
+  if(e.key==='ArrowRight'){const b=$('#rqN');if(b&&!b.disabled)b.click()}else if(e.key==='ArrowLeft'){const b=$('#rqP');if(b&&!b.disabled)b.click()}});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
