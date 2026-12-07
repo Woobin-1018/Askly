@@ -924,68 +924,152 @@ body.smini .sitem.on .sname{border-color:var(--line)}
 .acm .aitem{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;font-size:13.5px;border-radius:9px}
 .acm .afoot{border-top:1px solid var(--line2);margin-top:4px;padding:9px 10px 3px;font-size:11.5px;color:var(--t3);font-weight:500}
 
-/* 결과 화면 탭 */
-.dash{gap:14px}
-.d-top{align-items:flex-start;min-height:0}
-.d-top .acts{margin-left:auto}
-.d-tabs{display:flex;align-items:center;gap:14px;flex:none;border-bottom:1px solid var(--line);margin-top:-2px}
-.rtabs{display:flex;gap:4px;flex:none}
-.rtabs button{position:relative;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;font-size:13.5px;font-weight:500;color:var(--t3);border-radius:8px 8px 0 0;transition:color .15s}
-.rtabs button:hover{color:var(--t1)}
-.rtabs button.on{color:var(--t1);font-weight:650}
-.rtabs button.on::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
-.rtabs button.on .i{color:var(--blue)}
-.d-tabs .fbar{padding-bottom:4px}
-.d-main{grid-template-columns:minmax(0,1fr) 320px;gap:14px}
-.d-left{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
-.t-sum .trendc{flex:1;min-height:0;display:flex;flex-direction:column}
-.t-sum .trendc .trend{flex:1;min-height:0}
-.t-q .d-left{display:grid;grid-template-columns:300px minmax(0,1fr)}
-.t-q .qlist,.t-q .qview{min-height:0}
-.t-x .crossc{flex:1;display:flex;flex-direction:column;padding:22px 26px}
-.t-x .crossc .c-head{margin-bottom:16px}
-.t-x .crossc .xsel{width:auto;order:0;flex:none;max-width:70%}
-.t-x .crossc .xsel select{height:34px;max-width:280px}
-.t-x .heat{flex:1;min-height:0;grid-auto-rows:minmax(34px,1fr)!important;grid-template-rows:30px;gap:5px}
-.t-x .heat .hh,.t-x .heat .rh{font-size:13px}
-.t-x .heat .hc{font-size:14px;border-radius:8px}
-.xnote{font-size:12.5px;color:var(--t3);margin-top:12px}
-.d-right .ai{flex:none}
-.kpis{gap:14px}
-
-/* 문항 한눈에 보기 */
-.qtiles{flex:none;padding:18px 20px}
-.qtiles .c-head{margin-bottom:10px}
-.qtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.qt{display:flex;gap:10px;align-items:flex-start;padding:12px 12px;border-radius:12px;background:var(--bg);text-align:left;transition:background .12s,transform .15s var(--spring);min-width:0}
-.qt:hover{background:var(--hover)}.qt:active{transform:scale(.98)}
-html.dark .qt{background:var(--sub-bg)}
-.qt .qn{font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:2px 6px;flex:none;margin-top:1px}
-.qt .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
-.qt .t{font-size:13.5px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qt .s{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qt .s b{color:var(--t1);font-weight:650}
-
 @media (max-width:1000px){
   body.smini{--side:236px}
-  .d-main,.t-q .d-left{display:flex;flex-direction:column}
-  .d-tabs{overflow-x:auto}.qtg{grid-template-columns:1fr 1fr}
-  .t-x .crossc{min-height:420px}
 }
 .snew .pl{flex:none!important}
-.t-q .donut,.t-q .donut svg{width:270px;height:270px}
-.t-q .donut .ctr b{font-size:34px}
-.t-q .donut-wrap{gap:60px}
-.t-q .qv-sum{font-size:15px;margin-bottom:26px!important}
-.t-q .qv-body .hbs{gap:10px}
-.t-q .qview{padding:24px 30px}
 .snew .lb:not(.kbd){flex:1;text-align:left}
 body.smini .snew{background:transparent;border-color:transparent;box-shadow:none}
 body.smini .snew .pl{width:30px;height:30px;border-radius:9px}
-.t-q .cols{max-height:none;min-height:240px}
-.t-q .col .stk{max-width:92px}
-.t-q .qv-body{padding-top:20px}
 .snew .pl .i{color:var(--onink)!important}
+
+/* ===== v8: 결과 화면 새 구성 ===== */
+.dash{gap:14px}
+.r-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;flex:none}
+/* AI 요약: 먹색 카드로 가장 먼저 눈에 들어오게 */
+.card.aihero{background:#17181C!important;border-color:transparent;color:#fff;padding:20px 22px 16px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card.aihero::before{content:'';position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,134,255,.38),rgba(110,134,255,0));pointer-events:none}
+html.dark .card.aihero{background:#262A3D!important}
+.aihero .c-head{position:relative;margin-bottom:14px;gap:10px}
+.aihero .c-head .ic{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12)!important;color:#fff;font-size:14px}
+.aihero .c-head h3{color:#fff;font-size:15.5px;font-weight:650}
+.aihero #aiRe{background:#fff;color:#17181C;border:0;font-weight:650}
+.aihero #aiRe:hover{opacity:.9;background:#fff}
+.aihero ul{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1}
+.aihero li{display:flex;flex-direction:column;gap:8px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.78);font-size:13.5px;line-height:1.6}
+.aihero li i{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.14)!important;color:#fff;font-size:11.5px;margin:0}
+.aihero li b{color:#C7D1FF;font-weight:650}
+.aihero li .sk{background:rgba(255,255,255,.12)}
+.aihero .foot{position:relative;margin-top:10px;color:rgba(255,255,255,.5);font-size:12px}
+.aihero .foot .icon-btn{background:rgba(255,255,255,.08)}
+.aihero .dots i{background:#fff}
+/* 숫자 카드 2×2 */
+.kpis.k4{grid-template-columns:1fr 1fr;gap:12px}
+.k4 .kpi{padding:14px 16px;min-width:0}
+.k4 .kpi .l{font-size:12.5px;gap:6px}
+.k4 .kpi .l .tile{width:24px;height:24px;border-radius:7px}
+.k4 .kpi .l .tile svg{width:13px;height:13px}
+.k4 .kpi .v{margin-top:6px}
+.k4 .kpi .v b{font-size:24px}
+.k4 .kpi .v b small{font-size:13.5px}
+.k4 .kpi .d{font-size:12px;margin-top:3px}
+/* 아래: 문항 카드 + 오른쪽 */
+.d-main.r2{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;flex:1;min-height:0}
+.qcard{display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+.qc-head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line2);min-width:0}
+.seg2{display:inline-flex;background:var(--sub-bg);border-radius:10px;padding:3px;flex:none}
+.seg2 button{display:flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:8px;font-size:13px;font-weight:600;color:var(--t3);transition:color .15s,background .15s}
+.seg2 button:hover{color:var(--t1)}
+.seg2 button.on{background:var(--card);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.qpills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;padding:2px 0}
+.qpills::-webkit-scrollbar{display:none}
+.qp{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;color:var(--t2);font-weight:500;white-space:nowrap;flex:none;max-width:190px;transition:background .12s,border-color .12s}
+.qp b{font-weight:700;color:var(--t3);font-size:12px}
+.qp span{overflow:hidden;text-overflow:ellipsis}
+.qp:hover{background:var(--hover)}
+.qp.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.qp.on b{color:inherit;opacity:.7}
+.qp .fd{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}
+.qc-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.qcard .qview{flex:1;min-height:0;border:0;border-radius:0;background:none;padding:18px 24px 18px;display:flex;flex-direction:column}
+.qcard .qv-body{justify-content:center;padding-top:6px}
+.qcard .crossc{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 22px 16px;border:0;background:none}
+.qcard .crossc .c-head{margin-bottom:12px}
+.qcard .crossc .c-head h3{display:none}
+.qcard .crossc .xsel{width:auto;order:0;flex:1;justify-content:flex-start}
+.qcard .crossc .xsel select{max-width:280px;height:32px}
+.qcard .heat{flex:1;min-height:0;grid-auto-rows:minmax(30px,1fr)!important;grid-template-rows:26px;gap:4px;max-height:420px}
+.qcard .heat .hc{font-size:13px}
+/* 그래프가 늘어나지 않게 */
+.qcard .cols{flex:none;height:230px;max-height:none;min-height:0;gap:22px;padding:14px 6% 0}
+.qcard .col .stk{max-width:58px}
+.qcard .donut-wrap{gap:44px}
+.qcard .hbs{max-width:760px}
+.qcard .mini-cols{max-height:150px}
+.d-right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.d-right .trendc{flex:none;height:212px;display:flex;flex-direction:column;padding:16px 18px 12px}
+.d-right .trendc .trend{flex:1;min-height:0}
+.d-right .recent{flex:1;min-height:0}
+
+/* 찾기 창(명령 팔레트): 작고 가볍게 */
+.cmdk{width:min(520px,calc(100% - 32px));border-radius:16px;top:16vh}
+.ck-in{padding:12px 16px;gap:10px}
+.ck-in .i{width:17px;height:17px}
+.ck-in input{font-size:14.5px;font-weight:500}
+.ck-in .kbd{font-size:10.5px}
+.ck-list{max-height:46vh;padding:6px}
+.ck-g{font-size:11.5px;font-weight:600;padding:8px 10px 4px}
+.ck-it{gap:10px;padding:7px 10px;border-radius:10px}
+.ck-it .tile{width:30px;height:30px;border-radius:9px}
+.ck-it .tile svg{width:15px;height:15px}
+.ck-it .tt{font-size:13.5px;font-weight:600}
+.ck-it .tt small{font-size:12px;margin-top:1px}
+.ck-it .go svg{width:14px;height:14px}
+.ck-foot{padding:8px 16px;font-size:12px;font-weight:500}
+
+/* 홈 입력창 정렬 */
+.comp{padding:16px 14px 12px 14px}
+.comp textarea{padding:0 4px;font-size:15.5px;min-height:50px}
+.cbar{gap:10px;margin-top:8px}
+.cb{width:34px;height:34px}
+.cstep{height:34px;padding:0 3px 0 12px;gap:6px;background:var(--sub-bg);border-radius:10px}
+.cstep>span{font-size:13px;color:var(--t2);font-weight:500;line-height:1}
+.cstep>span:last-child{margin-right:9px}
+.cstep .sbt{width:26px;height:26px;border:0;border-radius:7px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:0}
+.cstep .sbt svg{display:block}
+.cstep input{width:28px;height:26px;padding:0;font-size:14px;line-height:26px}
+
+/* 응답 화면 PC · 모바일 */
+.rsw .rs-x{display:none}
+.rs-tools{position:absolute;right:16px;top:14px;z-index:3;display:flex;gap:8px;align-items:center}
+.rs-tools .seg2{background:var(--sub-bg)}
+.rs-stage{height:100%}
+.rsw.mob{background:var(--bg)}
+.rsw.mob .rs-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 20px 20px}
+.phone{position:relative;width:380px;height:min(780px,calc(100vh - 130px));border-radius:46px;background:#101012;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.22);flex:none}
+.phone .isl{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#101012;z-index:2}
+.phone .scr{height:100%;border-radius:36px;overflow:hidden;background:var(--card)}
+.phone .rs .bar{margin-top:44px}
+.rs-cap{font-size:12.5px;color:var(--t3)}
+.qrbox{display:flex;gap:20px;align-items:center}
+.qr{width:168px;height:168px;flex:none;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:8px}
+.qr img{width:100%;height:100%;image-rendering:pixelated}
+.qrtx{min-width:0;flex:1}.qrtx b{font-size:15px;font-weight:650}
+.qrtx p{font-size:13px;color:var(--t3);line-height:1.55;margin:6px 0 10px}
+.qrerr{font-size:12px;color:var(--t3);text-align:center;line-height:1.5}
+
+@media (max-width:1000px){
+  .r-top,.d-main.r2{display:flex;flex-direction:column}
+  .aihero ul{grid-template-columns:1fr}
+  .qcard{min-height:520px}
+  .rs-tools .seg2{display:none}
+  .qrbox{flex-direction:column;align-items:stretch}.qr{margin:0 auto}
+}
+.aihero ul{list-style:none;margin:0;padding:0}
+.aihero li i{display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.aihero .foot{display:flex;align-items:center;gap:4px}.aihero .foot .sp{flex:1}
+.qpills[hidden]{display:none}
+.qpills{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:24px}
+.xnote{font-size:12.5px;color:var(--t3);margin-top:10px;font-weight:500}
+.qcard .qv-body:has(.cols){justify-content:flex-start;padding-top:18px}
+.qcard .qv-body .cols{flex:1;height:auto;max-height:360px;min-height:200px}
+.qcard .donut,.qcard .donut svg{width:230px;height:230px}
+.qcard .hbs{max-width:none}
+.qcard .qv-body .hbs{gap:6px}
+.qcard .qv-body>.hbs .hb{padding:12px 10px}
+.qcard .tsplit .hb{padding:11px 8px}
+.qcard .quotes{gap:8px}
+@media (max-width:1000px){.k4 .kpi .v svg{display:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -1783,7 +1867,7 @@ function renderResults(update){
   const first=!update||!$('#dash');
   if(first){
     const dates=N?fmtDate(Math.min(...all.map(r=>r.at)))+' ~ '+fmtDate(Math.max(...all.map(r=>r.at))):'아직 응답 없음';
-    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+(N?'<span class="chip green">응답 받는 중</span>':'<span class="chip gray">작성 중</span>')+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm" id="expB">'+ic('download',15)+'내보내기</button>':'')+'</div></div>'+(N?'<div class="d-tabs">'+rtabs()+'<div class="fbar" id="fbar"></div></div>':'');
+    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+(N?'<span class="chip green">응답 받는 중</span>':'<span class="chip gray">작성 중</span>')+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="fbar" id="fbar"></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm" id="expB">'+ic('download',15)+'내보내기</button>':'')+'</div></div>';
     if(!N){
       h+='<div class="card up" style="flex:1"><div class="empty"><div class="ill">'+ic('inbox',26)+'</div><h4>아직 응답이 없어요</h4><p>응답 화면을 열어 직접 답해 보거나, 견본 응답으로 결과 화면을 먼저 볼 수 있어요.</p><div class="acts"><button class="btn" id="o2">견본 응답 30개 넣기</button><button class="btn pri" id="o1">응답 화면 열기</button></div></div></div></div>';
       $('#stage').innerHTML=h;
@@ -1816,9 +1900,8 @@ function renderResults(update){
   else{setNum($('#k3'),s.qs.length);$('#k3d').textContent='필수 문항은 '+s.qs.filter(q=>q.req).length+'개예요'}
   $('#k4').textContent=fN?fmtDur(avg(F.map(r=>r.dur))):'-';$('#k4d').textContent='한 사람이 답하는 데 걸린 시간이에요';
   }
-  if($('#qrows'))drawQList(s,F);
+  if($('#qpills'))drawQPills(s,F);
   if($('#qview'))drawQView(s,F,all,first);
-  if($('#qtiles'))drawQTiles(s,F);
   if($('#trend'))drawTrend(s,F);
   if($('#cross'))drawCross(s,F);
   if(!state.aiBusy)renderAI(s,F,first);
@@ -1910,7 +1993,7 @@ function qBody(q,s,F,all){
   const opts=ths.map(t=>t.n).filter(x=>tA[x]).sort((a,b)=>(tF[b]||0)-(tF[a]||0)||(tA[b]||0)-(tA[a]||0)).slice(0,5);
   const selT=state.filters.find(f=>f.qid===q.id)?.val;
   const rq=s.qs.find(x=>x.type==='rating');
-  const quotes=ansF.filter(r=>!selT||themeOf(r.a[q.id],ths).includes(selT)).sort((a,b)=>b.at-a.at).slice(0,3);
+  const quotes=ansF.filter(r=>!selT||themeOf(r.a[q.id],ths).includes(selT)).sort((a,b)=>b.at-a.at).slice(0,5);
   return '<div class="tsplit"><div style="display:flex;flex-direction:column;min-height:0"><h4>'+(s.demo&&q.id==='q6'?'주제별로 묶었어요':'자주 나온 말이에요')+' <span class="help" data-tip="답 속 낱말로 주제를 나눴어요. 한 답이 여러 주제에 들어갈 수 있어요">?</span></h4>'+(opts.length?hbars(q,opts,tF,tA,ansF.length,ansA.length):'<p style="color:var(--t3);font-size:14px">아직 묶을 만큼 답이 모이지 않았어요</p>')+'</div>'+
     '<div><h4>'+(selT?'‘'+esc(selT)+'’ 이야기':'최근에 남긴 의견')+'</h4><div class="quotes">'+(quotes.length?quotes.map(r=>'<div class="quote">“'+esc(r.a[q.id])+'”<small>'+ago(r.at)+(rq&&r.a[rq.id]?' · 만족도 '+r.a[rq.id]+'점':'')+'</small></div>').join(''):'<p style="color:var(--t3);font-size:14px">이 조건에 맞는 의견이 없어요</p>')+'</div></div></div>';
 }
@@ -1926,13 +2009,13 @@ function drawCross(s,F){
   const key=(q,v)=>q.type==='nps'?npsGroup(v):v,fv=(q,v)=>q.type==='nps'?'g:'+v:v,lab=(q,v)=>q.type==='rating'?v+'점':v;
   const rows=vals(A),cols=vals(B);
   const base=s.res.filter(r=>state.filters.every(f=>f.qid===A.id||f.qid===B.id||matchF(r,f,s)));
-  const th=state.rtab==='x'?40:Math.max(15,Math.min(26,Math.floor(150/(rows.length+.7))-3));
+  const th=state.rmode==='x'?40:Math.max(15,Math.min(26,Math.floor(150/(rows.length+.7))-3));
   let h='<div class="c-head"><h3>두 문항 비교</h3><span class="sp"></span><div class="xsel"><select id="xa" aria-label="첫 번째 문항">'+cands.map(q=>'<option value="'+q.id+'"'+(q.id===A.id?' selected':'')+'>Q'+(s.qs.indexOf(q)+1)+' '+esc(shortQ(q.title))+'</option>').join('')+'</select>×<select id="xb" aria-label="두 번째 문항">'+cands.filter(q=>q.id!==A.id).map(q=>'<option value="'+q.id+'"'+(q.id===B.id?' selected':'')+'>Q'+(s.qs.indexOf(q)+1)+' '+esc(shortQ(q.title))+'</option>').join('')+'</select></div></div>';
-  h+='<div class="heat" style="grid-template-columns:'+(state.rtab==='x'?118:74)+'px repeat('+cols.length+',1fr);grid-auto-rows:'+th+'px"><span></span>'+cols.map(c=>'<span class="hh">'+esc(shortQ(String(lab(B,c))))+'</span>').join('');
+  h+='<div class="heat" style="grid-template-columns:'+(state.rmode==='x'?118:74)+'px repeat('+cols.length+',1fr);grid-auto-rows:'+th+'px"><span></span>'+cols.map(c=>'<span class="hh">'+esc(shortQ(String(lab(B,c))))+'</span>').join('');
   rows.forEach(rv=>{const rr=base.filter(r=>r.a[A.id]!=null&&String(key(A,r.a[A.id]))===String(rv));const n=rr.length||1;const L=String(lab(A,rv));
-    h+='<span class="rh" title="'+esc(rv)+'">'+esc(L.length>(state.rtab==='x'?9:5)?L.slice(0,state.rtab==='x'?8:4)+'…':L)+'</span>'+cols.map(cv=>{const c=rr.filter(r=>r.a[B.id]!=null&&String(key(B,r.a[B.id]))===String(cv)).length;const p=c/n*100;const on=hasF(A.id,fv(A,rv))&&hasF(B.id,fv(B,cv));
+    h+='<span class="rh" title="'+esc(rv)+'">'+esc(L.length>(state.rmode==='x'?9:5)?L.slice(0,state.rmode==='x'?8:4)+'…':L)+'</span>'+cols.map(cv=>{const c=rr.filter(r=>r.a[B.id]!=null&&String(key(B,r.a[B.id]))===String(cv)).length;const p=c/n*100;const on=hasF(A.id,fv(A,rv))&&hasF(B.id,fv(B,cv));
       return '<button class="hc'+(p>=45?' hi':'')+(on?' on':'')+'" style="background:rgba(var(--blue-rgb),'+(0.06+p/100*.94).toFixed(2)+')" data-a="'+esc(fv(A,rv))+'" data-b="'+esc(fv(B,cv))+'" data-tip="<b>'+esc(lab(A,rv))+' × '+esc(lab(B,cv))+'</b><br>'+c+'명 · 이 줄의 '+p.toFixed(0)+'%">'+Math.round(p)+'</button>'}).join('')});
-  h+='</div>'+(state.rtab==='x'?'<p class="xnote">칸의 숫자는 그 줄 사람 중 몇 %인지예요. 칸을 누르면 그 응답자만 골라서 모든 결과가 함께 바뀌어요.</p>':'');
+  h+='</div>'+(state.rmode==='x'?'<p class="xnote">칸의 숫자는 그 줄 사람 중 몇 %인지예요. 칸을 누르면 그 응답자만 골라서 모든 결과가 함께 바뀌어요.</p>':'');
   const t=document.createElement('div');t.innerHTML=h;if(!box.children.length||!morph(box,t))box.innerHTML=h;
   $('#xa').onchange=e=>{state.cross=[e.target.value,state.cross[1]===e.target.value?state.cross[0]:state.cross[1]];box.innerHTML='';drawCross(s,filtered(s))};
   $('#xb').onchange=e=>{state.cross=[state.cross[0],e.target.value];box.innerHTML='';drawCross(s,filtered(s))};
@@ -2313,7 +2396,7 @@ aiDraft=async function(topic){
   j.qs=j.qs.filter(q=>TYPES[q.type]).map(q=>({type:q.type,title:String(q.title||''),opts:hasOpts(q.type)?(q.opts||[]).map(String).slice(0,8):undefined}));
   return fitCount(j,n);
 };
-function stepperHTML(){return '<div class="cstep" role="group" aria-label="문항 개수"><span>문항</span><button type="button" class="sbt" id="qMinus" aria-label="문항 하나 줄이기">−</button><input id="qN" inputmode="numeric" value="'+(state.qn||6)+'" aria-label="문항 개수"><button type="button" class="sbt" id="qPlus" aria-label="문항 하나 늘리기">+</button><span>개</span></div>'}
+function stepperHTML(){return '<div class="cstep" role="group" aria-label="문항 개수"><span>문항</span><button type="button" class="sbt" id="qMinus" aria-label="문항 하나 줄이기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input id="qN" inputmode="numeric" value="'+(state.qn||6)+'" aria-label="문항 개수"><button type="button" class="sbt" id="qPlus" aria-label="문항 하나 늘리기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><span>개</span></div>'}
 function bindStepper(root){
   const inp=$('#qN',root);if(!inp)return;
   const set=v=>{v=clamp(Math.round(+v||1),1,QMAX);state.qn=v;$$('#qN').forEach(x=>x.value=v);$$('#qMinus').forEach(b=>b.disabled=v<=1);$$('#qPlus').forEach(b=>b.disabled=v>=QMAX);
@@ -2625,48 +2708,88 @@ function openAcct(anchor){
   $('#aReset',m).onclick=()=>{closeMenu();popup({title:'견본 데이터로 되돌릴까요?',desc:'지금까지 만든 설문과 응답이 모두 지워져요.',ok:'되돌리기',cancel:'닫기',danger:true,onOk:()=>{DB={surveys:[makeDemo(),makeDemo2()],seen:{}};persist();go('home');toast('견본 데이터로 되돌렸어요')}})};
 }
 
-/* ========= 결과 화면: 탭으로 나누기 ========= */
-const RTABS=[['sum','layout','요약'],['q','list','문항별 결과'],['x','grid2','두 문항 비교']];
-function rtabs(){
-  const t=state.rtab||'sum';
-  return '<div class="rtabs" id="rtabs" role="tablist">'+RTABS.map(([k,i,l])=>'<button role="tab" data-t="'+k+'" class="'+(k===t?'on':'')+'" aria-selected="'+(k===t)+'">'+ic(i,15)+l+'</button>').join('')+'</div>';
-}
+addEventListener('resize',()=>{if(innerWidth<=1000&&isMini()){document.body.classList.remove('smini');renderSide()}});
+
+
+/* ========= v8: 결과 화면 새 구성 ========= */
+Object.assign(IC,{phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>'});
 function dashBody(s){
-  const t=state.rtab||'sum';const rq=s.qs.find(q=>q.type==='rating');
-  const right='<aside class="d-right"><div class="card ai up" id="aiCard" style="animation-delay:.12s"></div><div class="card recent up" id="recent" style="animation-delay:.18s"></div></aside>';
-  let h='';
-  if(t==='sum'){
-    h+='<div class="kpis">'+
-      kpi(0,'응답 수','<span id="k1" class="num">0</span><small>명</small>',spark(s,84,30),'k1d')+
+  const rq=s.qs.find(q=>q.type==='rating');const m=state.rmode||'q';
+  return '<div class="r-top"><div class="card aihero up" id="aiCard"></div><div class="kpis k4">'+
+      kpi(0,'응답 수','<span id="k1" class="num">0</span><small>명</small>',spark(s,72,26),'k1d')+
       kpi(1,'끝까지 답한 비율 <span class="help" data-tip="응답 화면에서 ‘시작하기’를 누른 사람 중 제출까지 한 비율이에요">?</span>','<span id="k2" class="num">0</span><small>%</small>','','k2d')+
       kpi(2,rq?'평균 만족도':'문항 수','<span id="k3" class="num">0</span><small>'+(rq?'점':'개')+'</small>','','k3d')+
-      kpi(3,'평균 응답 시간','<span id="k4" class="num">-</span>','','k4d')+'</div>';
-    h+='<div class="d-main t-sum"><section class="d-left"><div class="card trendc up" style="animation-delay:.08s"><div class="c-head"><h3>날짜별 응답</h3><span class="sp"></span><span class="chip gray">최근 14일</span></div><div class="trend" id="trend"></div></div>'+
-       '<div class="card qtiles up" id="qtiles" style="animation-delay:.14s"></div></section>'+right+'</div>';
-  }else if(t==='q'){
-    h+='<div class="d-main t-q"><section class="d-left"><aside class="card qlist up"><div class="c-head"><h3>문항</h3><span class="chip gray">'+s.qs.length+'개</span><span class="sp"></span><button class="more" id="toEd">고치기 ›</button></div><div class="qrows" id="qrows"></div></aside>'+
-       '<div class="card qview up" id="qview" style="animation-delay:.06s"></div></section>'+right+'</div>';
-  }else{
-    h+='<div class="d-main t-x"><section class="d-left"><div class="card crossc up" id="cross"></div></section>'+right+'</div>';
+      kpi(3,'평균 응답 시간','<span id="k4" class="num">-</span>','','k4d')+'</div></div>'+
+    '<div class="d-main r2"><section class="card qcard up" style="animation-delay:.1s"><div class="qc-head"><div class="seg2" id="rmode"><button data-m="q" class="'+(m==='q'?'on':'')+'">문항별 결과</button><button data-m="x" class="'+(m==='x'?'on':'')+'">두 문항 비교</button></div>'+
+      '<div class="qpills" id="qpills"'+(m==='x'?' hidden':'')+'></div></div><div class="qc-body" id="qcBody">'+(m==='x'?'<div class="crossc" id="cross"></div>':'<div class="qview" id="qview"></div>')+'</div></section>'+
+    '<aside class="d-right"><div class="card trendc up" style="animation-delay:.16s"><div class="c-head"><h3>날짜별 응답</h3><span class="sp"></span><span class="chip gray">최근 14일</span></div><div class="trend" id="trend"></div></div>'+
+      '<div class="card recent up" id="recent" style="animation-delay:.22s"></div></aside></div>';
+}
+function drawQPills(s,F){
+  const box=$('#qpills');if(!box)return;
+  box.innerHTML=s.qs.map((q,i)=>'<button class="qp'+(q.id===state.qsel?' on':'')+'" data-id="'+q.id+'" data-tip="'+esc(q.title||'(제목 없음)')+'"><b>Q'+(i+1)+'</b><span>'+esc(shortQ(q.title||'제목 없음'))+'</span>'+(state.filters.some(f=>f.qid===q.id)?'<i class="fd"></i>':'')+'</button>').join('');
+  $$('.qp',box).forEach(b=>b.onclick=()=>pickQ(s,b.dataset.id));
+  const on=$('.qp.on',box);if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function pickQ(s,id){
+  if(state.qsel===id)return;const oi=s.qs.findIndex(q=>q.id===state.qsel),ni=s.qs.findIndex(q=>q.id===id);
+  state.qsel=id;$$('#qpills .qp').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  const on=$('#qpills .qp.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  const v=$('#qview');if(!v)return;const dir=ni>oi?1:-1;
+  v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-14*dir)+'px)'}],{duration:130,easing:E.in}).onfinish=()=>{
+    drawQView(s,filtered(s),s.res,true,true);
+    v.animate([{opacity:0,transform:'translateX('+(18*dir)+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:E.out});
+  };
+}
+function setRMode(m){
+  if((state.rmode||'q')===m)return;state.rmode=m;
+  const s=S(state.sid),F=filtered(s),body=$('#qcBody');if(!body)return;
+  $$('#rmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#qpills').hidden=m==='x';
+  body.innerHTML=m==='x'?'<div class="crossc" id="cross"></div>':'<div class="qview" id="qview"></div>';
+  if(m==='x')drawCross(s,F);else drawQView(s,F,s.res,true);
+  body.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:E.out});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#rmode button');if(b)setRMode(b.dataset.m)});
+
+/* ========= 응답 화면: PC · 모바일 ========= */
+openRespond=function(id){
+  const s=S(id);if(!s||!s.qs.filter(q=>q.title.trim()).length)return toast('먼저 문항을 하나 이상 만들어 주세요');
+  let mode=state.rsMode||(innerWidth<=700?'pc':'pc');
+  const w=document.createElement('div');w.className='full rsw';
+  w.innerHTML='<div class="rs-tools"><div class="seg2" id="rsSeg"><button data-m="pc">'+ic('monitor',15)+'PC</button><button data-m="mob">'+ic('phone',15)+'모바일</button></div>'+
+    '<button class="btn sm" id="rsQR">'+ic('qr',15)+'휴대폰으로 열기</button><button class="btn sm" id="rsX">'+ic('x',15)+'나가기</button></div><div class="rs-stage" id="rsStage"></div>';
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  const close=()=>{w.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc_);render()};
+  const esc_=e=>{if(e.key==='Escape'&&!$('.sheet'))close()};document.addEventListener('keydown',esc_);$('#rsX',w).onclick=close;
+  const onDone=r=>{r.id=rid();if(isCloud()&&cloudKnown.has(s.id)){REST('responses',{method:'POST',headers:{prefer:'return=minimal'},body:JSON.stringify({id:r.id,survey_id:s.id,dur:r.dur,a:r.a})}).catch(()=>{})}else r._local=true;
+    s.res.push(r);s.updated=Date.now();_persistLocal();renderSide()};
+  function mount(){
+    const st=$('#rsStage',w);w.classList.toggle('mob',mode==='mob');
+    $$('#rsSeg button',w).forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+    st.innerHTML=mode==='mob'?'<div class="phone"><span class="isl"></span><div class="scr" id="rsH"></div></div><p class="rs-cap">휴대폰에서 이렇게 보여요 · 실제 휴대폰으로 열려면 ‘휴대폰으로 열기’를 눌러 주세요</p>':'<div id="rsH" style="height:100%"></div>';
+    const c=mountRespond($('#rsH',w),s,{small:mode==='mob',onDone,onResults:()=>{close();go('results',s.id)}});
+    const ph=$('.phone',w);if(ph)ph.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:380,easing:E.out});
+    setTimeout(()=>c&&c.focus&&c.focus(),50);
   }
-  return h;
+  $$('#rsSeg button',w).forEach(b=>b.onclick=()=>{if(mode===b.dataset.m)return;mode=state.rsMode=b.dataset.m;mount()});
+  $('#rsQR',w).onclick=()=>phoneSheet(s);
+  mount();
+};
+async function phoneLink(s){
+  if(isCloud()){s._dirty=true;cloudReady=true;try{await cloudPush()}catch(e){}if(cloudKnown.has(s.id))return {link:CFG.web+'?s='+encodeURIComponent(s.id),cloud:true}}
+  const pub={title:s.title,desc:s.desc,qs:s.qs,id:s.id};
+  return {link:CFG.web+'#r='+btoa(unescape(encodeURIComponent(JSON.stringify(pub)))),cloud:false};
 }
-function drawQTiles(s,F){
-  const box=$('#qtiles');if(!box)return;
-  box.innerHTML='<div class="c-head"><h3>문항 한눈에 보기</h3><span class="chip gray">'+s.qs.length+'개</span><span class="sp"></span><button class="more" id="qtAll">문항별 결과 ›</button></div>'+
-   '<div class="qtg">'+s.qs.map((q,i)=>'<button class="qt" data-id="'+q.id+'"><span class="qn">Q'+(i+1)+'</span><span class="tx"><span class="t">'+esc(q.title||'(제목 없음)')+'</span><span class="s">'+typeName(q)+' · '+qSummary(q,F,s)+'</span></span></button>').join('')+'</div>';
-  $$('.qt',box).forEach(b=>b.onclick=()=>{state.qsel=b.dataset.id;setRTab('q')});
-  $('#qtAll').onclick=()=>setRTab('q');
+async function phoneSheet(s){
+  const {link,cloud}=await phoneLink(s);
+  sheet('휴대폰으로 열기','<div class="qrbox"><div class="qr" id="qrImg"><span class="dots"><i></i><i></i><i></i></span></div><div class="qrtx"><b>휴대폰 카메라로 비춰 보세요</b><p>'+(cloud?'열린 화면에서 답하면 결과 화면에 실시간으로 쌓여요.':'로그인하지 않아서 휴대폰에서 낸 답은 그 휴대폰에만 남아요. Google로 로그인하면 결과 화면에 바로 모여요.')+'</p><div class="copy"><input readonly value="'+esc(link)+'" aria-label="응답 링크"><button class="btn sm" id="qcp">복사</button></div></div></div>',
+   {foot:'<button class="btn pri" data-x style="flex:1">닫기</button>',onMount:async sh=>{
+     $('#qcp',sh).onclick=async()=>{try{await navigator.clipboard.writeText(link)}catch(_){$('input',sh).select();document.execCommand('copy')}toast('링크를 복사했어요')};
+     try{const Q=(await import('https://esm.sh/qrcode@1.5.4')).default;const url=await Q.toDataURL(link,{margin:1,width:360,errorCorrectionLevel:link.length>900?'L':'M',color:{dark:'#171717',light:'#FFFFFF'}});
+       $('#qrImg',sh).innerHTML='<img src="'+url+'" alt="응답 화면 QR 코드">'}
+     catch(e){$('#qrImg',sh).innerHTML='<p class="qrerr">인터넷에 연결되지 않아 QR 코드를 만들지 못했어요. 링크를 복사해 휴대폰으로 보내 주세요.</p>'}}});
 }
-function setRTab(t){
-  if((state.rtab||'sum')===t)return;
-  state.rtab=t;const st=$('#stage');
-  const old=$('.d-main')||$('.kpis');
-  const run=()=>{renderResults();const nm=$('#dash');if(nm)nm.querySelectorAll('.up').forEach(e=>e.style.animationDuration='.35s')};
-  if(old){$$('.kpis,.d-main',st).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:110,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));setTimeout(run,110)}else run();
-}
-document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(b&&b.dataset.t!==(state.rtab||'sum'))setRTab(b.dataset.t)});
-addEventListener('resize',()=>{if(innerWidth<=1000&&isMini()){document.body.classList.remove('smini');renderSide()}});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
