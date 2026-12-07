@@ -1070,6 +1070,7 @@ html.dark .card.aihero{background:#262A3D!important}
 .qcard .tsplit .hb{padding:11px 8px}
 .qcard .quotes{gap:8px}
 @media (max-width:1000px){.k4 .kpi .v svg{display:none}}
+.d-top .btn.kb2{width:32px;padding:0;justify-content:center}.d-top .btn.pri{background:var(--ink);color:var(--onink)}.d-top .btn.pri:hover{background:var(--ink);opacity:.88}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -1867,7 +1868,7 @@ function renderResults(update){
   const first=!update||!$('#dash');
   if(first){
     const dates=N?fmtDate(Math.min(...all.map(r=>r.at)))+' ~ '+fmtDate(Math.max(...all.map(r=>r.at))):'아직 응답 없음';
-    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+(N?'<span class="chip green">응답 받는 중</span>':'<span class="chip gray">작성 중</span>')+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="fbar" id="fbar"></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm" id="expB">'+ic('download',15)+'내보내기</button>':'')+'</div></div>';
+    let h='<div class="view dash" id="dash"><div class="d-top"><div style="min-width:0"><h1>'+esc(s.title||'제목 없는 설문')+'</h1><div class="meta">'+(N?'<span class="chip green">응답 받는 중</span>':'<span class="chip gray">작성 중</span>')+'<span class="chip gray">문항 '+s.qs.length+'개</span><span class="chip gray">'+dates+'</span></div></div><div class="fbar" id="fbar"></div><div class="acts"><button class="btn sm" id="dPlay">'+ic('play',15)+'응답 화면</button><button class="btn sm" id="dShare">'+ic('share',15)+'공유</button>'+(N?'<button class="btn sm pri" id="csvB">'+ic('download',15)+'CSV 받기</button><button class="btn sm kb2" id="expB" aria-label="다른 형식으로 내보내기" data-tip="JSON · 인쇄 · PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>':'')+'</div></div>';
     if(!N){
       h+='<div class="card up" style="flex:1"><div class="empty"><div class="ill">'+ic('inbox',26)+'</div><h4>아직 응답이 없어요</h4><p>응답 화면을 열어 직접 답해 보거나, 견본 응답으로 결과 화면을 먼저 볼 수 있어요.</p><div class="acts"><button class="btn" id="o2">견본 응답 30개 넣기</button><button class="btn pri" id="o1">응답 화면 열기</button></div></div></div></div>';
       $('#stage').innerHTML=h;
@@ -2790,6 +2791,7 @@ async function phoneSheet(s){
        $('#qrImg',sh).innerHTML='<img src="'+url+'" alt="응답 화면 QR 코드">'}
      catch(e){$('#qrImg',sh).innerHTML='<p class="qrerr">인터넷에 연결되지 않아 QR 코드를 만들지 못했어요. 링크를 복사해 휴대폰으로 보내 주세요.</p>'}}});
 }
+document.addEventListener('click',e=>{if(e.target.closest('#csvB')){const s=S(state.sid);if(s)exportCSV(s)}});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
