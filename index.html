@@ -2490,6 +2490,34 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .tr23-t{margin:0;font-size:11px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr23-t b{color:var(--t1);font-weight:700}
 .uc23{display:inline-flex;vertical-align:2px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#FFF1DD;color:#B4690E;cursor:help}
 .cp23.sure{color:#2F8F5B}.cp23.unsure{color:#B4690E}
+/* ===== v24 · 가운데 창 ===== */
+.sheet.cm24{top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);border-radius:22px;width:min(640px,calc(100vw - 48px));max-height:min(88vh,860px);box-shadow:0 24px 64px rgba(31,30,29,.22)}
+.sheet.cm24.wide{width:min(1040px,calc(100vw - 64px))}
+.sheet.cm24 .sh{padding:18px 22px 6px}
+.sheet.cm24 .sh h3{font-size:18px}
+.sheet.cm24 .sb{padding:10px 22px 16px}
+.sheet.cm24 .sf{padding:12px 22px 18px}
+.sheet.cm24 #tblBox .dt{font-size:13px}
+.sheet.cm24 #tblBox .dt th{padding:8px 10px;font-size:12.5px}
+.sheet.cm24 #tblBox .dt td{padding:9px 10px;max-width:170px}
+.sheet.cm24 #tblBox .search{height:38px}
+.sheet.cm24 #tblBox .pag{margin-top:10px}
+.sheet.cm24:has(#tblBox) .sb{overflow:hidden}
+/* 문항 탭 위쪽 카드: 위아래 여백 줄이기 */
+.top17{padding:10px 18px;gap:18px}
+.top17 .st17 > div{padding:6px 14px}
+.top17 .st17{row-gap:0}
+.top17 .hd17-x{padding:2px 0}
+.top17 .c16-q{margin:4px 0 2px}
+.top17 .hd17-h{margin:0;line-height:1.3}
+.st17 > div.st22{row-gap:2px}
+.sheet.cm24.thsheet{width:min(1180px,calc(100vw - 40px))}
+@media (max-height:820px){
+  .thsheet .thc-cv{height:38px}.thsheet .thc{padding:4px 4px 6px}.thsheet .thc-d{display:none}
+  .thsheet .thk:not(:first-child){margin-top:12px}.thsheet .tly button{padding:9px 12px}
+  .thsheet .thpv{height:410px;width:236px;border-radius:34px}.thsheet .thpv .scr{border-radius:27px}
+  .thsheet .thp{grid-template-columns:minmax(0,1fr) 250px}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -3558,7 +3586,7 @@ function renderTable(s,sh){
   let rows=F.slice();const q=T.q.trim();
   if(q)rows=rows.filter(r=>Object.values(r.a).some(v=>String(Array.isArray(v)?v.join(','):v).includes(q)));
   if(T.sort)rows.sort((a,b)=>{const g=x=>T.sort==='at'?x.at:T.sort==='dur'?x.dur:x.a[T.sort];const va=g(a),vb=g(b);return (va>vb?1:va<vb?-1:0)*T.dir});else rows.sort((a,b)=>b.at-a.at);
-  const per=10,pages=Math.max(1,Math.ceil(rows.length/per));T.page=Math.min(T.page,pages-1);
+  const per=tblPer(),pages=Math.max(1,Math.ceil(rows.length/per));T.page=Math.min(T.page,pages-1);
   const pg=rows.slice(T.page*per,T.page*per+per);
   const th=(k,l)=>'<th data-s="'+k+'" class="'+(T.sort===k?'on':'')+'">'+esc(l)+'<span class="ar">'+(T.sort===k?(T.dir>0?'▲':'▼'):'↕')+'</span></th>';
   const cell=v=>Array.isArray(v)?esc(v.join(', ')):v==null||v===''?'<span style="color:var(--t4)">–</span>':esc(v);
@@ -5852,6 +5880,24 @@ drawQTab=function(s,F,q){
       if(mode>=1)s.qs.forEach(q=>{if(q.type==='single'&&q.opts)x.a[q.id]=q.opts[0];else if(q.type==='rating')x.a[q.id]=1})}});
   DB.seen.lq23=1;persist();
 })();
+
+/* ========= v24 · 창은 화면 가운데에 · 응답 표는 스크롤 없이 ========= */
+sheet=function(title,bodyHTML,{foot,wide,onMount}={}){
+  const d=dimmer(()=>close(),62),sh=document.createElement('div');sh.style.zIndex=63;sh.className='sheet cm24'+(wide?' wide':'');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
+  sh.innerHTML='<div class="sh"><h3>'+esc(title)+'</h3><button class="icon-btn" data-x aria-label="닫기">✕</button></div><div class="sb">'+bodyHTML+'</div>'+(foot?'<div class="sf">'+foot+'</div>':'');
+  document.body.appendChild(sh);
+  sh.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.96)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{duration:240,easing:E.out});
+  const ek=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',ek);
+  let closed=false;
+  function close(){if(closed)return;closed=true;document.removeEventListener('keydown',ek);
+    sh.animate([{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(.97)'}],{duration:170,easing:E.in,fill:'forwards'}).onfinish=()=>sh.remove();
+    d.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>d.remove()}
+  $$('[data-x]',sh).forEach(b=>b.onclick=close);
+  if(onMount)onMount(sh,close);
+  return {el:sh,close};
+};
+/* 응답 표: 창 높이에 들어가는 줄 수만큼만 한 쪽에 */
+function tblPer(){const z=.9,h=innerHeight/z*0.86-275;return Math.max(4,Math.min(14,Math.floor(h/38)))}
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
