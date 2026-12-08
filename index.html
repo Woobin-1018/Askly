@@ -1889,6 +1889,92 @@ html.dark .cl17.g-b .cl17-b i{background:#6E6B63}
 .tx17 .br17-v{flex-direction:row;align-items:baseline;gap:2px}
 .hb17-r{grid-template-columns:104px minmax(0,1fr) auto}
 .hb17-r>b.tp17{white-space:normal;max-width:96px;text-align:right;line-height:1.3}
+/* ===== v17b: 가운데 제목 · 위쪽 가로 탭 · 문항 탭은 가로 띠로 ===== */
+.home2.t16 .hello{text-align:center;align-self:center}
+.rv17{display:flex;flex-direction:column;gap:12px}
+.rail17{flex:none;flex-direction:row;align-items:center;gap:8px;padding:6px;border-radius:18px;overflow:visible}
+.tb17-s{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tb17-s::-webkit-scrollbar{display:none}
+.tb17{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:13px;font-size:14px;font-weight:600;color:var(--t2);white-space:nowrap;position:relative;transition:background .12s,color .12s,transform .15s var(--spring)}
+.tb17:hover{background:var(--hover);color:var(--t1)}
+.tb17:active{transform:scale(.97)}
+.tb17.on{background:var(--t1);color:var(--card)}
+.tb17-n{width:22px;height:22px;border-radius:7px;background:var(--sub-bg);display:grid;place-items:center;font-size:12px;font-weight:750;color:var(--t2)}
+.tb17.on .tb17-n{background:var(--claude);color:#fff}
+.tb17.f::after{content:'';position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--claude)}
+.tb17-all{border-left:1px solid var(--line);border-radius:0 13px 13px 0;padding-left:16px}
+.tb17-all span{font-size:12px;font-weight:750;background:var(--sub-bg);color:var(--t2);border-radius:6px;padding:2px 7px}
+.pane17{flex:1;min-height:0}
+/* 문항 탭 */
+.tq17{display:grid;grid-template-columns:none;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.top17{background:var(--card);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:24px}
+.top17 .hd17-x{flex:1;min-width:0}
+.top17 .c16-q{margin:8px 0 2px}
+.top17 .hd17-h{font-size:23px}
+.top17 .dn17{width:92px;height:92px}
+.top17 .hd17-g{width:150px}.top17 .hd17-g .g16{width:150px;height:80px}.top17 .hd17-g b{font-size:28px}
+.top17 .hd17-n b{font-size:36px}
+.top17 .st17{flex:none;background:none;padding:0;grid-template-columns:repeat(3,130px)}
+.mid17{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0}
+.mn17{padding:18px 22px 16px}
+.k17h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:none}
+.k17h b{font-size:16px;font-weight:750;color:var(--t1)}
+.k17h small{font-size:12.5px;color:var(--t3);font-weight:500}
+.mn17 .mv17{margin-top:12px}
+.bars17{justify-content:space-around;gap:2px}
+.br17{padding:7px 12px;row-gap:6px}
+.br17-l b{font-size:15px}
+.br17-v b{font-size:16px}
+.br17-t{height:10px}
+.cols17{gap:10px}
+.cl17-p b{font-size:15px}
+.cl17-b{max-width:56px}
+.sg17{padding:18px 22px}
+.sg17-c{margin-top:10px}
+.in17{display:flex;align-items:flex-start;gap:20px;padding:16px 22px}
+.in17>b{flex:none;width:150px;padding-top:2px}
+.in17 ul{flex:1;margin:0;flex-direction:row;gap:0}
+.in17 li{flex:1;padding:0 18px 0 32px;border-left:1px solid var(--line2)}
+.in17 li:first-child{border-left:0;padding-left:14px}
+.in17 li::before{left:18px}.in17 li:first-child::before{left:0}
+.tx17{gap:16px}
+@media (max-width:1000px){.top17{flex-wrap:wrap}.mid17{grid-template-columns:1fr}.in17{flex-direction:column}.in17 ul{flex-direction:column}.in17 li{border-left:0;padding-left:14px}.in17 li::before{left:0}}
+/* 그래프 안도 가로로: 왼쪽 요약 그림 · 오른쪽 막대 */
+.mv17h{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center}
+.mvl{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.mvl-c{font-size:12.5px;color:var(--t3);font-weight:500;margin:0;line-height:1.45}
+.mvr{min-height:0;height:100%;display:flex;flex-direction:column}
+.dm17{width:190px;height:190px}
+.dm17 circle{fill:none;stroke-width:22}
+.dm17-v{font-size:30px;font-weight:800;fill:var(--t1);font-family:inherit;letter-spacing:-.03em}
+.dm17-k{font-size:13px;font-weight:600;fill:var(--t3);font-family:inherit}
+.br17.col .br17-t i{background:var(--c)}
+.br17.col.on{background:var(--sub-bg)}
+.dot17{display:block;width:12px;height:12px;border-radius:4px;background:var(--c);margin:0 auto}
+.big17 b{display:block;font-size:46px;font-weight:800;color:var(--t1);letter-spacing:-.04em;line-height:1}
+.big17 b em{font-style:normal;font-size:20px;font-weight:700;color:var(--t2);margin-left:2px}
+.big17 small{display:block;font-size:13px;color:var(--t3);font-weight:600;margin-top:8px}
+.pk17{width:100%;display:flex;flex-direction:column;gap:8px}
+.pk17 div{display:grid;grid-template-columns:58px 1fr 40px;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);font-weight:600}
+.pk17 i{height:8px;border-radius:99px;background:var(--sub-bg);overflow:hidden;display:block}.pk17 u{display:block;height:100%;background:var(--claude);border-radius:99px}
+.pk17 b{text-align:right;color:var(--t1)}
+.hd17-g.big{width:200px}.hd17-g.big .g16{width:200px;height:106px}.hd17-g.big b{font-size:36px}
+.rsb17{display:flex;width:100%;height:14px;border-radius:99px;overflow:hidden;gap:2px}
+.rsb17 .rs5{background:var(--claude-d)}.rsb17 .rs4{background:var(--claude)}.rsb17 .rs3{background:#CFC9BC}.rsb17 .rs2{background:#9C978C}.rsb17 .rs1{background:#5E5A53}
+.mvl .np16-bar{width:100%}
+.np17r{justify-content:space-between;gap:12px}
+.np17r .np17-l{flex:none}
+.hs17{flex:1;min-height:110px;display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.hs17 div{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.hs17 b{font-size:12.5px;font-weight:750;color:var(--t1)}
+.hs17 span{flex:1;width:100%;border-radius:8px;background:var(--sub-bg);display:flex;align-items:flex-end;overflow:hidden}
+.hs17 i{display:block;width:100%;height:0;background:var(--bar);border-radius:8px;transition:height .7s var(--out16)}
+.hs17 .g-a i{background:var(--claude)}.hs17 .g-b i{background:#BDB8AC}
+.hs17 small{font-size:12px;color:var(--t3);font-weight:600}
+.top17 .st17{grid-template-columns:repeat(3,140px)}
+@media (max-width:1000px){.mv17h{grid-template-columns:1fr}}
+.bars17.nr .br17{grid-template-columns:minmax(0,1fr) 64px}
+.bars17.nr .br17-t{grid-column:1}.bars17.nr .br17-v{grid-column:2}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4024,13 +4110,15 @@ renderAI=function(s,F,anim){_renderAI15(s,F,anim);fixFb()};
    결과: 왼쪽에 '지금까지' 요약, 오른쪽에 문항마다 '답이 먼저 보이는' 카드, 누르면 바텀시트 */
 
 /* ---------- 홈 ---------- */
+const GREETS=['오늘은 무엇을 물어볼까요?','어떤 이야기가 궁금하세요?','누구의 생각을 들어볼까요?','요즘 궁금한 게 있으세요?','오늘은 누구에게 물어볼까요?','설문 하나로 답을 찾아봐요','궁금한 걸 바로 물어보세요','어떤 의견을 모아 볼까요?'];
+function pickGreet(){let last=-1;try{last=+localStorage.getItem('askly.greet')}catch(e){}let i=Math.floor(Math.random()*GREETS.length);if(i===last)i=(i+1+Math.floor(Math.random()*(GREETS.length-1)))%GREETS.length;try{localStorage.setItem('askly.greet',i)}catch(e){}return GREETS[i]}
 const STARTS=[['edit','전공 수업 중간 강의 평가','수업 만족도와 바라는 점을 물어요'],['spark','학과 축제 부스 만족도','재미있던 체험과 기다린 시간을 물어요'],['users','동아리 신입 회원 모집','관심 분야와 가능한 시간을 물어요'],['star','캠퍼스 카페 고객 의견','메뉴·가격·분위기 만족도를 물어요']];
 const _renderHome16=renderHome;
 renderHome=function(){
   _renderHome16();
   const v=$('.home2');if(!v)return;v.classList.add('t16');
   const nm=AUTH.user?shortName(AUTH.user.name)+'님,':'';
-  const h1=$('.hello',v);if(h1)h1.innerHTML=(nm?'<span class="hn">'+esc(nm)+' </span>':'')+'오늘은 무엇을 물어볼까요?';
+  const h1=$('.hello',v);if(h1)h1.innerHTML=(nm?'<span class="hn">'+esc(nm)+' </span>':'')+pickGreet();
   const ch=$('.hchips',v);
   if(ch){ch.outerHTML='<section class="st16 up" style="animation-delay:.14s"><div class="st16-h">이렇게 시작해 보세요</div><div class="st16-g">'+STARTS.map(([i,t,d])=>'<button class="lr16" data-c="'+esc(t)+'"><span class="lt16">'+ic(i,19)+'</span><span class="lx16"><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span><span class="la16">›</span></button>').join('')+'</div></section>';
     $$('.lr16',v).forEach(b=>b.onclick=()=>{const ta=$('#askI');ta.value=b.dataset.c;ta.dispatchEvent(new Event('input'));ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)})}
@@ -4248,14 +4336,24 @@ function dashBody(s){
 function q17(s,id){return s.qs.find(q=>q.id===id)}
 function answered(F,q){return F.filter(r=>{const v=r.a[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)})}
 function picks(r,q){const v=r.a[q.id];return Array.isArray(v)?v:v==null?[]:[v]}
+function tabLabel(q){
+  const t=String(q.title||'').replace(/[?？!.]/g,'').trim();if(!t)return '제목 없음';
+  if(q.type==='nps')return '추천 의향';
+  let m=t.match(/(\S+?)(?:에|에서|을|를)\s*(?:대해\s*)?얼마나\s*만족/);if(m)return m[1].replace(/^(지금까지의|요즘|이번)$/,'')+' 만족도';
+  m=t.match(/(\S+)\s*점(?:을|은|이|에)?(?:\s|$)/);if(m&&!/^(몇|\d)/.test(m[1]))return m[1]+' 점';
+  m=t.match(/어느\s*(\S+?)(?:에|을|를|이|가|은|는)(?:\s|$)/);if(m)return m[1];
+  const stop=['어느','가장','지금까지의','우리','다음','정말','혹시','평소','요즘','이번','얼마나','어떤','무엇을','무슨'];
+  const w=t.split(/\s+/).filter(x=>!stop.includes(x)).map(x=>x.replace(/(은|는|이|가|을|를|에|의|에서|으로|로)$/,''));
+  return (w[0]&&w[1]&&(w[0].length<3||/(던|는|은|한|린|운|인|된|진)$/.test(w[0]))?w[0]+' '+w[1]:w[0]||t).slice(0,12);
+}
 function drawRail(s,F){
   const R=$('#rail17');if(!R)return;const cur=state.rtab||'sum';
-  R.innerHTML='<button class="rt17'+(cur==='sum'?' on':'')+'" data-t="sum"><span class="rt17-i">'+ic('chart',16)+'</span><span class="rt17-x"><b>한눈에 보기</b><small>모든 문항 요약</small></span></button>'+
-    '<div class="rt17-h">문항별 분석</div>'+
-    s.qs.map((q,i)=>'<button class="rt17'+(cur===q.id?' on':'')+(state.filters.some(f=>f.qid===q.id)?' f':'')+'" data-t="'+q.id+'"><span class="rt17-n">'+(i+1)+'</span><span class="rt17-x"><b>'+esc(q.title||'(제목 없음)')+'</b><small>'+typeName(q)+'</small></span></button>').join('')+
-    '<button class="rt17 rt17-all" id="r2Tbl"><span class="rt17-i">'+ic('inbox',16)+'</span><span class="rt17-x"><b>응답 하나씩 보기</b><small>'+s.res.length+'명의 답</small></span></button>';
+  R.innerHTML='<div class="tb17-s"><button class="tb17'+(cur==='sum'?' on':'')+'" data-t="sum">'+ic('chart',15)+'한눈에 보기</button>'+
+    s.qs.map((q,i)=>'<button class="tb17'+(cur===q.id?' on':'')+(state.filters.some(f=>f.qid===q.id)?' f':'')+'" data-t="'+q.id+'" title="'+esc(q.title||'')+'"><span class="tb17-n">'+(i+1)+'</span>'+esc(tabLabel(q))+'</button>').join('')+'</div>'+
+    '<button class="tb17 tb17-all" id="r2Tbl">'+ic('inbox',15)+'응답 하나씩 보기 <span>'+s.res.length+'</span></button>';
   $$('[data-t]',R).forEach(b=>b.onclick=()=>goTab(s,b.dataset.t));
   $('#r2Tbl',R).onclick=()=>tableSheet(s);
+  const on=$('.tb17.on',R);if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function goTab(s,t){
   if((state.rtab||'sum')===t)return;state.rtab=t;const F=filtered(s);
@@ -4276,18 +4374,31 @@ function tile17(q,s,F,all,i){
 }
 /* ---- 문항 탭: 왼쪽 큰 그래프, 오른쪽 숫자 · 나눠 보기 · 해석 ---- */
 function donut17(p){const r=44,c=2*Math.PI*r,d=c*Math.min(1,p/100);return '<svg class="dn17" viewBox="0 0 110 110"><circle cx="55" cy="55" r="'+r+'" class="dn17-t"/><circle cx="55" cy="55" r="'+r+'" class="dn17-v" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle">'+Math.round(p)+'%</text></svg>'}
+function donutMulti(rows){
+  const r=70,c=2*Math.PI*r;let off=0;const tot=rows.reduce((a,x)=>a+x.c,0)||1;
+  const seg=rows.map((x,k)=>{const len=x.c/tot*c;const h='<circle cx="90" cy="90" r="'+r+'" stroke="'+PAL17[k%PAL17.length]+'" stroke-dasharray="'+Math.max(0,len-2).toFixed(1)+' '+c.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 90 90)"/>';off+=len;return h}).join('');
+  const t=rows[0];return '<svg class="dm17" viewBox="0 0 180 180"><circle cx="90" cy="90" r="'+r+'" class="dn17-t"/>'+seg+'<text x="90" y="86" text-anchor="middle" class="dm17-v">'+Math.round(t.p)+'%</text><text x="90" y="108" text-anchor="middle" class="dm17-k">'+esc(String(t.k).slice(0,7))+'</text></svg>';
+}
+function barRows(q,rows,{colors,lab,noRank}={}){
+  const mx=Math.max(1,...rows.map(r=>r.p)),top=Math.max(...rows.map(r=>r.c));
+  return '<div class="bars17'+(rows.length>6?' dense':'')+(noRank?' nr':'')+'">'+rows.map((r,i)=>'<button class="br17'+(r.c===top&&top>0?' top':'')+(hasF(q.id,r.v)?' on':'')+(colors?' col':'')+'" data-v="'+esc(String(r.v))+'"'+(colors?' style="--c:'+PAL17[i%PAL17.length]+'"':'')+'><span class="br17-no">'+(colors?'<i class="dot17"></i>':(i+1))+'</span><span class="br17-l"><b>'+esc(String(r.k))+'</b>'+(lab&&lab[r.v]?'<small>'+lab[r.v]+'</small>':r.d?'<small>'+esc(r.d)+'</small>':'')+'</span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i>'+(state.filters.length?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 응답에서는 '+Math.round(r.pa)+'%"></u>':'')+'</span><span class="br17-v"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span></button>').join('')+'</div>';
+}
 function mainViz(q,s,F,all){
   const rows=rqRows(q,s,F,all),[,n]=countBy(F,q);if(!n)return '<p class="q2-empty">이 조건에 맞는 답이 없어요</p>';
-  if(hasOpts(q.type)){const mx=Math.max(1,...rows.map(r=>r.p)),top=Math.max(...rows.map(r=>r.c));
-    return '<div class="bars17'+(rows.length>6?' dense':'')+'">'+rows.map((r,i)=>'<button class="br17'+(r.c===top&&top>0?' top':'')+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(String(r.v))+'"><span class="br17-no">'+(i+1)+'</span><span class="br17-l"><b>'+esc(String(r.k))+'</b>'+(r.d?'<small>'+esc(r.d)+'</small>':'')+'</span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i>'+(state.filters.length?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 응답에서는 '+Math.round(r.pa)+'%"></u>':'')+'</span><span class="br17-v"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span></button>').join('')+'</div>'}
-  if(q.type==='rating'){const L={1:'별로예요',2:'아쉬워요',3:'보통이에요',4:'좋아요',5:'아주 좋아요'};const mx=Math.max(1,...rows.map(r=>r.p));
-    return '<div class="cols17">'+[1,2,3,4,5].map(k=>{const r=rows.find(x=>x.v===k)||{p:0,c:0};return '<button class="cl17'+(k>=4?' hi':'')+(hasF(q.id,k)?' on':'')+'" data-v="'+k+'"><span class="cl17-p"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span><span class="cl17-b"><i data-h="'+(r.p/mx*100).toFixed(1)+'%"></i></span><span class="cl17-k"><b>'+k+'점</b><small>'+L[k]+'</small></span></button>'}).join('')+'</div>'}
-  if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);
-    return '<div class="np17"><div class="np16-bar">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><div class="np17-l">'+rows.map(r=>'<button class="np16-c'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' <small>'+r.d+'</small></span><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></button>').join('')+'</div>'+
-      '<div class="cols17 n11">'+cnt.map((c,k)=>'<div class="cl17 '+(k>=9?'g-a':k>=7?'g-b':'g-c')+'"><span class="cl17-p"><b>'+c+'</b></span><span class="cl17-b"><i data-h="'+(c/mx*100).toFixed(1)+'%"></i></span><span class="cl17-k"><b>'+k+'</b></span></div>').join('')+'</div></div>'}
-  const L=F.filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at);const mx=Math.max(1,...rows.map(r=>r.p));
+  const A=answered(F,q);
+  if(q.type==='single')return '<div class="mv17h"><div class="mvl">'+donutMulti(rows)+'<p class="mvl-c">1위가 전체의 '+Math.round(rows[0].p)+'%</p></div><div class="mvr">'+barRows(q,rows,{colors:true})+'</div></div>';
+  if(q.type==='multi'){const pk=A.map(r=>picks(r,q).length);const dist=[1,2,3,4].map(k=>pk.filter(x=>k===4?x>=4:x===k).length);const mx=Math.max(1,...dist);
+    return '<div class="mv17h"><div class="mvl"><div class="big17"><b>'+avg(pk).toFixed(1)+'<em>개</em></b><small>한 사람이 고른 평균</small></div><div class="pk17">'+dist.map((c,k)=>'<div><span>'+(k===3?'4개 이상':(k+1)+'개')+'</span><i><u style="width:'+(c/mx*100).toFixed(0)+'%"></u></i><b>'+c+'명</b></div>').join('')+'</div></div><div class="mvr">'+barRows(q,rows)+'</div></div>'}
+  if(q.type==='rating'){const v=A.map(r=>r.a[q.id]);const L={1:'별로예요',2:'아쉬워요',3:'보통이에요',4:'좋아요',5:'아주 좋아요'};
+    const seg=[5,4,3,2,1].map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<i class="rs'+k+'" style="flex:'+Math.max(.0001,r.p)+'" title="'+k+'점 '+Math.round(r.p)+'%"></i>'}).join('');
+    return '<div class="mv17h"><div class="mvl"><div class="hd17-g big">'+gauge16(avg(v),5)+'<b>'+avg(v).toFixed(1)+'<small>/ 5점</small></b></div><div class="rsb17">'+seg+'</div><p class="mvl-c">4점 이상 '+Math.round(v.filter(x=>x>=4).length/v.length*100)+'% · 2점 이하 '+Math.round(v.filter(x=>x<=2).length/v.length*100)+'%</p></div><div class="mvr">'+barRows(q,rows,{lab:L,noRank:true})+'</div></div>'}
+  if(q.type==='nps'){const v=A.map(r=>r.a[q.id]);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);const sc=Math.round((v.filter(x=>x>=9).length-v.filter(x=>x<=6).length)/v.length*100);
+    return '<div class="mv17h"><div class="mvl"><div class="big17"><b>'+(sc>0?'+':'')+sc+'</b><small>추천 점수 (−100 ~ +100)</small></div><div class="np16-bar">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><p class="mvl-c">추천한 사람 비율에서 추천하지 않은 사람 비율을 뺀 값이에요</p></div>'+
+      '<div class="mvr np17r"><div class="np17-l">'+rows.map(r=>'<button class="np16-c'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' <small>'+r.d+'</small></span><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></button>').join('')+'</div>'+
+      '<div class="k17">점수별 사람 수</div><div class="hs17">'+cnt.map((c,k)=>'<div class="'+(k>=9?'g-a':k>=7?'g-b':'g-c')+'"><b>'+c+'</b><span><i data-h="'+(c/mx*100).toFixed(1)+'%"></i></span><small>'+k+'</small></div>').join('')+'</div></div></div>'}
+  const L=uniqT(F,q);const mx=Math.max(1,...rows.map(r=>r.p));
   return '<div class="tx17"><div class="tx17-l"><div class="k17">자주 나온 이야기</div><div class="tx17-rows">'+(rows.length?rows.map(r=>'<button class="br17'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span class="br17-l"><b>'+esc(r.k)+'</b></span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i></span><span class="br17-v"><b>'+r.c+'</b><small>명</small></span></button>').join(''):'<p class="q2-empty">아직 묶을 만큼 의견이 모이지 않았어요</p>')+'</div></div>'+
-    '<div class="tx17-r"><div class="k17">최근 의견</div><div class="bb16">'+uniqT(F,q).slice(0,5).map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p><small>'+ago(r.at)+'</small></div>').join('')+'</div><button class="all17" id="txAll">의견 '+L.length+'개 모두 보기</button></div></div>';
+    '<div class="tx17-r"><div class="k17">최근 의견</div><div class="bb16">'+L.slice(0,5).map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p><small>'+ago(r.at)+'</small></div>').join('')+'</div><button class="all17" id="txAll">의견 '+F.filter(r=>r.a[q.id]).length+'개 모두 보기</button></div></div>';
 }
 function stats17(q,s,F){
   const A=answered(F,q),n=A.length,sk=F.length-n;let t=[];
@@ -4359,6 +4470,7 @@ function insights17(q,s,F,extra){
   if(sk>0)out.push(F.length+'명 중 '+sk+'명이 이 문항을 건너뛰었어요.');
   return out.slice(0,3);
 }
+function isTextQ(q){return q.type==='short'||q.type==='long'}
 function drawQTab(s,F,q){
   const box=$('#tQ');if(!box)return;const i=s.qs.indexOf(q),[,n]=countBy(F,q),H=hlTitle(q,F,s);
   const modes=segModes(q,s);state.segm=state.segm||{};let mode=modes.find(m=>m.id===state.segm[q.id])||modes[0];
@@ -4366,13 +4478,11 @@ function drawQTab(s,F,q){
   const side=q.type==='rating'?'<div class="hd17-g">'+gauge16(n?avg(F.map(r=>r.a[q.id]).filter(x=>x!=null)):0,5)+'<b>'+(n?H.big.replace('점',''):'-')+'<small>/ 5점</small></b></div>'
     :q.type==='single'&&n?donut17(rqRows(q,s,F,s.res)[0].p)
     :H.big?'<div class="hd17-n"><b>'+H.big+'</b><small>'+H.sub+'</small></div>':'';
-  box.innerHTML='<article class="mn17"><header class="hd17"><div class="hd17-x"><div class="c16-t"><span class="c16-no">Q'+(i+1)+'</span><span class="c16-ty">'+typeName(q)+'</span><span class="c16-n">'+n+'명 답함</span></div><p class="c16-q">'+esc(q.title||'(제목 없음)')+'</p><h2 class="hd17-h">'+H.h+'</h2></div>'+side+'</header>'+
-    '<div class="mv17">'+mainViz(q,s,F,s.res)+'</div><p class="ft17">'+(q.type==='nps'||q.type==='short'||q.type==='long'?'':'막대를 누르면 그 답을 고른 사람만 골라서 모든 탭의 결과가 함께 바뀌어요')+'</p></article>'+
-    '<aside class="sd17">'+stats17(q,s,F)+
-      '<section class="sg17"><div class="sg17-h"><b>나눠서 보기</b>'+(modes.length>1?'<div class="seg17">'+modes.map(m=>'<button class="'+(m===mode?'on':'')+'" data-m="'+m.id+'" title="'+esc(m.q.title)+'">'+m.label+'</button>').join('')+'</div>':mode?'<small>'+esc(mode.label)+'</small>':'')+'</div>'+
-        (mode&&mode.id!=='rq'?'<p class="sg17-q">기준: '+esc(mode.q.title)+'</p>':mode?'<p class="sg17-q">기준: '+esc(mode.q.title)+'</p>':'')+'<div class="sg17-c">'+sv.h+'</div></section>'+
-      '<section class="in17"><b>이렇게 읽을 수 있어요</b><ul>'+ins.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>'+
-    '</aside>';
+  box.innerHTML='<section class="top17"><div class="hd17-x"><div class="c16-t"><span class="c16-no">Q'+(i+1)+'</span><span class="c16-ty">'+typeName(q)+'</span><span class="c16-n">'+n+'명 답함</span></div><p class="c16-q">'+esc(q.title||'(제목 없음)')+'</p><h2 class="hd17-h">'+H.h+'</h2></div>'+stats17(q,s,F)+'</section>'+
+    '<div class="mid17"><article class="mn17"><div class="k17h"><b>'+(isTextQ(q)?'의견 한눈에 보기':'답 분포')+'</b><small>'+(isTextQ(q)?'주제를 누르면 그 의견을 쓴 사람만 골라 봐요':'막대를 누르면 그 답을 고른 사람만 골라서 모든 탭이 함께 바뀌어요')+'</small></div><div class="mv17">'+mainViz(q,s,F,s.res)+'</div></article>'+
+      '<section class="sg17"><div class="sg17-h"><b>나눠서 보기</b>'+(modes.length>1?'<div class="seg17">'+modes.map(m=>'<button class="'+(m===mode?'on':'')+'" data-m="'+m.id+'" title="'+esc(m.q.title)+'">'+(m.id==='rq'?'만족도와 함께':esc(tabLabel(m.q))+'별')+'</button>').join('')+'</div>':'')+'</div>'+
+        (mode?'<p class="sg17-q">기준: '+esc(mode.q.title)+'</p>':'')+'<div class="sg17-c">'+sv.h+'</div></section></div>'+
+    '<section class="in17"><b>이렇게 읽을 수 있어요</b><ul>'+ins.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>';
   $$('.seg17 button',box).forEach(b=>b.onclick=()=>{state.segm[q.id]=b.dataset.m;drawQTab(s,filtered(s),q);grow17(box,false)});
   const ta=$('#txAll',box);if(ta)ta.onclick=()=>openQ16(s,q);
   $$('.mv17 [data-v]',box).forEach(b=>b.onclick=()=>{const raw=b.dataset.v;const v=q.type==='rating'?+raw:raw;toggleF(q.id,v,fLabel(q,v))});
