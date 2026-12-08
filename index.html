@@ -2547,6 +2547,32 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .qr25-t b{display:block;font-size:15px;font-weight:700;color:var(--t1)}
 .qr25-t p{margin:4px 0 10px;font-size:13px;color:var(--t3);line-height:1.5}
 .qr25-i .qrerr{word-break:keep-all}
+/* 목표 창 .gs 가 AI 진행 단계 점(.gs)과 이름이 겹쳐 22px로 눌리던 문제 */
+.sheet .gs{display:flex;flex-direction:column;gap:4px;width:auto;height:auto;border:0;border-radius:0;background:none;animation:none;place-items:initial;transition:none}
+.sheet .gs::after{content:none}
+.ti17-go.sm25{width:24px;height:24px;padding:0;display:grid;place-items:center;font-size:14px}
+#qlist16.cmp25 .ql-r[data-id]:not(.ql-info){padding:6px 10px}
+#qlist16.cmp25 .ql-r[data-id]:not(.ql-info) .lx16 small{display:none}
+#qlist16.cmp25 .ql-r[data-id]:not(.ql-info) .ql-no{width:24px;height:24px;font-size:12px}
+#qlist16.cmp25 .ql-r[data-id]:not(.ql-info) .ql-ic{width:24px;height:24px}
+#qlist16.cmp25b .ql-r[data-id]:not(.ql-info){padding:4px 10px}
+#qlist16.cmp25b .ql-list{gap:0}
+/* 휴대폰 폭: 결과 위쪽 줄·탭·디자인 고르기 */
+@media (max-width:640px){
+  .d-top .meta{flex-wrap:wrap;row-gap:6px}
+  .d-top .meta .lq22,.d-top .meta .chip{white-space:nowrap}
+  .d-top .acts{flex:1 1 100%;min-width:0;flex-wrap:wrap;gap:8px;margin-left:0}
+  #rail17{flex-wrap:wrap;row-gap:8px}
+  #rail17 .tb17-s{flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+  #rail17 .tb17-s::-webkit-scrollbar{display:none}
+  .tr23-t{white-space:normal}
+  .ti17-q{white-space:normal}
+  .thsheet .thp{grid-template-columns:minmax(0,1fr)!important}
+  .thsheet .thr{display:none}
+  .thsheet .thl{width:auto}
+  .thsheet .thg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thsheet .thc-d{white-space:normal}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -3534,10 +3560,10 @@ function localInsights(s,F){
   const rq=s.qs.find(q=>q.type==='rating'),nq=s.qs.find(q=>q.type==='nps'),sq=s.qs.find(q=>q.type==='single'&&!state.filters.some(f=>f.qid===q.id));
   if(rq){const av=avg(F.map(r=>r.a[rq.id]).filter(v=>v!=null));out.push('<b>'+N+'명</b>의 평균 만족도는 <b>'+av.toFixed(1)+'점</b>이에요.')}
   if(rq&&sq){const g=sq.opts.map(o=>{const rr=F.filter(r=>r.a[sq.id]===o&&r.a[rq.id]!=null);return {o,n:rr.length,av:avg(rr.map(r=>r.a[rq.id]))}}).filter(x=>x.n>=4).sort((a,b)=>b.av-a.av);
-    if(g.length>=2)out.push('<b>'+esc(g[0].o)+'</b>'+jo(g[0].o,'이가')+' '+g[0].av.toFixed(1)+'점으로 가장 높고, <b>'+esc(g[g.length-1].o)+'</b>'+jo(g[g.length-1].o,'은는')+' '+g[g.length-1].av.toFixed(1)+'점으로 가장 낮아요.')}
+    if(g.length>=2)out.push('만족도는 <b>'+esc(gk17(g[0].o))+'</b>'+jo(gk17(g[0].o),'이가')+' '+g[0].av.toFixed(1)+'점으로 가장 높고, <b>'+esc(gk17(g[g.length-1].o))+'</b>'+jo(gk17(g[g.length-1].o),'은는')+' '+g[g.length-1].av.toFixed(1)+'점으로 가장 낮아요.')}
   const sq2=s.qs.filter(q=>q.type==='single'&&q!==sq&&!state.filters.some(f=>f.qid===q.id))[0];
   if(sq2&&rq){const [c]=countBy(F,sq2);const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top){const rr=F.filter(r=>r.a[sq2.id]===top[0]);const av=avg(rr.map(r=>r.a[rq.id]).filter(v=>v!=null)),avAll=avg(F.map(r=>r.a[rq.id]).filter(v=>v!=null));
-    out.push('<b>'+esc(top[0])+'</b>'+jo(top[0],'을를')+' 아쉽다고 고른 사람이 '+Math.round(top[1]/N*100)+'%로 가장 많아요'+(Math.abs(av-avAll)>=.15?'. 이들의 만족도는 평균보다 '+(av<avAll?'낮아요':'높아요')+'.':'.'))}}
+    const tl=tabLabel(sq2);out.push('<b>'+esc(tl)+'</b>'+jo(tl,'은는')+' ‘'+esc(top[0])+'’'+jo(top[0],'이가')+' '+Math.round(top[1]/N*100)+'%로 가장 많아요'+(Math.abs(av-avAll)>=.15?'. 이들의 만족도는 평균보다 '+(av<avAll?'낮아요':'높아요')+'.':'.'))}}
   const tq=s.qs.find(q=>q.type==='long'||q.type==='short');
   if(tq&&out.length<3){const ths=themesFor(tq,s);const c={};let n=0;F.forEach(r=>{if(r.a[tq.id]){n++;themeOf(r.a[tq.id],ths).forEach(t=>c[t]=(c[t]||0)+1)}});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top&&n)out.push('자유 의견에서는 <b>‘'+esc(top[0])+'’</b> 이야기가 가장 많았어요.')}
   if(nq&&out.length<3){const v=F.map(r=>r.a[nq.id]).filter(x=>x!=null);const sc=Math.round((v.filter(x=>x>=9).length-v.filter(x=>x<=6).length)/(v.length||1)*100);out.push('추천 점수는 <b>'+(sc>0?'+':'')+sc+'</b>이에요.')}
@@ -4997,6 +5023,8 @@ function hbar17(items,{min=0,max,ref,fmt,unit}){
   return '<div class="hb17">'+items.map(it=>'<div class="hb17-r'+(it.v>=ref?' up':'')+'"><span class="hb17-l" title="'+esc(it.k)+'">'+esc(it.k)+'<small>'+it.n+'명</small></span><span class="hb17-t"><i style="width:'+W(Math.max(min,it.v))+'%"></i>'+(ref!=null?'<u style="left:'+W(ref)+'%"></u>':'')+'</span><b>'+fmt(it.v)+unit+'</b></div>').join('')+
     (ref!=null?'<div class="hb17-ref">세로선은 전체 평균 '+fmt(ref)+unit+'이에요</div>':'')+'</div>';
 }
+/* ‘~해요’처럼 말로 된 보기는 뒤에 ‘그룹’을 붙여 문장이 자연스럽게 */
+const gk17=k=>/[요다음]$/.test(String(k).trim())?String(k)+' 그룹':String(k);
 function segViz(q,s,F,mode){
   if(!mode)return {h:'<p class="q2-empty">나눠 볼 객관식 문항이 없어요</p>',ins:[]};
   const ins=[];
@@ -5009,23 +5037,23 @@ function segViz(q,s,F,mode){
   const sq=mode.q,G=groupsOf(sq,F);
   if(q.type==='rating'){const it=G.map(g=>{const v=g.R.map(r=>r.a[q.id]).filter(x=>x!=null);return {k:g.k,n:v.length,v:v.length?avg(v):null}}).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);
     const ref=avg(F.map(r=>r.a[q.id]).filter(x=>x!=null));
-    if(it.length>1)ins.push('<b>'+esc(it[0].k)+'</b>'+jo(it[0].k,'이가')+' '+it[0].v.toFixed(1)+'점으로 가장 만족하고, <b>'+esc(it[it.length-1].k)+'</b>'+jo(it[it.length-1].k,'은는')+' '+it[it.length-1].v.toFixed(1)+'점이에요. 차이는 '+(it[0].v-it[it.length-1].v).toFixed(1)+'점이에요.');
+    if(it.length>1)ins.push('<b>'+esc(gk17(it[0].k))+'</b>'+jo(gk17(it[0].k),'이가')+' '+it[0].v.toFixed(1)+'점으로 가장 만족하고, <b>'+esc(gk17(it[it.length-1].k))+'</b>'+jo(gk17(it[it.length-1].k),'은는')+' '+it[it.length-1].v.toFixed(1)+'점이에요. 차이는 '+(it[0].v-it[it.length-1].v).toFixed(1)+'점이에요.');
     return {h:hbar17(it,{min:1,max:5,ref,fmt:v=>v.toFixed(1),unit:'점'}),ins}}
   if(q.type==='nps'){const sc=R=>{const v=R.map(r=>r.a[q.id]).filter(x=>x!=null);return v.length?Math.round((v.filter(x=>x>=9).length-v.filter(x=>x<=6).length)/v.length*100):null};
     const it=G.map(g=>({k:g.k,n:g.R.length,v:sc(g.R)})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);const ref=sc(F);
-    if(it.length>1)ins.push('추천 점수는 <b>'+esc(it[0].k)+'</b>'+jo(it[0].k,'이가')+' '+(it[0].v>0?'+':'')+it[0].v+'로 가장 높고, <b>'+esc(it[it.length-1].k)+'</b>'+jo(it[it.length-1].k,'이가')+' '+(it[it.length-1].v>0?'+':'')+it[it.length-1].v+'로 가장 낮아요.');
+    if(it.length>1)ins.push('추천 점수는 <b>'+esc(gk17(it[0].k))+'</b>'+jo(gk17(it[0].k),'이가')+' '+(it[0].v>0?'+':'')+it[0].v+'로 가장 높고, <b>'+esc(gk17(it[it.length-1].k))+'</b>'+jo(gk17(it[it.length-1].k),'이가')+' '+(it[it.length-1].v>0?'+':'')+it[it.length-1].v+'로 가장 낮아요.');
     return {h:hbar17(it,{min:-100,max:100,ref,fmt:v=>(v>0?'+':'')+v,unit:''}),ins}}
   if(q.type==='short'||q.type==='long'){const ths=themesFor(q,s);
     const it=G.map(g=>{const A=g.R.filter(r=>r.a[q.id]);const t={};A.forEach(r=>themeOf(r.a[q.id],ths).forEach(x=>t[x]=(t[x]||0)+1));const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];return {k:g.k,n:A.length,top}});
     const mx=Math.max(1,...it.map(x=>x.n));
-    const b=it.slice().sort((a,b)=>b.n-a.n)[0];if(b)ins.push('의견은 <b>'+esc(b.k)+'</b>에서 '+b.n+'개로 가장 많이 나왔어요'+(b.top?'. 주로 ‘'+esc(b.top[0])+'’ 이야기예요.':'.'));
+    const b=it.slice().sort((a,b)=>b.n-a.n)[0];if(b)ins.push('의견은 <b>'+esc(gk17(b.k))+'</b>에서 '+b.n+'개로 가장 많이 나왔어요'+(b.top?'. 주로 ‘'+esc(b.top[0])+'’ 이야기예요.':'.'));
     return {h:'<div class="hb17">'+it.map(x=>'<div class="hb17-r"><span class="hb17-l">'+esc(x.k)+'<small>의견 '+x.n+'개</small></span><span class="hb17-t"><i style="width:'+(x.n/mx*100).toFixed(1)+'%"></i></span><b class="tp17">'+(x.top?esc(x.top[0]):'-')+'</b></div>').join('')+'<div class="hb17-ref">오른쪽은 그 그룹에서 가장 많이 나온 이야기예요</div></div>',ins}}
   /* 객관식·복수 선택: 그룹마다 100% 막대 */
   const opts=q.opts,col=o=>PAL17[opts.indexOf(o)%PAL17.length];
   const lines=G.map(g=>{const A=answered(g.R,q);const c={};A.forEach(r=>picks(r,q).forEach(o=>c[o]=(c[o]||0)+1));const tot=q.type==='multi'?A.length:Math.max(1,A.length);return {k:g.k,n:A.length,c,tot}});
   const rows=rqRows(q,s,F,s.res),top=rows[0]&&rows[0].v;
   if(top!=null&&lines.length>1){const sh=lines.map(l=>({k:l.k,p:l.n?(l.c[top]||0)/l.n*100:0})).sort((a,b)=>b.p-a.p);
-    ins.push('‘'+esc(top)+'’'+jo(top,'을를')+' 고른 비율은 <b>'+esc(sh[0].k)+'</b>에서 '+Math.round(sh[0].p)+'%로 가장 높고, <b>'+esc(sh[sh.length-1].k)+'</b>에서 '+Math.round(sh[sh.length-1].p)+'%로 가장 낮아요.')}
+    ins.push('‘'+esc(top)+'’'+jo(top,'을를')+' 고른 비율은 <b>'+esc(gk17(sh[0].k))+'</b>에서 '+Math.round(sh[0].p)+'%로 가장 높고, <b>'+esc(gk17(sh[sh.length-1].k))+'</b>에서 '+Math.round(sh[sh.length-1].p)+'%로 가장 낮아요.')}
   const h=q.type==='single'?
     '<div class="lg17">'+opts.map(o=>'<span><i style="background:'+col(o)+'"></i>'+esc(o)+'</span>').join('')+'</div><div class="sk17">'+lines.map(l=>'<div class="sk17-r"><span class="hb17-l">'+esc(l.k)+'<small>'+l.n+'명</small></span><span class="sk17-b">'+opts.map(o=>{const p=(l.c[o]||0)/l.tot*100;return p>0?'<i style="flex:'+p.toFixed(2)+';background:'+col(o)+'" title="'+esc(o)+' '+Math.round(p)+'%">'+(p>=12?Math.round(p)+'%':'')+'</i>':''}).join('')+'</span></div>').join('')+'</div>'
     :hbar17(lines.map(l=>({k:l.k,n:l.n,v:l.n?(l.c[top]||0)/l.n*100:0})).sort((a,b)=>b.v-a.v),{min:0,max:100,ref:rows[0]?rows[0].p:null,fmt:v=>Math.round(v),unit:'%'})+'<div class="hb17-ref">막대는 그 그룹에서 ‘'+esc(top||'')+'’'+jo(top||'가','을를')+' 고른 비율이에요</div>';
@@ -5638,7 +5666,7 @@ const DEMO_DEFS=[
   {id:'d10',type:'rating',title:'강의자료와 LMS는 쓰기 편했나요?',g:{m:3.4}},
   {id:'d11',type:'single',title:'과제 양은 어땠나요?',opts:['너무 적어요','적당해요','조금 많아요','너무 많아요'],g:{w:[4,38,40,18]}},
   {id:'d12',type:'rating',title:'교수님과 소통은 잘 됐나요?',g:{m:3.5}},
-  {id:'d13',type:'single',title:'다음 학기에 비대면 수업을 더 들을 생각이 있나요?',opts:['많이 듣고 싶어요','몇 과목은요','별로 없어요','전혀 없어요'],g:{w:[22,46,22,10],tilt:-1}},
+  {id:'d13',type:'single',title:'다음 학기에 비대면 수업을 더 들을 생각이 있나요?',opts:['많이 듣고 싶어요','몇 과목은 듣고 싶어요','별로 없어요','전혀 없어요'],g:{w:[22,46,22,10],tilt:-1}},
   {id:'d14',type:'nps',title:'지금 수업 방식을 친구에게 얼마나 추천하고 싶나요?',g:{m:6.2}},
   {id:'d15',type:'long',title:'수업 운영에 바라는 점을 적어 주세요',req:false}]},
  {id:'demo5',n:52,days:14,upd:30,title:'대학생 생활·진로 종합 조사',desc:'요즘 대학생의 생활과 진로 고민을 넓게 여쭤요. 이름은 남지 않고, 약 4분 걸려요.',
@@ -6052,7 +6080,7 @@ drawQTab=function(s,F,q){
 /* 예전에 저장된 기본 설문: 바뀐 문항 제목·보기로 옮기기 */
 (function(){
   const M={'주로 사는 메뉴를 모두 골라 주세요':'주로 사는 메뉴는 무엇인가요?','비대면 수업의 좋은 점을 모두 골라 주세요':'비대면 수업의 좋은 점은 무엇인가요?','비대면 수업에서 어려웠던 점을 모두 골라 주세요':'비대면 수업에서 어려웠던 점은 무엇인가요?','생활비 중 부담이 큰 항목을 모두 골라 주세요':'생활비 중 부담이 큰 항목은 무엇인가요?','진로를 위해 준비하고 있는 것을 모두 골라 주세요':'진로를 위해 준비하고 있는 것은 무엇인가요?'};
-  const O={c4:{'3천~5천 원':'3천~4천 원대','5천~7천 원':'5천~6천 원대'},e3:{'30분~1시간':'30~59분','2시간 이상':'2시간 초과'},e6:{'주 10~20시간':'주 10~19시간'},d8:{'3~6시간':'3~5시간','6~10시간':'6~9시간'},e5:{'30~50만 원':'30~49만 원','50~80만 원':'50~79만 원'},e9:{'2~3시간':'2~3시간','2~4시간':'2~3시간','4~6시간':'4~5시간'}};
+  const O={d13:{'몇 과목은요':'몇 과목은 듣고 싶어요'},c4:{'3천~5천 원':'3천~4천 원대','5천~7천 원':'5천~6천 원대'},e3:{'30분~1시간':'30~59분','2시간 이상':'2시간 초과'},e6:{'주 10~20시간':'주 10~19시간'},d8:{'3~6시간':'3~5시간','6~10시간':'6~9시간'},e5:{'30~50만 원':'30~49만 원','50~80만 원':'50~79만 원'},e9:{'2~3시간':'2~3시간','2~4시간':'2~3시간','4~6시간':'4~5시간'}};
   let ch=0;['demo3','demo4','demo5'].forEach(id=>{const s=S(id);if(!s)return;
     s.qs.forEach(q=>{if(M[q.title]){q.title=M[q.title];ch=1}const m=O[q.id];if(!m||!q.opts)return;
       if(q.opts.some(o=>m[o]&&m[o]!==o)){q.opts=q.opts.map(o=>m[o]||o);ch=1;s.res.forEach(r=>{const v=r.a[q.id];if(typeof v==='string'&&m[v])r.a[q.id]=m[v]})}})});
@@ -6073,6 +6101,36 @@ async function qrInject25(s){
     const d=$('#qr25d',sh);d.disabled=false;d.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=(s.title||'설문').replace(/[\\/:*?"<>|]/g,'').slice(0,40)+'_QR.png';document.body.appendChild(a);a.click();a.remove();toast('QR 이미지를 저장했어요')}}
   catch(e){$('#qr25',sh).innerHTML='<p class="qrerr">인터넷에 연결되지 않아<br>QR을 만들지 못했어요</p>'}
 };
+
+/* ---- ④ 한 줄 글자가 잘리지 않게: 자간 → 크기 순서로 줄이고, 그래도 넘치면 전체 문장을 title로 ---- */
+function fitLine25(el,minFs=12){
+  if(!el||!el.offsetWidth)return;el.title=el.title||el.textContent.trim();
+  el.style.letterSpacing='';el.style.fontSize='';
+  if(el.scrollWidth<=el.clientWidth+1)return;
+  for(const ls of ['-.02em','-.035em']){el.style.letterSpacing=ls;if(el.scrollWidth<=el.clientWidth+1)return}
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(fs>minFs&&el.scrollWidth>el.clientWidth+1){fs-=.5;el.style.fontSize=fs+'px'}
+}
+function fitTiles25(){
+  $$('#tiles17 .ti17').forEach(t=>{const q=$('.ti17-q',t),g=$('.ti17-go',t);if(!q||!g)return;
+    g.classList.remove('sm25');g.textContent='분석 보기 ›';q.style.letterSpacing='';q.style.fontSize='';
+    if(q.scrollWidth>q.clientWidth+1){g.classList.add('sm25');g.textContent='›';g.title='분석 보기'}
+    fitLine25(q,12)});
+}
+const _drawRQ25=drawRQ;
+drawRQ=function(s,F,anim){_drawRQ25(s,F,anim);requestAnimationFrame(fitTiles25)};
+addEventListener('resize',()=>{clearTimeout(window._ft25);window._ft25=setTimeout(()=>{fitTiles25();$$('.side .tt,#side .tt').forEach(e=>fitLine25(e,12))},150)});
+/* 왼쪽 설문 목록 제목, 편집기 문항 목록 제목 */
+const _drawQList25b=drawQList;
+drawQList=function(){_drawQList25b();const L=$('#qlist16');if(!L)return;$$('.lx16 b',L).forEach(b=>{b.title=b.textContent});
+  /* 문항이 많아 목록이 넘치면 한 줄씩 촘촘하게 (설명 줄 숨김 → 간격 줄임) */
+  L.classList.remove('cmp25','cmp25b');if(L.scrollHeight>L.clientHeight+1){L.classList.add('cmp25');if(L.scrollHeight>L.clientHeight+1)L.classList.add('cmp25b')}};
+addEventListener('resize',()=>{clearTimeout(window._ql25);window._ql25=setTimeout(()=>{if($('#qlist16'))drawQList()},200)});
+(function(){const fitSide=()=>$$('#side .sname .tt').forEach(e=>fitLine25(e,12));let t=0;
+  const go=()=>{const sd=$('#side');if(!sd)return setTimeout(go,300);new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fitSide,60)}).observe(sd,{childList:true,subtree:true});fitSide()};go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitSide();fitTiles25()})})();
+/* 표·목록에서 말줄임된 칸은 마우스를 올리면 전체 내용을 보여 줘요 */
+document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('#tblBox td,#tblBox th,.ti17-q,.sname .tt,.hb17-l');if(c&&!c.title&&c.scrollWidth>c.clientWidth+1)c.title=c.textContent.trim()},{passive:true});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
