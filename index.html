@@ -1314,6 +1314,132 @@ html.dark .rs-trend .trend .ar{fill:rgba(255,255,255,.05)}
 .rq-chart.split{align-items:stretch}
 .rq-quotes{display:flex;flex-direction:column;justify-content:center}
 .rk p b{font-weight:650;color:var(--blue)}
+/* v14 첨부 */
+.attbox{margin:2px 0 4px}
+.attchip{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 8px 8px 10px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--line)}
+.attic{width:32px;height:32px;border-radius:9px;background:var(--card);display:grid;place-items:center;color:var(--t2);flex:none}
+.attx{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.attx b{font-size:13.5px;font-weight:650;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.attx small{font-size:12px;color:var(--t3);font-weight:500}
+.attdel{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--t3);flex:none}
+.attdel:hover{background:var(--hover);color:var(--t1)}
+.attspin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--t1);animation:attspin .9s linear infinite}
+@keyframes attspin{to{transform:rotate(360deg)}}
+.comp.drop{outline:2px dashed var(--t3);outline-offset:-6px}
+.cblank{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--t2);flex:none;transition:background .12s}
+.cblank:hover{background:var(--hover);color:var(--t1)}
+/* ===== v15 결과 화면: 숫자 한 줄 → 핵심 결론 → 목차 + 문항 카드 ===== */
+.rp2{position:relative;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;margin:0 -24px -20px;padding:0 24px 28px;display:flex;flex-direction:column;gap:14px}
+.r2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex:none;position:sticky;top:0;z-index:3;background:var(--bg);padding-top:2px}
+.r2-tabs button{height:40px;padding:0 4px;margin-right:18px;font-size:14.5px;font-weight:600;color:var(--t3);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.r2-tabs button.on{color:var(--t1);border-bottom-color:var(--t1)}
+.r2-tabs button:not(.on):hover{color:var(--t1)}
+.r2-tabs span{font-size:12px;font-weight:700;color:var(--t2);background:var(--sub-bg);border-radius:6px;padding:2px 7px}
+/* 숫자 카드 */
+.r2-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:12px;flex:none}
+.k2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;display:flex;flex-direction:column;min-width:0}
+.k2>small{font-size:13px;font-weight:600;color:var(--t2);display:flex;align-items:center;gap:6px}
+.k2>small span:not(.help){font-weight:500;color:var(--t3)}
+.k2>b{display:flex;align-items:baseline;gap:3px;margin:10px 0 6px;font-size:32px;font-weight:750;letter-spacing:-.03em;color:var(--t1);line-height:1;font-variant-numeric:tabular-nums}
+.k2>b em{font-style:normal;font-size:16px;font-weight:600;color:var(--t2)}
+.k2>p{font-size:13px;color:var(--t2);font-weight:500;line-height:1.45;margin:0}
+.k2 .up{color:var(--green)}.k2 .down{color:var(--red)}
+.k2.kt{padding-bottom:10px}
+.k2.kt .trend{flex:1;min-height:92px;margin-top:6px}
+/* 핵심 결론: 세 줄을 가로로 */
+.r2-ai{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;flex:none}
+.r2-ai .c-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.r2-ai .c-head .ic{display:none}
+.r2-ai .c-head h3{font-size:15px;font-weight:700;color:var(--t1);margin-right:auto;letter-spacing:-.01em}
+.r2-ai .c-head .sp{display:none}
+.r2-ai .c-head .btn{height:32px;padding:0 12px;font-size:13px;font-weight:600;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--t1)}
+.r2-ai .c-head .btn:hover{background:var(--hover)}
+.r2-ai #aiUl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.r2-ai #aiUl li{display:flex;gap:10px;align-items:flex-start;background:var(--sub-bg);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:var(--t1);font-weight:500;min-height:0}
+.r2-ai #aiUl li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--t1);color:var(--card);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.r2-ai #aiUl li b{font-weight:700}
+.r2-ai .foot{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--t3);font-weight:500}
+/* 목차 + 문항 */
+.r2-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.r2-toc{position:sticky;top:54px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+.toc-h{font-size:12px;font-weight:600;color:var(--t3);padding:4px 8px 8px}
+.r2-toc button[data-id]{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;text-align:left;font-size:13.5px;font-weight:500;color:var(--t2);min-width:0}
+.r2-toc button[data-id]:hover{background:var(--hover);color:var(--t1)}
+.r2-toc button.on{background:var(--sub-bg);color:var(--t1);font-weight:650}
+.r2-toc .tn{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums}
+.r2-toc button.on .tn{background:var(--t1);border-color:var(--t1);color:var(--card)}
+.r2-toc .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2-toc .tf{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.toc-all{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 8px 4px;border-top:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--t2)}
+.toc-all:hover{color:var(--t1)}
+.r2-qs{display:flex;flex-direction:column;gap:14px;min-width:0}
+.q2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px 20px;scroll-margin-top:60px}
+.q2.fq{border-color:rgba(var(--blue-rgb),.45)}
+.q2-h{margin-bottom:16px}
+.q2-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--t3)}
+.q2-no{color:var(--t1);background:var(--sub-bg);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700}
+.q2-cnt{margin-left:auto;font-weight:500}
+.q2-h h3{font-size:19px;font-weight:700;color:var(--t1);letter-spacing:-.02em;line-height:1.4;margin:10px 0 4px}
+.q2-take{font-size:14.5px;font-weight:500;color:var(--t2);margin:0;line-height:1.5}
+/* 가로 막대: 이름·숫자 한 줄, 막대 한 줄 (Formbricks처럼) */
+.b2s{display:flex;flex-direction:column;gap:4px}
+.b2{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:7px;align-items:baseline;padding:9px 10px;margin:0 -10px;border-radius:10px;text-align:left;transition:background .12s}
+.b2:hover{background:var(--hover)}
+.b2.on{background:rgba(var(--blue-rgb),.07)}
+.b2l{display:flex;align-items:baseline;gap:10px;min-width:0}
+.b2l b{font-size:15px;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:8px}
+.b2l small{font-size:13px;color:var(--t3);font-weight:500;white-space:nowrap}
+.b2v{display:flex;align-items:baseline;gap:8px;justify-self:end;font-variant-numeric:tabular-nums}
+.b2v b{font-size:15px;font-weight:700;color:var(--t1)}
+.b2v small{font-size:13px;color:var(--t3);font-weight:500;min-width:36px;text-align:right}
+.b2t{grid-column:1/-1;position:relative;height:10px;border-radius:99px;background:var(--sub-bg)}
+.b2t i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--bar);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.b2.top .b2t i,.b2.on .b2t i{background:var(--blue)}
+.b2t u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--t1);border-radius:2px;opacity:.55}
+.q2-note{font-size:12.5px;color:var(--t3);margin:10px 0 0;font-weight:500}
+.q2-empty{font-size:14px;color:var(--t3);margin:6px 0}
+/* 별점·추천 점수: 왼쪽 큰 숫자, 오른쪽 막대 */
+.q2-split{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.big2{background:var(--sub-bg);border-radius:12px;padding:18px 18px 16px}
+.big2 b{display:flex;align-items:baseline;gap:2px;font-size:40px;font-weight:750;letter-spacing:-.03em;color:var(--t1);line-height:1}
+.big2 b em{font-style:normal;font-size:18px;font-weight:600;color:var(--t2)}
+.big2 small{display:block;font-size:12.5px;color:var(--t3);font-weight:600;margin-top:8px}
+.big2 p{font-size:13.5px;color:var(--t2);font-weight:500;margin:10px 0 0;line-height:1.45}
+.big2 p strong{color:var(--t1);font-weight:700}
+.seg2{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 12px}
+.seg2 i,.dot2{background:var(--bar)}
+.seg2 i.sg-추천,.dot2.sg-추천{background:var(--blue)}
+.seg2 i.sg-중립,.dot2.sg-중립{background:#9AA1AC}
+.dot2{display:inline-block;width:9px;height:9px;border-radius:3px}
+/* 서술형: 의견 카드 */
+.q2-sub{font-size:13px;font-weight:600;color:var(--t2);margin:4px 0 8px}
+.qs-h{display:flex;align-items:center;gap:10px;margin-top:18px}
+.qs-h span{margin-right:auto}
+.q2-find{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--t3);width:220px}
+.q2-find:focus-within{border-color:var(--t1)}
+.q2-find input{border:0;outline:0;background:transparent;font-size:13px;color:var(--t1);flex:1;min-width:0;font-weight:500}
+.qt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qt2 blockquote{margin:0;background:var(--sub-bg);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.qt2 blockquote p{margin:0;font-size:14.5px;line-height:1.6;color:var(--t1);font-weight:500}
+.qt2 blockquote small{font-size:12px;color:var(--t3);font-weight:500}
+.qt2 mark{background:rgba(var(--blue-rgb),.16);color:inherit;border-radius:3px;padding:0 1px}
+.qt2 .q2-empty{grid-column:1/-1}
+.q2-more{margin-top:12px;height:36px;width:100%;border-radius:9px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--t2)}
+.q2-more:hover{background:var(--hover);color:var(--t1)}
+.q2-foot{font-size:12px;color:var(--t3);margin:2px 0 0;text-align:right}
+/* 머리: 안내 문구 짧게 */
+#dash .fbar .hint{font-size:12.5px}
+@media (max-width:1000px){.r2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k2.kt{grid-column:1/-1}.r2-ai #aiUl{grid-template-columns:1fr}.r2-body{grid-template-columns:1fr}.r2-toc{display:none}.q2-split{grid-template-columns:1fr}.qt2{grid-template-columns:1fr}.rp2{margin:0;padding:0 0 20px}}
+@media print{.rp2{overflow:visible}.r2-toc,.r2-tabs{display:none}.r2-body{grid-template-columns:1fr}}
+/* 빈칸 없애기: 숫자 카드 높이를 그래프 카드에 맞춤, 결론은 칸 없이 세로선으로 나눔 */
+.k2.kt .trend{flex:none;height:74px;min-height:0;margin-top:4px}
+.r2-ai #aiUl{gap:0}
+.r2-ai #aiUl li{background:none;border-radius:0;padding:4px 22px;border-left:1px solid var(--line)}
+.r2-ai #aiUl li:first-child{padding-left:0;border-left:0}
+.r2-ai #aiUl li:last-child{padding-right:0}
+.b2.nps .b2t i,.b2.nps.sg-비추천 .b2t i{background:var(--bar)}
+.b2.nps.sg-추천 .b2t i{background:var(--blue)}
+.b2.nps.sg-중립 .b2t i{background:#9AA1AC}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -3267,6 +3393,164 @@ renderResults=function(u){const first=!u||!$('#dash');_rr10(u);const s=S(state.s
   drawRQ(s,filtered(s),first);const a=$('#rsAll');if(a){a.textContent='응답 '+s.res.length+'개 모두 보기 →';a.onclick=()=>tableSheet(s)}};
 document.addEventListener('keydown',e=>{if(state.view!=='results'||e.target.matches('input,textarea,select')||$('.full,.sheet'))return;
   if(e.key==='ArrowRight'){const b=$('#rqN');if(b&&!b.disabled)b.click()}else if(e.key==='ArrowLeft'){const b=$('#rqP');if(b&&!b.disabled)b.click()}});
+
+/* ========= v14: + 버튼 = 파일 첨부, 빈 설문은 따로 ========= */
+state.attach=null;
+const ATT_ACCEPT='.txt,.md,.csv,.pdf,.docx';
+async function readAttach(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(['txt','md','csv'].includes(ext))return await f.text();
+  if(ext==='pdf'){
+    const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+    const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;let out='';
+    for(let i=1;i<=Math.min(doc.numPages,30);i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();out+=tc.items.map(x=>x.str).join(' ')+'\n';if(out.length>20000)break}
+    return out;
+  }
+  if(ext==='docx'){
+    if(!window.mammoth)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    const r=await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value||'';
+  }
+  throw new Error('형식');
+}
+function drawAttach(){
+  const f=$('#askF');if(!f)return;let box=$('#attBox',f);
+  if(!state.attach){if(box)box.remove();f.classList.remove('hasatt');syncSend();return}
+  if(!box){box=document.createElement('div');box.id='attBox';box.className='attbox';f.insertBefore(box,$('.cbar',f))}
+  const a=state.attach;f.classList.add('hasatt');
+  box.innerHTML='<div class="attchip'+(a.loading?' ld':'')+'"><span class="attic">'+(a.loading?'<i class="attspin"></i>':ic('file',17))+'</span><span class="attx"><b>'+esc(a.name)+'</b><small>'+(a.loading?'내용을 읽는 중이에요':a.err?esc(a.err):'글자 '+a.text.length.toLocaleString()+'자 · 이 내용으로 문항을 만들어요')+'</small></span><button type="button" class="attdel" aria-label="첨부 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  $('.attdel',box).onclick=()=>{state.attach=null;drawAttach();$('#askI').focus()};
+  syncSend();
+}
+function syncSend(){const ta=$('#askI'),b=$('#askB');if(!ta||!b)return;b.disabled=!(ta.value.trim()||(state.attach&&state.attach.text&&!state.attach.loading))}
+async function pickAttach(file){
+  if(!file)return;
+  if(file.size>15*1024*1024)return toast('15MB보다 작은 파일만 올릴 수 있어요');
+  state.attach={name:file.name,text:'',loading:true};drawAttach();
+  try{const t=(await readAttach(file)).replace(/\s+\n/g,'\n').replace(/[ \t]{2,}/g,' ').trim();
+    if(!t)throw new Error('빈');state.attach={name:file.name,text:t};drawAttach();
+    const ta=$('#askI');if(ta&&!ta.value.trim())ta.placeholder='무엇을 묻고 싶은지 적어 주세요. 비워 두면 파일 내용만 보고 만들어요';
+  }catch(e){state.attach={name:file.name,text:'',err:e.message==='형식'?'TXT·MD·CSV·PDF·DOCX 파일만 읽을 수 있어요':'글자를 읽지 못했어요. 스캔한 PDF는 안 돼요'};drawAttach()}
+}
+const _renderHome14=renderHome;
+renderHome=function(){
+  _renderHome14();
+  const cb=$('#cNew');if(!cb)return;
+  cb.dataset.tip='파일 첨부 (PDF·Word·TXT)';cb.setAttribute('aria-label','파일 첨부');
+  const inp=document.createElement('input');inp.type='file';inp.accept=ATT_ACCEPT;inp.hidden=true;inp.id='attIn';cb.after(inp);
+  cb.onclick=()=>inp.click();inp.onchange=()=>{pickAttach(inp.files[0]);inp.value=''};
+  const st=$('.cstep',$('#askF'));
+  (st||cb).insertAdjacentHTML('afterend','<button type="button" class="cblank" id="cBlank">'+ic('edit',15)+'빈 설문으로 시작</button>');
+  $('#cBlank').onclick=newBlank;
+  const f=$('#askF'),ta=$('#askI');
+  ta.addEventListener('input',syncSend);
+  /* 파일을 입력창에 끌어다 놓아도 첨부돼요 */
+  f.addEventListener('dragover',e=>{e.preventDefault();f.classList.add('drop')});
+  f.addEventListener('dragleave',()=>f.classList.remove('drop'));
+  f.addEventListener('drop',e=>{e.preventDefault();f.classList.remove('drop');pickAttach(e.dataTransfer.files[0])});
+  /* 주제 없이 파일만 있어도 만들 수 있게 */
+  f.onsubmit=e=>{e.preventDefault();const v=ta.value.trim();const a=state.attach&&state.attach.text&&!state.attach.loading?state.attach:null;
+    if(!v&&!a){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');ta.focus();return}
+    $('#askB').classList.add('go');
+    const topic=v||a.name.replace(/\.[^.]+$/,'');state.attachUse=a;state.attach=null;createFromTopic(topic)};
+  if(state.attach)drawAttach();
+};
+/* AI에 첨부 내용을 같이 보내요 */
+const _askClaude14=askClaude;
+askClaude=function(system,prompt,max){
+  const a=state.attachUse;
+  if(a&&/설문/.test(system)&&/^주제:/.test(prompt)){
+    state.attachUse=null;state.attach=null;
+    prompt='참고 자료 ('+a.name+'):\n"""\n'+a.text.slice(0,9000)+'\n"""\n이 자료의 내용에 맞춰 문항을 만들어 줘. 자료에 나온 실제 이름·항목을 보기에 써.\n\n'+prompt;
+  }
+  return _askClaude14(system,prompt,max);
+};
+
+/* ========= v15: 결과 화면 다시 짜기 =========
+   참고: Formbricks·Typeform·Tally·Microsoft Forms·SurveyMonkey·Fillout·forms.app·Odoo·Jotform·Pew
+   ① 위: 숫자 카드 한 줄  ② 핵심 결론  ③ 왼쪽 문항 목차 + 오른쪽 문항 카드를 위에서 아래로 한 번에 */
+function dashBody(s){
+  const rq=s.qs.find(q=>q.type==='rating');
+  const k=(id,l,unit,help)=>'<div class="k2"><small>'+l+(help?' <span class="help" data-tip="'+help+'">?</span>':'')+'</small><b><span id="'+id+'" class="num">0</span><em>'+unit+'</em></b><p id="'+id+'d"></p></div>';
+  return '<div class="rp2" id="rp2">'+
+    '<div class="r2-tabs" role="tablist"><button class="on" role="tab">요약</button><button role="tab" id="r2Tbl">개별 응답 <span id="r2N">'+s.res.length+'</span></button></div>'+
+    '<section class="r2-kpis">'+k('k1','응답 수','명')+k('k2','끝까지 답한 비율','%','응답 화면에서 ‘시작하기’를 누른 사람 중 제출까지 한 비율이에요')+k('k3',rq?'평균 만족도':'문항 수',rq?'점':'개')+
+      '<div class="k2"><small>평균 응답 시간</small><b><span id="k4" class="num">-</span></b><p id="k4d"></p></div>'+
+      '<div class="k2 kt"><small>날짜별 응답 <span>최근 14일</span></small><div class="trend" id="trend"></div></div></section>'+
+    '<section class="r2-ai"><div id="aiCard" class="aiplain"></div></section>'+
+    '<div class="r2-body"><nav class="r2-toc" id="r2Toc" aria-label="문항 목차"></nav><section class="r2-qs" id="rq"></section></div>'+
+  '</div>';
+}
+function qStat(q,F){const [,n]=countBy(F,q);return n}
+function qBlock(q,s,F,all,i,anim){
+  const n=qStat(q,F),skip=F.length-n,filt=state.filters.length>0,isText=q.type==='long'||q.type==='short';
+  const rows=rqRows(q,s,F,all);const mx=Math.max(1,...rows.map(r=>r.p));const top=rows.length?Math.max(...rows.map(r=>r.c)):0;
+  const bar=r=>{const on=hasF(q.id,r.v);return '<button class="b2'+(r.c===top&&top>0?' top':'')+(on?' on':'')+'" data-v="'+esc(String(r.v))+'"><span class="b2l"><b>'+esc(String(r.k))+'</b>'+(r.d?'<small>'+esc(r.d)+'</small>':'')+'</span><span class="b2v"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span><span class="b2t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%" style="width:'+(anim?0:(r.p/mx*100).toFixed(1))+'%"></i>'+(filt?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 응답에서는 '+Math.round(r.pa)+'%"></u>':'')+'</span></button>'};
+  let body='';
+  if(!n)body='<p class="q2-empty">이 조건에 맞는 답이 없어요</p>';
+  else if(q.type==='rating'){
+    const v=F.map(r=>r.a[q.id]).filter(x=>x!=null),a=avg(v),hi=Math.round(v.filter(x=>x>=4).length/v.length*100);
+    body='<div class="q2-split"><div class="big2"><b>'+a.toFixed(1)+'<em>점</em></b><small>5점 만점 평균</small><p>4점 이상 <strong>'+hi+'%</strong></p></div><div class="b2s">'+rows.map(bar).join('')+'</div></div>';
+  }else if(q.type==='nps'){
+    const v=F.map(r=>r.a[q.id]).filter(x=>x!=null),pr=v.filter(x=>x>=9).length,de=v.filter(x=>x<=6).length,sc=Math.round((pr-de)/v.length*100);
+    const seg=rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('');
+    body='<div class="q2-split"><div class="big2"><b>'+(sc>0?'+':'')+sc+'</b><small>추천 점수 (−100 ~ +100)</small><p>추천한 사람 비율 − 추천하지 않은 사람 비율</p></div><div><div class="seg2">'+seg+'</div><div class="b2s">'+rows.map(r=>{const x=bar(r);return x.replace('class="b2','class="b2 nps sg-'+r.k).replace('<b>'+r.k+'</b>','<b><span class="dot2 sg-'+r.k+'"></span>'+r.k+'</b>')}).join('')+'</div></div></div>';
+  }else if(isText){
+    const quotes=F.filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at);const lim=state.q2more===q.id?30:6;
+    body=(rows.length?'<div class="q2-sub">자주 나온 이야기</div><div class="b2s">'+rows.map(bar).join('')+'</div>':'')+
+      '<div class="q2-sub qs-h"><span>남긴 의견 '+quotes.length+'개</span><label class="q2-find">'+ic('search',14)+'<input placeholder="의견에서 찾기" data-q="'+q.id+'" value="'+esc(state.q2find&&state.q2find[q.id]||'')+'"></label></div>'+
+      '<div class="qt2" id="qt-'+q.id+'">'+quoteCards(quotes,q,lim)+'</div>'+(quotes.length>6&&state.q2more!==q.id?'<button class="q2-more" data-more="'+q.id+'">의견 '+Math.min(30,quotes.length)+'개까지 더 보기</button>':'');
+  }else{
+    body='<div class="b2s">'+rows.map(bar).join('')+'</div>'+(q.type==='multi'?'<p class="q2-note">여러 개를 고를 수 있어서 비율을 더하면 100%가 넘어요</p>':'');
+  }
+  return '<article class="q2'+(state.filters.some(f=>f.qid===q.id)?' fq':'')+'" id="q2-'+q.id+'" data-id="'+q.id+'">'+
+    '<header class="q2-h"><div class="q2-meta"><span class="q2-no">Q'+(i+1)+'</span><span>'+typeName(q)+'</span><span class="q2-cnt">'+n+'명 답함'+(skip>0?' · '+skip+'명 건너뜀':'')+'</span></div>'+
+    '<h3>'+esc(q.title||'(제목 없음)')+'</h3>'+(n?'<p class="q2-take">'+esc(takeaway(q,F,s))+'</p>':'')+'</header>'+body+'</article>';
+}
+function quoteCards(list,q,lim){
+  const f=(state.q2find&&state.q2find[q.id]||'').trim();
+  const L=f?list.filter(r=>String(r.a[q.id]).includes(f)):list;
+  if(!L.length)return '<p class="q2-empty">'+(f?'‘'+esc(f)+'’'+jo(f,'이가')+' 들어간 의견이 없어요':'아직 의견이 없어요')+'</p>';
+  const hl=t=>f?esc(t).split(esc(f)).join('<mark>'+esc(f)+'</mark>'):esc(t);
+  return L.slice(0,lim).map(r=>'<blockquote><p>'+hl(String(r.a[q.id]))+'</p><small>'+ago(r.at)+'</small></blockquote>').join('');
+}
+function drawTOC(s,F){
+  const t=$('#r2Toc');if(!t)return;
+  t.innerHTML='<div class="toc-h">문항 '+s.qs.length+'개</div>'+s.qs.map((q,i)=>'<button data-id="'+q.id+'" class="'+(state.qsel===q.id?'on':'')+'"><span class="tn">'+(i+1)+'</span><span class="tt">'+esc(q.title||'(제목 없음)')+'</span>'+(state.filters.some(f=>f.qid===q.id)?'<span class="tf" title="이 문항으로 골라 보는 중"></span>':'')+'</button>').join('')+
+    '<button class="toc-all" id="tocAll">'+ic('inbox',15)+'개별 응답 보기</button>';
+  $$('button[data-id]',t).forEach(b=>b.onclick=()=>{const c=$('#q2-'+b.dataset.id),box=$('#rp2');if(!c||!box)return;state.qsel=b.dataset.id;tocOn();
+    box.scrollTo({top:c.offsetTop-58,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  $('#tocAll').onclick=()=>tableSheet(s);
+}
+function tocOn(){$$('#r2Toc button[data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id===state.qsel))}
+function drawRQ(s,F,anim){
+  const box=$('#rq');if(!box)return;const all=s.res;
+  box.innerHTML=s.qs.map((q,i)=>qBlock(q,s,F,all,i,anim)).join('')+'<p class="q2-foot">Askly · 응답 '+F.length+'명 기준'+(state.filters.length?' · 막대 위 세로선은 전체 응답에서의 비율이에요':'')+'</p>';
+  drawTOC(s,F);
+  if(anim){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);$$('.b2t i',e.target).forEach((b,k)=>{b.style.transitionDelay=(k*40)+'ms';b.style.width=b.dataset.w})}),{root:$('#rp2'),threshold:.15});
+    $$('.q2',box).forEach(c=>io.observe(c));
+  }
+  $$('.b2',box).forEach(b=>b.onclick=()=>{const q=s.qs.find(x=>x.id===b.closest('.q2').dataset.id);const raw=b.dataset.v;const v=q.type==='rating'?+raw:raw;state.qsel=q.id;toggleF(q.id,v,fLabel(q,v))});
+  $$('.q2-more',box).forEach(b=>b.onclick=()=>{state.q2more=b.dataset.more;drawRQ(s,filtered(s),false)});
+  $$('.q2-find input',box).forEach(inp=>inp.oninput=()=>{state.q2find=state.q2find||{};state.q2find[inp.dataset.q]=inp.value;const q=s.qs.find(x=>x.id===inp.dataset.q);
+    const L=filtered(s).filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at);$('#qt-'+q.id).innerHTML=quoteCards(L,q,state.q2more===q.id?30:6)});
+}
+function bindSpy(){
+  const box=$('#rp2');if(!box||box._spy)return;box._spy=1;
+  box.addEventListener('scroll',()=>{const y=box.scrollTop+160;const cs=$$('.q2',box);let cur=cs[0]&&cs[0].dataset.id;cs.forEach(c=>{if(c.offsetTop<=y)cur=c.dataset.id});if(box.scrollTop+box.clientHeight>=box.scrollHeight-4&&cs.length)cur=cs[cs.length-1].dataset.id;if(cur&&cur!==state.qsel){state.qsel=cur;tocOn()}},{passive:true});
+}
+const _rr15=renderResults;
+renderResults=function(u){
+  const box=$('#rp2'),y=box?box.scrollTop:0;
+  _rr15(u);
+  const s=S(state.sid);if(!s||state.view!=='results'||!s.res.length)return;
+  const b2=$('#rp2');if(b2&&u&&y)b2.scrollTop=y;
+  const t=$('#r2Tbl');if(t)t.onclick=()=>tableSheet(s);
+  const n=$('#r2N');if(n)n.textContent=s.res.length;
+  const a=$('#rsAll');if(a)a.remove();
+  bindSpy();
+};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
