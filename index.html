@@ -2370,6 +2370,33 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .view.ed .toolbar #undoB,.view.ed .toolbar #redoB{width:32px;height:32px;background:var(--card);color:var(--t1)}
 .view.ed .toolbar #undoB:hover:not(:disabled),.view.ed .toolbar #redoB:hover:not(:disabled){background:var(--hover)}
 .view.ed .toolbar #undoB:disabled,.view.ed .toolbar #redoB:disabled{opacity:.45;color:var(--t3)}
+.tiles17.pg21{grid-auto-flow:row dense}
+.ti17.w21 .mb17{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:space-between}
+/* ===== v22 · 홈 ===== */
+.hs22{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-8px 0 22px;align-self:stretch}
+.hs22 span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:99px;background:var(--card);font-size:13px;font-weight:600;color:var(--t2);box-shadow:0 1px 2px rgba(31,30,29,.04)}
+.hs22 b{font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+.dot22{width:7px;height:7px;border-radius:50%;background:var(--t4)}
+.dot22.on{background:#2FA36B;box-shadow:0 0 0 3px rgba(47,163,107,.16);animation:dot22 1.6s ease-in-out infinite}
+@keyframes dot22{50%{box-shadow:0 0 0 5px rgba(47,163,107,.06)}}
+.st16-h small{font-size:12.5px;font-weight:500;color:var(--t3);margin-left:8px;letter-spacing:0}
+.st22{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.sc22{display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 2px transparent;transition:transform .18s var(--spring),box-shadow .15s}
+.sc22:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(31,30,29,.08)}
+.sc22.on{box-shadow:inset 0 0 0 2px var(--claude)}
+.sc22-cv{position:relative;height:66px;background-size:cover;background-position:center}
+.sc22-cv em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:11px;font-weight:700;color:#2B2620;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:99px}
+.sc22-b{padding:11px 14px 13px;display:flex;flex-direction:column;gap:3px}
+.sc22-b b{font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc22-b small{font-size:12px;font-weight:500;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc16-big{display:flex;align-items:baseline;gap:4px}
+.sp22{width:84px;height:28px;margin-left:auto;align-self:center;overflow:visible}
+.sp22-l{fill:none;stroke:var(--claude);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sp22-a{fill:var(--claude-l)}
+@media (max-width:900px){.st22{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc16-big{white-space:nowrap;min-width:0}
+.sp22{flex:1 1 auto;min-width:36px;max-width:90px;width:auto}
+.sc22-b small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5349,32 +5376,33 @@ renderEditor=function(){_renderEditor20();const u=$('#undoB'),r=$('#redoB');if(u
 
 /* ========= v21 · 문항이 많은 설문: 요약 카드 쪽 넘기기, 탭은 번호로 · 기본 설문 3개 추가 ========= */
 /* ---- 한눈에 보기: 카드가 너무 작아지지 않게 한 쪽에 들어가는 만큼만, 나머지는 다음 쪽 ---- */
-function tileLayout(T,n){
-  const W=T.clientWidth,H=T.clientHeight,gap=12;
-  const cols=Math.max(2,Math.min(4,Math.floor((W+gap)/(300+gap))));
-  const rows=Math.max(1,Math.floor((H+gap)/(196+gap)));
-  return {cols,rows,per:cols*rows};
+/* 카드는 한 쪽에 기본 8칸(4×2). 칸이 남으면 넓게 봐도 좋은 카드(서술형·추천 점수·별점)를 두 칸으로 넓혀서, 길쭉한 카드 없이 꽉 채워요 */
+function slotGrid(T,n){
+  const W=T.clientWidth;
+  if(W<760)return {cols:2,rows:2};
+  if(n<=4)return {cols:2,rows:2};
+  if(n<=6)return {cols:3,rows:2};
+  return {cols:4,rows:2};
 }
+const WIDE_PRI={long:4,short:4,nps:3,rating:2,multi:1,single:1};
 const _drawRQ21=drawRQ;
 drawRQ=function(s,F,anim){
   _drawRQ21(s,F,anim);
   const t=state.rtab||'sum',T=$('#tiles17');if(t!=='sum'||!T)return;
-  let pg=$('#tp21');
-  if(s.qs.length<=6){if(pg)pg.remove();T.classList.remove('pg21');return}
-  if(!pg){T.insertAdjacentHTML('beforebegin','<div class="tp21" id="tp21"></div>');pg=$('#tp21')}
-  T.innerHTML='';T.style.gridTemplateRows='';
-  const L=tileLayout(T,s.qs.length),pages=Math.ceil(s.qs.length/L.per);
+  let pg=$('#tp21');if(!pg){T.insertAdjacentHTML('beforebegin','<div class="tp21" id="tp21"></div>');pg=$('#tp21')}
+  const n=s.qs.length;if(!n){pg.hidden=true;return}
+  const G=slotGrid(T,n),slots=G.cols*G.rows,pages=Math.ceil(n/slots),each=Math.ceil(n/pages);
   state.tp21=state.tp21&&state.tp21.sid===s.id?state.tp21:{sid:s.id,p:0};
   const p=Math.min(state.tp21.p,pages-1);state.tp21.p=p;
-  const each=Math.ceil(s.qs.length/pages);L.per=each;   /* 쪽마다 문항 수를 고르게 나눠요 */
   const part=s.qs.slice(p*each,(p+1)*each);
-  const rowsN=Math.min(L.rows,Math.ceil(part.length/L.cols))||1;L.cols=Math.ceil(part.length/rowsN);
-  T.classList.add('pg21');T.style.setProperty('--n',L.cols);T.style.gridTemplateRows='repeat('+rowsN+',minmax(0,1fr))';
-  T.innerHTML=part.map(q=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
-  const rem=part.length%L.cols,last=T.lastElementChild;if(rem&&last&&part.length>L.cols)last.style.gridColumn='span '+(L.cols-rem+1);
-  $$('.ti17',T).forEach(b=>b.onclick=()=>goTab(s,b.dataset.t));
-  const a=p*L.per+1,b=Math.min(s.qs.length,(p+1)*L.per);
-  pg.innerHTML='<span class="tp21-k">문항 <b>'+a+'–'+b+'</b> / '+s.qs.length+'개</span><span class="tp21-d">'+Array.from({length:pages},(_,k)=>'<button data-p="'+k+'" class="'+(k===p?'on':'')+'" aria-label="'+(k+1)+'쪽"></button>').join('')+'</span>'+
+  const k=part.length;if(T.clientWidth>=760){G.rows=k<=2?1:2;G.cols=k<=2?k:k<=4?2:k<=6?3:4}   /* 이 쪽 카드 수에 맞는 칸 */
+  let extra=Math.max(0,G.cols*G.rows-k);
+  const wide=new Set(part.map((q,i)=>({i,w:WIDE_PRI[q.type]||0})).sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,extra).map(x=>x.i));
+  T.classList.add('pg21');T.style.setProperty('--n',G.cols);T.style.gridTemplateRows='repeat('+G.rows+',minmax(0,1fr))';
+  T.innerHTML=part.map((q,i)=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
+  $$('.ti17',T).forEach((b,i)=>{b.style.gridColumn='';if(wide.has(i)){b.classList.add('w21');b.style.gridColumn='span 2'}b.onclick=()=>goTab(s,b.dataset.t)});
+  const a=p*each+1,b=Math.min(n,(p+1)*each);
+  pg.innerHTML='<span class="tp21-k">문항 <b>'+a+'–'+b+'</b> / '+n+'개</span><span class="tp21-d">'+Array.from({length:pages},(_,k)=>'<button data-p="'+k+'" class="'+(k===p?'on':'')+'" aria-label="'+(k+1)+'쪽"></button>').join('')+'</span>'+
     '<button class="tp21-b" id="tpPrev" aria-label="이전 문항들"'+(p===0?' disabled':'')+'>'+ic('chevL',16)+'</button><button class="tp21-b" id="tpNext" aria-label="다음 문항들"'+(p>=pages-1?' disabled':'')+'>'+ic('chevR',16)+'</button>';
   pg.hidden=pages<=1;
   const go=k=>{state.tp21.p=Math.max(0,Math.min(pages-1,k));drawRQ(s,filtered(s),false);const t2=$('#tiles17');if(t2)t2.animate([{opacity:0,transform:'translateX('+(k>p?14:-14)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:E.out})};
@@ -5542,6 +5570,48 @@ themesFor=function(q,s){
   const th=Object.entries(cnt).filter(([,c])=>c>=2).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([w])=>({n:w,kw:[w]}));
   Object.defineProperty(q,'_th2',{value:th,writable:true,enumerable:false,configurable:true});Object.defineProperty(q,'_thN2',{value:s.res.length,writable:true,enumerable:false,configurable:true});
   return th;
+};
+
+/* ========= v22 · 홈 꾸미기: 오늘 현황 · 표지가 붙은 시작 카드 · 내 설문 추이 ========= */
+const START_TH={'전공 수업 중간 강의 평가':'campus','학과 축제 부스 만족도':'festival','동아리 신입 회원 모집':'pastel','캠퍼스 카페 고객 의견':'cafe'};
+function homeStats(){
+  const mine=DB.surveys,now=Date.now(),wk=now-7*864e5,day0=new Date();day0.setHours(0,0,0,0);
+  const live=mine.filter(s=>!s.closed&&s.res.length).length;
+  const week=mine.reduce((a,s)=>a+s.res.filter(r=>r.at>=wk).length,0);
+  const today=mine.reduce((a,s)=>a+s.res.filter(r=>r.at>=day0.getTime()).length,0);
+  const all=mine.reduce((a,s)=>a+s.res.length,0);
+  return {live,week,today,all};
+}
+function spark(s){
+  const now=Date.now(),d=Array.from({length:14},(_,k)=>s.res.filter(r=>{const a=Math.floor((now-r.at)/864e5);return a===13-k}).length),mx=Math.max(1,...d);
+  const pts=d.map((v,i)=>[(i/13*96+2).toFixed(1),(30-v/mx*26).toFixed(1)]);
+  return '<svg class="sp22" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path class="sp22-a" d="M2 32 L'+pts.map(p=>p.join(' ')).join(' L')+' L98 32Z"/><path class="sp22-l" d="M'+pts.map(p=>p.join(' ')).join(' L')+'"/></svg>';
+}
+const _renderHome22=renderHome;
+renderHome=function(){
+  _renderHome22();
+  const v=$('.home2');if(!v)return;
+  /* 오늘 현황 한 줄 */
+  const h1=$('.hello',v),st=homeStats();
+  if(h1&&!$('.hs22',v))h1.insertAdjacentHTML('afterend','<div class="hs22 up" style="animation-delay:.06s">'+
+    '<span><i class="dot22 on"></i>응답 받는 중 <b>'+st.live+'개</b></span><span>오늘 들어온 응답 <b>'+st.today+'명</b></span><span>이번 주 <b>'+st.week+'명</b></span><span>지금까지 <b>'+st.all.toLocaleString()+'명</b></span></div>');
+  /* 시작 카드: 표지 디자인까지 골라 둔 템플릿 */
+  const sec=$('.st16',v);
+  if(sec){
+    sec.innerHTML='<div class="st16-h">이렇게 시작해 보세요 <small>고르면 어울리는 디자인까지 같이 입혀요</small></div><div class="st22">'+STARTS.map(([i,t,d])=>{const th=TH(START_TH[t]);
+      return '<button class="sc22" data-c="'+esc(t)+'" data-th="'+th.id+'"><span class="sc22-cv" style="background-image:url(\''+th.cover+'\');background-color:'+th.bg+'"><em>'+th.name+' 디자인</em></span><span class="sc22-b"><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span></button>'}).join('')+'</div>';
+    $$('.sc22',v).forEach(b=>b.onclick=()=>{const ta=$('#askI');ta.value=b.dataset.c;state.pendTheme={t:b.dataset.th,c:b.dataset.c};ta.dispatchEvent(new Event('input'));ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+      $$('.sc22',v).forEach(x=>x.classList.toggle('on',x===b))});
+  }
+  /* 내 설문 카드에 최근 14일 추이 */
+  $$('.sc16[data-id]',v).forEach(el=>{const s=S(el.dataset.id);const big=$('.sc16-big',el);if(s&&big&&s.res.length&&!$('.sp22',el))big.insertAdjacentHTML('beforeend',spark(s))});
+};
+/* 시작 카드로 만든 설문에는 그 디자인을 입혀요 */
+const _createFromTopic22=createFromTopic;
+createFromTopic=function(topic){
+  const p=state.pendTheme;state.pendTheme=null;
+  _createFromTopic22(topic);
+  if(p&&String(topic).includes(p.c)){const s=S(state.sid);if(s){s.theme=p.t;s.layout=s.layout||'card';persist();if(typeof thBtn==='function')thBtn();if(typeof schedulePreview==='function')schedulePreview(true)}}
 };
 
 (function boot(){
