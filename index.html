@@ -2336,6 +2336,38 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .ti17 .bb16.sm{flex:1;min-height:0;overflow:hidden;align-content:flex-start}
 .view.ed.t16 .pv{padding:14px 16px 12px}
 .view.ed.t16 .pv-head{margin-bottom:10px}
+/* ===== v20 · 힉스필드 느낌: 검정 + 라임 (밝은 화면은 흑백 + 라임) ===== */
+:root{--claude:#141517;--claude-d:#4A5E00;--claude-l:#EEFBB8;--claude-m:#DDF77E;
+  --blue:#141517;--blue-d:#000;--blue-l:#EEFBB8;--blue-m:#DDF77E;--blue-rgb:20,21,23;--ac:#141517;--on-ac:#FFFFFF;--lime:#D1FE17;
+  --bg:#F2F2F0;--card:#FFFFFF;--sub-bg:#F1F1EF;--hover:#EAEAE7;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.05);
+  --t1:#0E0F10;--t2:#45474B;--t3:#83858A;--t4:#B1B3B7;--bar:#E3E3E0;--ink2:#0E0F10;--mid:#A9ABB0}
+html.dark{--claude:#D1FE17;--claude-d:#D1FE17;--claude-l:rgba(209,254,23,.12);--claude-m:rgba(209,254,23,.26);
+  --blue:#D1FE17;--blue-d:#BCE80A;--blue-l:rgba(209,254,23,.12);--blue-m:rgba(209,254,23,.26);--blue-rgb:209,254,23;--ac:#D1FE17;--on-ac:#111214;
+  --bg:#000000;--card:#131416;--sub-bg:#1C1E21;--hover:#24262A;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.05);
+  --t1:#F7F7F8;--t2:#C3C4C7;--t3:#8B8D92;--t4:#5B5D62;--bar:#2A2C30;--ink2:#F7F7F8;--mid:#6E7076}
+body{font-family:"Pretendard","Inter",system-ui,sans-serif}
+.skip,.logo i,.btn.pri,.ch button.on .key,.nps button.on,.fchip,.qrow.on .avatar,.si .bdg,.btn.pri,.csend:not(:disabled),.ql-r.on .ql-no,.view.ed.t16 .blk .no,.ai16c .c-head .btn.rpb,.tc16.on,.rt17.on .rt17-n,.rt17.on .rt17-i,.tb17.on .tb17-n{color:var(--on-ac)!important}
+.btn.pri:hover,.csend:not(:disabled):hover{filter:brightness(.92)}
+html.dark .btn.pri:hover{filter:brightness(1.06)}
+.btn{border-radius:10px}
+/* 따뜻한 회색 → 중립 회색 */
+.mc17 i.mid,.sk17-b .mid{background:var(--mid)!important}
+.rsb17 .rs5{background:var(--claude)}.rsb17 .rs4{background:var(--claude-m)}.rsb17 .rs3{background:var(--bar)}.rsb17 .rs2{background:var(--mid)}.rsb17 .rs1{background:var(--t2)}
+/* 저장 표시 한 줄 · 되돌리기 화살표 또렷하게 */
+#saveI{white-space:nowrap;flex:none}
+#undoB,#redoB{width:34px;height:34px;border-radius:10px;background:var(--sub-bg);color:var(--t1);display:inline-grid;place-items:center;opacity:1;transition:background .15s,opacity .15s}
+#undoB:hover:not(:disabled),#redoB:hover:not(:disabled){background:var(--hover)}
+#undoB:disabled,#redoB:disabled{opacity:.35;cursor:default}
+#undoB svg,#redoB svg{display:block}
+.rs.th-base{--th-acInk:var(--on-ac);--th-optOnInk:var(--t1)}
+html.dark .rs.th-base .ch button.on{color:var(--t1)}
+.np16-bar .sg-중립,.dot16.sg-중립,html.dark .np16-bar .sg-중립,html.dark .dot16.sg-중립,.npsbar i.sg-중립,.dot2.sg-중립,.b2.nps.sg-중립 .b2t i,.cl17.g-b .cl17-b i,.hs17 .g-b i{background:var(--mid)}
+html.dark .frame.mobile{border-color:#2A2C30}
+html.dark .frame.mobile::before{background:#2A2C30}
+html.dark .phone,html.dark .thpv{box-shadow:0 0 0 1.5px #2A2C30}
+.rsb17 .rs5{background:var(--claude)!important}
+.view.ed .bot .icon-btn.kb{background:transparent;color:var(--t3)}
+.view.ed .bot .icon-btn.kb:hover{background:var(--sub-bg);color:var(--t1)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5307,6 +5339,23 @@ runAI=async function(topic,replace){
   toast('AI가 문항 '+add.length+'개를 만들었어요. 마음에 안 들면 되돌리기(↶)를 눌러 주세요',null,null,4200);
   if($('.view.ed.t16')&&s.qs.length){state.sel=s.qs[0].id;if(typeof focusMode==='function')focusMode()}
 };
+
+/* ========= v20 · 힉스필드 느낌 (검정 + 라임) ========= */
+(function(){let t=null;try{t=localStorage.getItem('moa.theme')}catch(e){}if(t!=='light')document.documentElement.classList.add('dark')})();
+const PAL_DARK=['#D1FE17','#F7F7F8','#9FA2A8','#A8CC12','#5E6066','#E9FF94','#C3C4C7','#7A8F1A'];
+const PAL_LIGHT=['#141517','#C2EC0C','#7C7F85','#B6B9BE','#4A5E00','#DDF77E','#3A3C40','#D6D7D4'];
+function setPal(){const d=document.documentElement.classList.contains('dark');PAL17.splice(0,PAL17.length,...(d?PAL_DARK:PAL_LIGHT))}
+setPal();
+new MutationObserver(()=>{setPal();if(state.view==='results'&&S(state.sid))try{renderResults(true)}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+Object.assign(THEMES[0],{tag:'Askly 기본 (검정·라임)',bg:'#0B0B0C',ac:'#D1FE17',on:'#3A4410'});
+/* 색 막대 위 글자: 바탕 밝기에 맞춰 흰색/검정 */
+function inkFor(c){const m=String(c).match(/\d+(\.\d+)?/g);if(!m||m.length<3)return '';const [r,g,b]=m.map(Number);return (0.299*r+0.587*g+0.114*b)>150?'#111214':'#FFFFFF'}
+const _drawQTab20=drawQTab;
+drawQTab=function(...a){_drawQTab20(...a);$$('.sk17-b i').forEach(i=>{const c=inkFor(getComputedStyle(i).backgroundColor);if(c)i.style.color=c})};
+/* 되돌리기·다시 하기 화살표 */
+const UNDO_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+const _renderEditor20=renderEditor;
+renderEditor=function(){_renderEditor20();const u=$('#undoB'),r=$('#redoB');if(u)u.innerHTML=UNDO_SVG;if(r)r.innerHTML='<span style="display:inline-flex;transform:scaleX(-1)">'+UNDO_SVG+'</span>'};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
