@@ -4763,7 +4763,7 @@ function tile17(q,s,F,all,i){
   else if(q.type==='rating'){const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mc17">'+[1,2,3,4,5].map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<span><i style="height:'+(r.p/mx*100).toFixed(0)+'%"'+(k>=4?' class="hi"':'')+'></i><small>'+k+'</small></span>'}).join('')+'</div>'}
   else if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);
     viz='<div class="np16-bar sm">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><div class="mt17">'+rows.map(r=>'<span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' '+Math.round(r.p)+'%</span>').join('')+'</div><div class="mc17 n11">'+cnt.map((c,k)=>'<span><i style="height:'+(c/mx*100).toFixed(0)+'%" class="'+(k>=9?'hi':k>=7?'mid':'')+'"></i><small>'+k+'</small></span>').join('')+'</div>'}
-  else if(q.type==='short'||q.type==='long'){const L=uniqT(F,q).slice(0,6);viz='<div class="th16 sm">'+rows.slice(0,3).map(r=>'<span class="tc16">'+esc(r.k)+'<b>'+r.c+'</b></span>').join('')+'</div><div class="bb16 sm">'+L.map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p></div>').join('')+'</div>'}
+  else if(q.type==='short'||q.type==='long'){const L=uniqT(F,q).slice(0,12);viz='<div class="th16 sm">'+rows.slice(0,3).map(r=>'<span class="tc16">'+esc(r.k)+'<b>'+r.c+'</b></span>').join('')+'</div><div class="bb16 sm">'+L.map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p></div>').join('')+'</div>'}
   else{const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mb17">'+rows.slice(0,8).map((r,k)=>'<div><span>'+esc(String(r.k))+'</span><i><u style="width:'+(r.p/mx*100).toFixed(0)+'%"'+(k===0?' class="hi"':'')+'></u></i><b>'+Math.round(r.p)+'%</b></div>').join('')+'</div>'}
   return '<button class="ti17" data-t="'+q.id+'"><span class="ti17-t"><span class="c16-no">Q'+(i+1)+'</span><span class="ti17-q">'+esc(q.title||'(제목 없음)')+'</span><span class="ti17-go">분석 보기 ›</span></span><span class="ti17-h">'+H.h+'</span>'+viz+'</button>';
 }
@@ -5366,8 +5366,10 @@ drawRQ=function(s,F,anim){
   const L=tileLayout(T,s.qs.length),pages=Math.ceil(s.qs.length/L.per);
   state.tp21=state.tp21&&state.tp21.sid===s.id?state.tp21:{sid:s.id,p:0};
   const p=Math.min(state.tp21.p,pages-1);state.tp21.p=p;
-  const part=s.qs.slice(p*L.per,(p+1)*L.per);
-  T.classList.add('pg21');T.style.setProperty('--n',L.cols);T.style.gridTemplateRows='repeat('+Math.ceil(part.length/L.cols)+',minmax(0,1fr))';
+  const each=Math.ceil(s.qs.length/pages);L.per=each;   /* 쪽마다 문항 수를 고르게 나눠요 */
+  const part=s.qs.slice(p*each,(p+1)*each);
+  const rowsN=Math.min(L.rows,Math.ceil(part.length/L.cols))||1;L.cols=Math.ceil(part.length/rowsN);
+  T.classList.add('pg21');T.style.setProperty('--n',L.cols);T.style.gridTemplateRows='repeat('+rowsN+',minmax(0,1fr))';
   T.innerHTML=part.map(q=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
   const rem=part.length%L.cols,last=T.lastElementChild;if(rem&&last&&part.length>L.cols)last.style.gridColumn='span '+(L.cols-rem+1);
   $$('.ti17',T).forEach(b=>b.onclick=()=>goTab(s,b.dataset.t));
@@ -5517,6 +5519,30 @@ tabLabel=function(q){
   d1:'계열',d2:'수강 과목 수',d3:'선호 방식',d4:'대면 만족',d5:'비대면 만족',d6:'비대면 장점',d7:'비대면 어려움',d8:'공부 시간',d9:'공부 장소',d10:'자료·LMS',d11:'과제 양',d12:'교수 소통',d13:'비대면 의향',d14:'추천 의향',d15:'바라는 점',
   e1:'학년',e2:'거주 형태',e3:'통학 시간',e4:'학교생활 만족',e5:'생활비',e6:'아르바이트',e7:'생활비 부담',e8:'수면',e9:'휴대폰 사용',e10:'진로 확신',e11:'희망 진로',e12:'진로 준비',e13:'진로 상담 상대',e14:'취업 지원',e15:'운동',e16:'스트레스',e17:'스트레스 해소',e18:'상담센터',e19:'추천 의향',e20:'바라는 점',a1:'부스 만족',a2:'재미있던 체험',a3:'대기 시간'};
   const s=S(d.id);if(s)s.qs.forEach(q=>{if(tabs[q.id]&&!q.tab){q.tab=tabs[q.id];q.tabFor=q.title}})});
+
+/* ---- 서술형 주제 뽑기: "주세요"가 '주세'로 잘려 주제가 되던 문제 고침 ---- */
+const DEMO_TXT_THEMES={
+  c10:[{n:'가격',kw:['가격','할인','내려']},{n:'운영 시간',kw:['늦게','시험 기간']},{n:'자리·콘센트',kw:['자리','콘센트','좌석']},{n:'대기 줄',kw:['줄이']},{n:'모바일 주문',kw:['모바일']},{n:'메뉴',kw:['메뉴','디저트','라테']},{n:'텀블러',kw:['텀블러']},{n:'분위기',kw:['분위기','친절']}],
+  d15:[{n:'녹화 강의',kw:['녹화','배속','복습']},{n:'인터넷 문제',kw:['인터넷']},{n:'질문·소통',kw:['질문','소통']},{n:'과제',kw:['과제']},{n:'통학',kw:['통학']},{n:'강의자료',kw:['강의자료','자료를']},{n:'공지·LMS',kw:['LMS','공지']}],
+  e20:[{n:'기숙사',kw:['기숙사']},{n:'통학 셔틀',kw:['셔틀','통학']},{n:'상담',kw:['상담']},{n:'취업·진로',kw:['취업','진로','특강']},{n:'장학금',kw:['장학']},{n:'운동 시설',kw:['운동']},{n:'선배 교류',kw:['선배']}]
+};
+const _themesFor21=themesFor;
+themesFor=function(q,s){
+  if(s.demo&&DEMO_TXT_THEMES[q.id])return DEMO_TXT_THEMES[q.id];
+  if(s.demo&&q.id==='q6'||s.id==='demo2')return _themesFor21(q,s);
+  if(q._th2&&q._thN2===s.res.length)return q._th2;
+  const stop=new Set(['그리고','너무','정말','조금','좀','더','것','수','분들','사람','부분','생각','진짜','전반적으로','다음','많이','같은','이번','그냥','항상','가장','모두','우리','있었으면','좋겠어요','좋겠다','했으면','주세요','해주세요','주셨으면','있어요','없어요','같아요','합니다','입니다','좋아요','아쉬워요']);
+  const isVerb=w=>/(세요|어요|아요|해요|해서|에요|예요|네요|죠|까요|습니다|니다|겠어요|으면|으니|어서|아서|는데|지만|거나|하고|했고|했어|였어|었어|았어|어야|아야|하게|되게|한테|려|러|워|줘)$/.test(w)||/(했|해|하는|하고|하면|되는|됐|겠|던|하시)$/.test(w);
+  const cnt={};
+  s.res.forEach(r=>{const t=r.a[q.id];if(!t)return;
+    const ws=new Set();String(t).replace(/[^가-힣a-zA-Z0-9 ]/g,' ').split(/\s+/).forEach(raw=>{if(raw.length<2||stop.has(raw)||isVerb(raw))return;
+      const w=raw.replace(/(에서|에게|으로|처럼|보다|까지|부터|이랑|하고|은|는|이|가|을|를|도|에|의|와|과|로|만)$/,'');
+      if(w.length>=2&&!stop.has(w)&&!isVerb(w))ws.add(w)});
+    ws.forEach(w=>cnt[w]=(cnt[w]||0)+1)});
+  const th=Object.entries(cnt).filter(([,c])=>c>=2).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([w])=>({n:w,kw:[w]}));
+  Object.defineProperty(q,'_th2',{value:th,writable:true,enumerable:false,configurable:true});Object.defineProperty(q,'_thN2',{value:s.res.length,writable:true,enumerable:false,configurable:true});
+  return th;
+};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
