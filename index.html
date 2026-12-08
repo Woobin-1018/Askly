@@ -2324,6 +2324,18 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .gen17-tag.err{background:var(--red-l,#FFEEEE);color:var(--red,#F04452)}
 .gen19-act{display:flex;gap:8px}
 .gen19-act .btn{height:46px;padding:0 22px;border-radius:14px;font-size:15px}
+/* v20 · 결과 요약 카드 · 미리보기 칸 여백 */
+.ti17{gap:9px;padding:16px 20px 16px}
+.ti17-t{align-items:center}
+.ti17-q{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti17-go{flex:none;margin:0 0 0 auto;font-size:12.5px;font-weight:650;color:var(--t3);padding:4px 10px;border-radius:99px;background:var(--sub-bg);transition:background .15s,color .15s}
+.ti17:hover .ti17-go{background:var(--claude-l,#FBE9E1);color:var(--claude-d)}
+.mb17{flex:1;min-height:0;justify-content:space-between;gap:6px}
+.mb17 i{height:9px}
+.ti17 .mc17{flex:1}
+.ti17 .bb16.sm{flex:1;min-height:0;overflow:hidden;align-content:flex-start}
+.view.ed.t16 .pv{padding:14px 16px 12px}
+.view.ed.t16 .pv-head{margin-bottom:10px}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4717,9 +4729,9 @@ function tile17(q,s,F,all,i){
   else if(q.type==='rating'){const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mc17">'+[1,2,3,4,5].map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<span><i style="height:'+(r.p/mx*100).toFixed(0)+'%"'+(k>=4?' class="hi"':'')+'></i><small>'+k+'</small></span>'}).join('')+'</div>'}
   else if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);
     viz='<div class="np16-bar sm">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><div class="mt17">'+rows.map(r=>'<span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' '+Math.round(r.p)+'%</span>').join('')+'</div><div class="mc17 n11">'+cnt.map((c,k)=>'<span><i style="height:'+(c/mx*100).toFixed(0)+'%" class="'+(k>=9?'hi':k>=7?'mid':'')+'"></i><small>'+k+'</small></span>').join('')+'</div>'}
-  else if(q.type==='short'||q.type==='long'){const L=uniqT(F,q).slice(0,2);viz='<div class="th16 sm">'+rows.slice(0,3).map(r=>'<span class="tc16">'+esc(r.k)+'<b>'+r.c+'</b></span>').join('')+'</div><div class="bb16 sm">'+L.map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p></div>').join('')+'</div>'}
-  else{const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mb17">'+rows.slice(0,5).map((r,k)=>'<div><span>'+esc(String(r.k))+'</span><i><u style="width:'+(r.p/mx*100).toFixed(0)+'%"'+(k===0?' class="hi"':'')+'></u></i><b>'+Math.round(r.p)+'%</b></div>').join('')+'</div>'}
-  return '<button class="ti17" data-t="'+q.id+'"><span class="ti17-t"><span class="c16-no">Q'+(i+1)+'</span><span class="ti17-q">'+esc(q.title||'(제목 없음)')+'</span></span><span class="ti17-h">'+H.h+'</span>'+viz+'<span class="ti17-go">분석 보기 ›</span></button>';
+  else if(q.type==='short'||q.type==='long'){const L=uniqT(F,q).slice(0,6);viz='<div class="th16 sm">'+rows.slice(0,3).map(r=>'<span class="tc16">'+esc(r.k)+'<b>'+r.c+'</b></span>').join('')+'</div><div class="bb16 sm">'+L.map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p></div>').join('')+'</div>'}
+  else{const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mb17">'+rows.slice(0,8).map((r,k)=>'<div><span>'+esc(String(r.k))+'</span><i><u style="width:'+(r.p/mx*100).toFixed(0)+'%"'+(k===0?' class="hi"':'')+'></u></i><b>'+Math.round(r.p)+'%</b></div>').join('')+'</div>'}
+  return '<button class="ti17" data-t="'+q.id+'"><span class="ti17-t"><span class="c16-no">Q'+(i+1)+'</span><span class="ti17-q">'+esc(q.title||'(제목 없음)')+'</span><span class="ti17-go">분석 보기 ›</span></span><span class="ti17-h">'+H.h+'</span>'+viz+'</button>';
 }
 /* ---- 문항 탭: 왼쪽 큰 그래프, 오른쪽 숫자 · 나눠 보기 · 해석 ---- */
 function donut17(p){const r=44,c=2*Math.PI*r,d=c*Math.min(1,p/100);return '<svg class="dn17" viewBox="0 0 110 110"><circle cx="55" cy="55" r="'+r+'" class="dn17-t"/><circle cx="55" cy="55" r="'+r+'" class="dn17-v" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle">'+Math.round(p)+'%</text></svg>'}
@@ -5181,11 +5193,11 @@ const AI_SYS=[
  '1. 먼저 요청의 목적·응답 대상·측정할 하위 영역(3~6개)을 정하고, 문항을 영역에 고르게 나눈다. 모든 문항은 목적에 직접 쓰여야 한다.',
  '2. 주제 성격에 맞는 틀을 고른다.',
  '   - 서비스·행사·수업·가게처럼 "경험을 평가"하는 주제: 이용 행태, 항목별 만족(rating), 개선점, 추천 의향(nps)',
- '   - 생각·가치관·성향·사회 이슈처럼 "의견을 재는" 주제: 구체적인 진술문을 보여 주고 5점 동의 척도로 묻는다(type single, 보기는 정확히 '+JSON.stringify(AGREE5)+'). 진술문은 찬성·반대 방향을 섞어 한쪽으로 쏠리지 않게 쓴다. 만족도·추천·"좋았던 점" 같은 서비스용 질문은 절대 쓰지 않는다.',
+ '   - 생각·가치관·성향·사회 이슈처럼 "의견을 재는" 주제: 판단을 미리 담은 진술문("~를 넓히고 있어요")을 쓰지 말고, "~에 대해 어떻게 생각하나요?", "~가 얼마나 도움이 된다고 보나요?", "A와 B 중 어느 쪽에 더 가깝나요?"처럼 열린 의문문으로 묻는다. 보기는 양쪽이 대칭인 5단계 척도(예: "전혀 도움이 안 돼요·별로 도움이 안 돼요·보통이에요·조금 도움이 돼요·많이 도움이 돼요", 또는 "A에 훨씬 가까워요 … B에 훨씬 가까워요")로, 질문 내용에 맞는 말로 만든다. 만족도·추천·"좋았던 점" 같은 서비스용 질문은 절대 쓰지 않는다.',
  '   - 실태·행동 조사: 빈도·기간·금액·경험 유무를 구체적인 구간 보기로 묻는다.',
  '   - 선호·결정 조사: 실제 후보를 보기로 주고 고르게 한 뒤 이유를 묻는다.',
  '3. 민감한 주제(정치·종교·소득·건강·성별·성적 지향 등): 용어는 중립적으로, 어느 쪽도 좋거나 나쁘게 들리지 않게 쓴다. 정당·인물 이름을 묻지 말고 정책·가치에 대한 생각을 묻는다. 관련 보기 끝에 "응답하고 싶지 않아요"를 넣고, 서술형은 선택(req false)으로 둔다.',
- '4. 한 문항에는 하나만 묻는다(이중 질문 금지). 유도·전제하는 표현("~하지 않나요?", "얼마나 좋았나요")을 쓰지 않는다.',
+ '4. 모든 문항 제목은 물음표(?)로 끝나는 의문문이다. 평서문·진술문 금지. 한 문항에는 하나만 묻고(이중 질문 금지), 답을 미리 정해 두는 표현("~하지 않나요?", "얼마나 좋았나요?", "~가 문제인데")이나 한쪽에 유리한 형용사를 쓰지 않는다.',
  '5. 보기는 서로 겹치지 않고 빠짐없이, 3~6개. 정도·빈도·금액은 작은 것부터 순서대로, 척도는 좌우 대칭. "기타"는 정말 필요할 때만.',
  '6. 요청에 나온 구체적인 대상·이름·상황을 질문과 보기에 그대로 써서, 어느 설문에나 붙일 수 있는 뻔한 문항(예: "얼마나 만족하나요?", "어떤 경로로 알게 되었나요?", "한 단어로 표현한다면?")은 만들지 않는다.',
  '7. 순서: 쉬운 배경 질문 1~2개 → 핵심 영역별 문항 → 마무리 서술형 1개. 같은 문항을 반복하지 않는다.',
@@ -5245,6 +5257,12 @@ aiDraft=async function(topic){
       const tail=qs.length&&qs[qs.length-1].type==='long'?qs.pop():null;qs.push(...more.slice(0,need));if(tail)qs.push(tail);
     }catch(e){console.warn('추가 문항 실패',e)}
   }
+  const bad=qs.map((q,i)=>i).filter(i=>!/[?？]\s*$/.test(qs[i].title));
+  if(bad.length){try{
+    const p='다음 설문 문항 제목을 중립적인 의문문(물음표로 끝남)으로 고쳐 줘. 답을 미리 정해 두거나 한쪽으로 유도하는 표현은 빼고, 뜻과 보기는 그대로 둔다.\n'+bad.map(i=>i+'. '+qs[i].title+(qs[i].opts?' (보기: '+qs[i].opts.join(' / ')+')':'')).join('\n')+'\n출력: {"fix":[{"i":번호,"title":"고친 질문?"}]} JSON만.';
+    const t=await askClaude(AI_SYS,p,Math.min(4000,400+bad.length*120));const f=parseAI(t).fix||[];
+    f.forEach(x=>{const q=qs[+x.i];if(q&&x.title&&/[?？]\s*$/.test(String(x.title).trim()))q.title=String(x.title).trim()});
+  }catch(e){console.warn('의문문 고치기 실패',e)}}
   if(qs.length>n){const tail=qs[qs.length-1].type==='long'?qs.pop():null;qs=qs.slice(0,tail?n-1:n);if(tail)qs.push(tail)}
   return {title:String(j.title||'').trim(),desc:String(j.desc||'').trim(),qs,plan:j.plan};
 };
