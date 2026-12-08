@@ -2010,6 +2010,41 @@ html.dark .cl17.g-b .cl17-b i{background:#6E6B63}
 .home2.t16 .hello{font-size:31px}
 .view.ed.t16 .blk .qt{font-size:23px}
 .view.ed.t16 .blk .opt input{font-size:15px}
+/* v17d: 덜 답답하게 — 상자를 줄이고 바탕 위에 바로 놓기, 세로 가운데 맞춤 */
+.rv17{gap:14px}
+.rail17{background:none;padding:0;border-radius:0}
+.tb17:hover{background:var(--card)}
+.tb17-all{border-left:0;border-radius:13px}
+.tq17{gap:14px}
+.top17{background:none;padding:2px 4px;border-radius:0;align-items:center}
+.top17 .st17{gap:0;background:none;padding:0}
+.top17 .st17 div{background:none;border-radius:0;padding:4px 22px;border-left:1px solid var(--line);justify-content:center}
+.top17 .st17 b{font-size:24px}
+.in17{background:none;padding:0 4px;align-items:center;min-height:40px}
+.in17>b{padding-top:0}
+.in17 ul{align-items:center}
+.in17 li{display:flex;align-items:center;min-height:22px}
+.in17 li::before{top:50%;margin-top:-3px}
+.mid17{gap:14px}
+/* 답 분포 줄: 이름·숫자 한 줄, 막대 아래 — 색 칸은 이름 앞에 */
+.br17,.bars17.nr .br17{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;row-gap:8px}
+.br17 .br17-no{display:none}
+.br17-l{grid-column:1;grid-row:1;align-items:center}
+.br17-v{grid-column:2;grid-row:1;flex-direction:row;align-items:baseline;gap:6px}
+.br17-t{grid-column:1/-1;grid-row:2}
+.br17-l .dot17{flex:none;width:10px;height:10px;border-radius:3px;margin:0}
+.br17.col .br17-l::before{content:'';flex:none;width:10px;height:10px;border-radius:3px;background:var(--c);align-self:center}
+.tx17 .br17{grid-template-columns:minmax(0,1fr) auto}
+.tx17 .br17-t{grid-column:1/-1}
+/* 나눠서 보기: 줄을 위아래 끝까지 고르게, 설명은 맨 아래 */
+.hb17,.sk17{justify-content:space-between}
+.hb17-ref{margin-top:2px}
+.sg17-c{margin-top:14px}
+.in17 li{display:block;min-height:0}
+.in17 li::before{top:.62em;margin-top:0}
+.br17{align-content:center}
+.bars17{justify-content:space-evenly}
+.tx17-r .bb16{justify-content:space-between}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4433,7 +4468,7 @@ function mainViz(q,s,F,all){
       '<div class="k17">점수별 사람 수</div><div class="hs17">'+cnt.map((c,k)=>'<div class="'+(k>=9?'g-a':k>=7?'g-b':'g-c')+'"><b>'+c+'</b><span><i data-h="'+(c/mx*100).toFixed(1)+'%"></i></span><small>'+k+'</small></div>').join('')+'</div></div></div>'}
   const L=uniqT(F,q);const mx=Math.max(1,...rows.map(r=>r.p));
   return '<div class="tx17"><div class="tx17-l"><div class="k17">자주 나온 이야기</div><div class="tx17-rows">'+(rows.length?rows.map(r=>'<button class="br17'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span class="br17-l"><b>'+esc(r.k)+'</b></span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i></span><span class="br17-v"><b>'+r.c+'</b><small>명</small></span></button>').join(''):'<p class="q2-empty">아직 묶을 만큼 의견이 모이지 않았어요</p>')+'</div></div>'+
-    '<div class="tx17-r"><div class="k17">최근 의견</div><div class="bb16">'+L.slice(0,5).map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p><small>'+ago(r.at)+'</small></div>').join('')+'</div><button class="all17" id="txAll">의견 '+F.filter(r=>r.a[q.id]).length+'개 모두 보기</button></div></div>';
+    '<div class="tx17-r"><div class="k17">최근 의견</div><div class="bb16">'+L.slice(0,12).map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p><small>'+ago(r.at)+'</small></div>').join('')+'</div><button class="all17" id="txAll">의견 '+F.filter(r=>r.a[q.id]).length+'개 모두 보기</button></div></div>';
 }
 function stats17(q,s,F){
   const A=answered(F,q),n=A.length,sk=F.length-n;let t=[];
@@ -4539,7 +4574,7 @@ function drawRQ(s,F,anim){
   $('#tSum').hidden=t!=='sum';$('#tQ').hidden=t==='sum';
   if(t==='sum'){const T=$('#tiles17');T.style.setProperty('--n',Math.min(5,Math.max(3,Math.ceil(s.qs.length/2))));
     T.innerHTML=s.qs.map((q,i)=>tile17(q,s,F,s.res,i)).join('');const cols=Math.min(5,Math.max(3,Math.ceil(s.qs.length/2))),rem=s.qs.length%cols;const last=T.lastElementChild;if(rem&&last&&s.qs.length>cols)last.style.gridColumn='span '+(cols-rem+1);$$('.ti17',T).forEach(b=>b.onclick=()=>goTab(s,b.dataset.t))}
-  else{drawQTab(s,F,q17(s,t));grow17($('#tQ'),anim)}
+  else{drawQTab(s,F,q17(s,t));grow17($('#tQ'),anim);requestAnimationFrame(()=>{const b=$('#tQ .tx17-r .bb16');while(b&&b.children.length>1&&b.scrollHeight>b.clientHeight+1)b.lastElementChild.remove()})}
 }
 const _renderAI17=renderAI;
 renderAI=function(s,F,anim){if(!$('#aiCard'))return;_renderAI17(s,F,anim)};
@@ -4581,6 +4616,61 @@ function fit(){
   const W=m.clientWidth,H=m.clientHeight,k=Math.min(.9,W/1300,H/960);
   st.style.width=(W/k)+'px';st.style.height=(H/k)+'px';st.style.transform='scale('+k+')';st.style.transformOrigin='0 0';
 }
+/* ===== AI 설문 만들기: 요청 목적에 맞춘 고품질 프롬프트 ===== */
+aiDraft=async function(topic){
+  const n=state.qn||6;
+  const sys=['너는 10년 차 설문 리서처이자 UX 라이터야. 사용자가 적은 요청 하나로, 바로 배포해도 될 만큼 완성도 높은 한국어 설문을 만든다.',
+    '먼저 요청에서 ① 설문 목적(무엇을 결정하려는지) ② 응답 대상 ③ 꼭 알아야 할 것 3가지를 스스로 정리하고, 모든 문항이 그 목적에 직접 쓰이게 만든다. 이 정리는 출력하지 않는다.',
+    '문체: 응답자에게 말하듯 부드러운 해요체. 전문용어·영어 약어·유도 질문·이중 질문(한 문항에 두 가지) 금지. 질문은 30자 안쪽으로 짧게.',
+    '반드시 JSON만 출력한다. 설명이나 코드 블록 표시는 쓰지 않는다.'].join('\n');
+  const p='요청: "'+topic+'"\n\n정확히 '+n+'개 문항으로 설문을 만들어 줘.\n\n'+
+    '[문항 순서]\n1) 응답자를 나눌 수 있는 배경 질문 1~2개 (객관식: 학년·이용 빈도·소속 등 요청에 맞는 것)\n2) 요청의 핵심을 묻는 질문들 (실제 경험·행동·선택 이유)\n3) 평가 질문 (rating, 필요하면 항목별로)\n4) 추천 의향 (nps) — 서비스·행사·수업처럼 추천이 자연스러운 주제일 때만\n5) 마지막은 개선 의견을 묻는 long 1개\n\n'+
+    '[보기 규칙]\n- single/multi 보기는 3~6개, 서로 겹치지 않고 빠짐없이 (필요할 때만 마지막에 "기타")\n- 요청 맥락에 실제로 있을 법한 구체적인 이름을 써 (예: 학식이면 "한식 백반·덮밥·면류·분식", 수업이면 "강의 설명·실습·과제·자료")\n- 빈도·기간·정도는 작은 것부터 큰 것 순서로\n- 여러 개를 고를 수 있는 질문만 multi, 나머지는 single\n\n'+
+    '[유형] single(하나 고르기) multi(여러 개) rating(1~5점 만족·평가) nps(0~10 추천) short(한 줄) long(긴 의견)\n'+
+    (n>=4?'- rating은 최소 1개 넣어.\n':'')+
+    '\n[출력 형식]\n{"title":"응답자가 보고 바로 이해할 15자 안팎 제목","desc":"무엇을 위해 묻는지와 걸리는 시간(약 N분)을 알려 주는 1~2문장","qs":[{"type":"single|multi|rating|nps|short|long","title":"질문","opts":["보기"],"req":true}]}\n'+
+    '- req: 배경·핵심 질문은 true, 서술형(long·short)은 false';
+  const t=await askClaude(sys,p,Math.min(8000,700+n*220));const j=parseJSON(t);
+  if(!j.qs||!j.qs.length)throw new Error('빈 결과');
+  j.qs=j.qs.filter(q=>TYPES[q.type]).map(q=>({type:q.type,title:String(q.title||'').trim(),opts:hasOpts(q.type)?[...new Set((q.opts||[]).map(x=>String(x).trim()).filter(Boolean))].slice(0,8):undefined,req:q.req!=null?!!q.req:!(q.type==='long'||q.type==='short')}));
+  return fitCount(j,n);
+};
+/* AI가 안 될 때 쓰는 틀도 주제에 맞게 */
+const _localDraft17=localDraft;
+localDraft=function(topic){
+  const T=(topic||'').trim()||'설문';const has=(...w)=>w.some(x=>T.includes(x));
+  const noun=T.replace(/\s*(선호도|만족도|조사|설문|의견|평가|수요)\s*$/,'').trim()||T;
+  let d=null;
+  if(has('학식','메뉴','급식','음식','식단','도시락'))d={title:noun+' 선호도 조사',desc:'더 맛있는 '+noun+'을 준비하려고 여쭤요. 1분이면 끝나요.',qs:[
+    {type:'single',title:'얼마나 자주 이용하나요?',opts:['거의 안 먹어요','일주일에 1~2번','일주일에 3~4번','거의 매일']},
+    {type:'multi',title:'가장 좋아하는 메뉴 종류를 모두 골라 주세요',opts:['한식 백반','덮밥','면류','분식','양식','샐러드']},
+    {type:'rating',title:'지금 '+noun+'의 맛에 얼마나 만족하나요?'},
+    {type:'single',title:'한 끼 가격은 얼마가 알맞다고 생각하나요?',opts:['4천 원 미만','4천~5천 원','5천~6천 원','6천 원 이상']},
+    {type:'multi',title:'고를 때 가장 중요하게 보는 것을 모두 골라 주세요',opts:['맛','가격','양','대기 시간','건강함']},
+    {type:'long',title:'새로 생겼으면 하는 메뉴를 적어 주세요'}]};
+  else if(has('동아리','모집','신입','회원','지원'))d={title:noun.includes('모집')?noun+' 신청':noun+' 모집 신청',desc:'함께할 분을 찾고 있어요. 편하게 적어 주세요.',qs:[
+    {type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상']},
+    {type:'multi',title:'관심 있는 활동을 모두 골라 주세요',opts:['정기 모임','프로젝트','스터디','친목 행사','대외 활동']},
+    {type:'single',title:'일주일에 활동할 수 있는 시간은 얼마인가요?',opts:['2시간 미만','2~4시간','4~6시간','6시간 이상']},
+    {type:'multi',title:'모임이 가능한 요일을 모두 골라 주세요',opts:['월','화','수','목','금','주말']},
+    {type:'short',title:'우리를 어떻게 알게 되었나요?'},
+    {type:'long',title:'지원 동기와 하고 싶은 활동을 적어 주세요'}]};
+  else if(has('앱','웹','사이트','플랫폼','프로그램','기능'))d={title:noun+' 사용 경험 조사',desc:'더 편한 '+noun+'을 만들기 위해 여쭤요. 2분이면 끝나요.',qs:[
+    {type:'single',title:'얼마나 자주 사용하나요?',opts:['처음 써 봐요','한 달에 몇 번','일주일에 몇 번','거의 매일']},
+    {type:'multi',title:'주로 쓰는 기능을 모두 골라 주세요',opts:['검색','알림','기록 보기','공유','설정']},
+    {type:'rating',title:'원하는 기능을 쉽게 찾을 수 있었나요?'},
+    {type:'rating',title:'전반적으로 얼마나 만족하나요?'},
+    {type:'nps',title:'친구에게 추천하고 싶나요?'},
+    {type:'long',title:'불편했던 점이나 바라는 기능을 적어 주세요'}]};
+  else if(has('선호','좋아하','취향'))d={title:noun+' 선호도 조사',desc:noun+'에 대한 생각을 들어 보려고 해요. 1분이면 끝나요.',qs:[
+    {type:'single',title:noun+jo(noun,'을를')+' 얼마나 자주 접하나요?',opts:['거의 없어요','한 달에 몇 번','일주일에 몇 번','거의 매일']},
+    {type:'short',title:'가장 좋아하는 '+noun+jo(noun,'은는')+' 무엇인가요?'},
+    {type:'multi',title:'고를 때 중요하게 보는 것을 모두 골라 주세요',opts:['품질','가격','편리함','다양성','추천·후기']},
+    {type:'rating',title:'지금 접할 수 있는 '+noun+'에 얼마나 만족하나요?'},
+    {type:'single',title:'앞으로 더 늘었으면 하나요?',opts:['많이 늘었으면 해요','조금 늘었으면 해요','지금이 알맞아요','줄었으면 해요']},
+    {type:'long',title:noun+'에 바라는 점을 적어 주세요'}]};
+  return d?fitCount(d,state.qn||6):_localDraft17(topic);
+};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
