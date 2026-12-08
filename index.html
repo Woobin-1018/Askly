@@ -2370,7 +2370,7 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .view.ed .toolbar #undoB,.view.ed .toolbar #redoB{width:32px;height:32px;background:var(--card);color:var(--t1)}
 .view.ed .toolbar #undoB:hover:not(:disabled),.view.ed .toolbar #redoB:hover:not(:disabled){background:var(--hover)}
 .view.ed .toolbar #undoB:disabled,.view.ed .toolbar #redoB:disabled{opacity:.45;color:var(--t3)}
-.tiles17.pg21{grid-auto-flow:row dense}
+.tiles17.pg21{grid-auto-flow:row}
 .ti17.w21 .mb17{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:space-between}
 /* ===== v22 · 홈 ===== */
 .hs22{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-8px 0 22px;align-self:stretch}
@@ -2419,19 +2419,38 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .ws21-l b{margin-left:auto;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
 .ws21-p{margin:0;font-size:11.5px;color:var(--t3);font-weight:500;line-height:1.45}
 /* 문항 탭 숫자 칸 + 작은 그래프 */
-.st17 > div.st22{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
-.st22-t{display:flex;flex-direction:column;gap:4px;min-width:0}
-.mv22.ring{width:44px;height:44px}
-.mv22.ring .rt{fill:none;stroke:var(--bar);stroke-width:6}
-.mv22.ring .rv{fill:none;stroke:var(--claude);stroke-width:6;stroke-linecap:round}
-.mv22.bars{display:flex;align-items:flex-end;gap:3px;height:40px;width:min(120px,100%);min-width:56px}
-.mv22.bars i{flex:1;border-radius:3px;background:var(--bar);min-height:3px}
-.mv22.bars i.hi{background:var(--claude)}
-.ws21{overflow:hidden;min-height:0}
-.ws21.tight{gap:6px;padding:10px 14px}.ws21.tight .ws21-k b{font-size:24px}.ws21.tight .ws21-l{gap:3px}.ws21.tight .ws21-l span{font-size:12px}
-.mv22.bars{width:120px}
-.st22-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mv22.bars{width:auto;flex:none;min-width:56px;max-width:110px;inline-size:clamp(56px,7vw,110px)}
+.st17 > div.st22{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;align-items:end}
+.st17 > div.st22 > small{grid-column:1/-1;white-space:nowrap}
+.st17 > div.st22 > b{grid-column:1;grid-row:2;align-self:end}
+.st17 > div.st22 > span{grid-column:1/-1}
+.mv22{grid-column:2;grid-row:2;align-self:end;min-width:0;margin:0;display:flex;flex-direction:column;gap:5px;padding-bottom:3px}
+.mv22 p{margin:0}
+.sg22{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
+.sg22 i{min-width:2px;background:var(--bar)}.sg22 i.hi{background:var(--claude)}
+.sg22 i.z1,.sg22 i.z2{background:#D9D4C8}.sg22 i.z3,.sg22 i.z4,.sg22 i.z5{background:#E8E4DA}
+.cp22{font-size:11px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.cp22 strong{color:var(--t1);font-weight:750}
+.cp22.sp{display:flex;justify-content:space-between;gap:6px}
+.cp22 em{font-style:normal}
+.cl22{display:flex;align-items:flex-end;gap:6px;height:44px}
+.cl22 q{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0;quotes:none}
+.cl22 q::before,.cl22 q::after,.vs22 q::before,.vs22 q::after{content:none}
+.cl22 i{width:100%;max-width:24px;border-radius:4px 4px 2px 2px;background:var(--bar)}.cl22 i.hi{background:var(--claude)}
+.cl22 em{font-style:normal;font-size:10px;font-weight:600;color:var(--t3);white-space:nowrap}
+.vs22{display:flex;flex-direction:column;gap:8px}
+.vs22 q{display:grid;grid-template-columns:22px minmax(0,1fr) 32px;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--t3)}
+.vs22 em{font-style:normal}
+.vs22 i{display:block;height:9px;border-radius:99px;background:var(--bar);justify-self:start;min-width:4px}.vs22 i.hi{background:var(--claude)}
+.vs22 strong{font-weight:750;color:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+.ar22{width:100%;height:30px;display:block}
+.ar22 .a{fill:var(--claude-l)}.ar22 .l{fill:none;stroke:var(--claude);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.gg22{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#CFC9BC 0 50%,var(--claude-m) 50% 100%)}
+.gg22 i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--t1);transform:translateX(-50%)}
+/* PC 미리보기: 휴대폰 둥근 모서리 대신 브라우저 창 모양 */
+.frame.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 6px 20px rgba(31,30,29,.06);overflow:hidden}
+.frame.pc::before{content:'woobin-1018.github.io/Askly';flex:none;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--t3);background:radial-gradient(circle at 14px 50%,#E5867A 4px,transparent 4.5px),radial-gradient(circle at 28px 50%,#E8C26A 4px,transparent 4.5px),radial-gradient(circle at 42px 50%,#7FC08E 4px,transparent 4.5px),var(--sub-bg);border-bottom:1px solid var(--line)}
+.frame.pc > .rs{flex:1;min-height:0;height:auto}
+.frame.pc .rs .bar{margin:0;border-radius:0}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5431,11 +5450,12 @@ drawRQ=function(s,F,anim){
   const p=Math.min(state.tp21.p,pages-1);state.tp21.p=p;
   const part=s.qs.slice(p*each,(p+1)*each);
   const k=part.length;if(T.clientWidth>=760){G.rows=k<=2?1:2;G.cols=k<=2?k:k<=4?2:k<=6?3:4}   /* 이 쪽 카드 수에 맞는 칸 */
-  let extra=Math.max(0,G.cols*G.rows-k);
-  const wide=new Set(part.map((q,i)=>({i,w:WIDE_PRI[q.type]||0})).sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,extra).map(x=>x.i));
-  T.classList.add('pg21');T.style.setProperty('--n',G.cols);T.style.gridTemplateRows='repeat('+G.rows+',minmax(0,1fr))';
-  T.innerHTML=part.map((q,i)=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
-  $$('.ti17',T).forEach((b,i)=>{b.style.gridColumn='';if(wide.has(i)){b.classList.add('w21');b.style.gridColumn='span 2'}b.onclick=()=>goTab(s,b.dataset.t)});
+  /* 카드는 모두 같은 크기. 마지막 줄이 덜 차면 가운데로 모아 정렬해요 (넓게 늘리지 않아요) */
+  G.rows=Math.ceil(k/G.cols);
+  T.classList.add('pg21');T.style.setProperty('--n',G.cols*2);T.style.gridTemplateRows='repeat('+G.rows+',minmax(0,1fr))';
+  T.innerHTML=part.map(q=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
+  const lastStart=(G.rows-1)*G.cols,miss=G.rows*G.cols-k;
+  $$('.ti17',T).forEach((b,i)=>{b.style.gridColumn=(i===lastStart&&miss?(1+miss)+' / ':'')+'span 2';b.onclick=()=>goTab(s,b.dataset.t)});
   const a=p*each+1,b=Math.min(n,(p+1)*each);
   pg.innerHTML='<span class="tp21-k">문항 <b>'+a+'–'+b+'</b> / '+n+'개</span><span class="tp21-d">'+Array.from({length:pages},(_,k)=>'<button data-p="'+k+'" class="'+(k===p?'on':'')+'" aria-label="'+(k+1)+'쪽"></button>').join('')+'</span>'+
     '<button class="tp21-b" id="tpPrev" aria-label="이전 문항들"'+(p===0?' disabled':'')+'>'+ic('chevL',16)+'</button><button class="tp21-b" id="tpNext" aria-label="다음 문항들"'+(p>=pages-1?' disabled':'')+'>'+ic('chevR',16)+'</button>';
@@ -5664,26 +5684,42 @@ drawRQ=function(s,F,anim){
       const w=document.createElement('div');w.className='wr21';const l=document.createElement('div');l.className='wl21';ch.forEach(c=>l.appendChild(c));w.appendChild(l);w.insertAdjacentHTML('beforeend',q.type==='rating'?sideRating(v):sideNps(v));t.appendChild(w);t.classList.add('wx21');const sd=$('.ws21',w);requestAnimationFrame(()=>{for(const sel of ['.ws21-p','.ws21-bar']){if(sd.scrollHeight<=sd.clientHeight+1)break;const e=$(sel,sd);if(e)e.remove()}if(sd.scrollHeight>sd.clientHeight+1)sd.classList.add('tight')})}});
 };
 
-/* ---- 문항 탭 위쪽 숫자 칸: 남는 자리에 작은 그래프 ---- */
-function ring22(p){const r=15,c=2*Math.PI*r,d=c*Math.max(0,Math.min(100,p))/100;return '<svg class="mv22 ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="'+r+'" class="rt"/>'+(d<.6?'':'<circle cx="20" cy="20" r="'+r+'" class="rv" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 20 20)"/>')+'</svg>'}
-function bars22(vals,hi){const mx=Math.max(1,...vals);return '<span class="mv22 bars">'+vals.map((v,i)=>'<i style="height:'+Math.max(6,v/mx*100).toFixed(0)+'%"'+(i===hi?' class="hi"':'')+'></i>').join('')+'</span>'}
-function days22(F,q){const now=Date.now();const d=Array.from({length:14},(_,k)=>F.filter(r=>r.a[q.id]!=null&&r.a[q.id]!==''&&Math.floor((now-r.at)/864e5)===13-k).length);return bars22(d,13)}
+/* ---- 문항 탭 위쪽 숫자 칸: 숫자마다 뜻이 보이는 작은 그래프 + 설명 ---- */
+const pct22=x=>Math.round(x)+'%';
+/* 숫자 칸의 기본 스타일(div·span·b·small)에 섞이지 않게 figure·p·em·strong만 써요 */
+function seg22(parts,cap){const t=parts.reduce((a,x)=>a+x[0],0)||1;
+  return '<figure class="mv22"><p class="sg22">'+parts.map((x,k)=>'<i class="'+(x[2]?'hi':'z'+k)+'" style="flex:'+Math.max(.001,x[0]/t*100).toFixed(2)+'" title="'+esc(x[1])+' '+pct22(x[0]/t*100)+'"></i>').join('')+'</p><figcaption class="cp22">'+cap+'</figcaption></figure>'}
+function cols22(vals,labs,hi){const mx=Math.max(1,...vals);
+  return '<figure class="mv22"><p class="cl22">'+vals.map((v,k)=>'<q><i'+(k===hi?' class="hi"':'')+' style="height:'+Math.max(4,v/mx*100).toFixed(0)+'%"></i><em>'+labs[k]+'</em></q>').join('')+'</p></figure>'}
+function area22(F,q){const now=Date.now();const d=Array.from({length:14},(_,k)=>F.filter(r=>{const v=r.a[q.id];return v!=null&&v!==''&&Math.floor((now-r.at)/864e5)===13-k}).length),mx=Math.max(1,...d);
+  const P=d.map((v,i)=>[(i/13*100).toFixed(1),(34-v/mx*30).toFixed(1)]),pk=d.indexOf(Math.max(...d));
+  const f=x=>{const t=new Date(now-(13-x)*864e5);return (t.getMonth()+1)+'/'+t.getDate()};
+  return '<figure class="mv22"><svg class="ar22" viewBox="0 0 100 36" preserveAspectRatio="none"><path class="a" d="M0 36 L'+P.map(p=>p.join(' ')).join(' L')+' L100 36Z"/><path class="l" d="M'+P.map(p=>p.join(' ')).join(' L')+'"/></svg><figcaption class="cp22 sp"><em>'+f(0)+'</em><em>최다 '+f(pk)+' <strong>'+d[pk]+'명</strong></em><em>'+f(13)+'</em></figcaption></figure>'}
+function gauge22(sc){const x=(sc+100)/2;return '<figure class="mv22"><p class="gg22"><i style="left:'+x.toFixed(1)+'%"></i></p><figcaption class="cp22 sp"><em>-100</em><em>0</em><em>+100</em></figcaption></figure>'}
+function vs22(a,b){return '<figure class="mv22"><p class="vs22"><q><em>1위</em><i class="hi" style="width:'+a.p.toFixed(0)+'%"></i><strong>'+pct22(a.p)+'</strong></q><q><em>2위</em><i style="width:'+b.p.toFixed(0)+'%"></i><strong>'+pct22(b.p)+'</strong></q></p></figure>'}
 const _drawQTab22=drawQTab;
 drawQTab=function(s,F,q){
   _drawQTab22(s,F,q);
   const cells=$$('#tQ .top17 .st17 > div');if(!cells.length)return;
-  const A=F.filter(r=>{const v=r.a[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)});
-  cells.forEach(c=>{if($('.mv22',c))return;const lab=($('small',c)||{}).textContent||'',val=parseFloat((($('b',c)||{}).textContent||'').replace(/[^\d.+-]/g,''))||0;let h='';
-    if(/평균 글자/.test(lab)){const L=A.map(r=>String(r.a[q.id]).length);h=bars22([L.filter(x=>x<10).length,L.filter(x=>x>=10&&x<20).length,L.filter(x=>x>=20&&x<30).length,L.filter(x=>x>=30&&x<45).length,L.filter(x=>x>=45).length])}
-    else if(/^평균$/.test(lab)){const v=A.map(r=>r.a[q.id]);h=bars22([1,2,3,4,5].map(k=>v.filter(x=>x===k).length),Math.round(val)-1)}
-    else if(/고른 수/.test(lab)){const k=A.map(r=>(r.a[q.id]||[]).length);h=bars22([1,2,3,4].map(x=>k.filter(y=>x===4?y>=4:y===x).length))}
-    else if(/추천 점수/.test(lab)){h=ring22((val+100)/2)}
-    else if(/차이/.test(lab)){const rows=rqRows(q,s,F,s.res);h=bars22([rows[0]?rows[0].p:0,rows[1]?rows[1].p:0],0)}
-    else if(/건너뛴/.test(lab)){h=ring22(F.length?val/F.length*100:0)}
-    else if(/%/.test(($('em',c)||{}).textContent||'')){h=ring22(val)}
-    else if(/답한 사람|남긴 의견/.test(lab)){h=days22(F,q)}
-    if(h){const t=document.createElement('div');t.className='st22-t';[...c.childNodes].forEach(x=>t.appendChild(x));c.appendChild(t);c.insertAdjacentHTML('beforeend',h);c.classList.add('st22')}});
+  const A=F.filter(r=>{const v=r.a[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)}),n=A.length,sk=F.length-n;
+  const rows=hasOpts(q.type)?rqRows(q,s,F,s.res):[];
+  cells.forEach(c=>{if(c.classList.contains('st22'))return;const lab=(($('small',c)||{}).textContent||'').trim(),val=parseFloat((($('b',c)||{}).textContent||'').replace(/[^\d.+-]/g,''))||0;let h='';
+    if(/^1위 비율/.test(lab)&&rows.length)h=seg22(rows.slice(0,6).map((r,k)=>[r.c,String(r.k),k===0]),'1위 <strong>'+esc(String(rows[0].k))+'</strong>');
+    else if(/차이/.test(lab)&&rows.length>1)h=vs22(rows[0],rows[1]);
+    else if(/답한 사람|남긴 의견/.test(lab))h=area22(F,q);
+    else if(/건너뛴|답한 비율/.test(lab))h=seg22([[n,'답함',/답한/.test(lab)],[sk,'건너뜀',/건너뛴/.test(lab)]],'답함 <strong>'+n+'</strong> · 건너뜀 <strong>'+sk+'</strong>');
+    else if(/고른 수/.test(lab)){const k=A.map(r=>(r.a[q.id]||[]).length);h=cols22([1,2,3,4].map(x=>k.filter(y=>x===4?y>=4:y===x).length),['1개','2개','3개','4+'],Math.min(3,Math.round(val)-1))}
+    else if(/^평균$/.test(lab)){const v=A.map(r=>r.a[q.id]);h=cols22([1,2,3,4,5].map(k=>v.filter(x=>x===k).length),['1','2','3','4','5'],Math.round(val)-1)}
+    else if(/4점 이상|2점 이하/.test(lab)){const v=A.map(r=>r.a[q.id]),g=v.filter(x=>x>=4).length,b=v.filter(x=>x<=2).length;h=seg22([[b,'1~2점',/2점 이하/.test(lab)],[n-g-b,'3점',false],[g,'4~5점',/4점 이상/.test(lab)]],'1~2점 <strong>'+pct22(b/Math.max(1,n)*100)+'</strong> · 4~5점 <strong>'+pct22(g/Math.max(1,n)*100)+'</strong>')}
+    else if(/^추천 \(|^비추천/.test(lab)){const v=A.map(r=>r.a[q.id]),pr=v.filter(x=>x>=9).length,de=v.filter(x=>x<=6).length;h=seg22([[de,'비추천',/^비추천/.test(lab)],[n-pr-de,'중립',false],[pr,'추천',/^추천 \(/.test(lab)]],'비추천 <strong>'+de+'</strong> · 중립 <strong>'+(n-pr-de)+'</strong> · 추천 <strong>'+pr+'</strong>명')}
+    else if(/추천 점수/.test(lab))h=gauge22(val);
+    else if(/평균 글자/.test(lab)){const L=A.map(r=>String(r.a[q.id]).length);h=cols22([L.filter(x=>x<10).length,L.filter(x=>x>=10&&x<20).length,L.filter(x=>x>=20&&x<30).length,L.filter(x=>x>=30).length],['~9자','10~19','20~29','30자~'],Math.min(3,Math.floor(val/10)))}
+    if(h){c.classList.add('st22');c.insertAdjacentHTML('beforeend',h)}});
 };
+
+/* ---- 메뉴: 여는 클릭이 바로 닫기로 이어져 '내보내기' 같은 메뉴가 안 열리던 문제 ---- */
+const _menu22=menu;
+menu=function(anchor,items,opt){const ev=window.event;if(ev&&ev.type==='click'&&ev.stopPropagation)ev.stopPropagation();return _menu22(anchor,items,opt)};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
