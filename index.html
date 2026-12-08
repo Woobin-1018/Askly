@@ -1978,6 +1978,38 @@ html.dark .cl17.g-b .cl17-b i{background:#6E6B63}
 .mb17{justify-content:flex-start;gap:9px}
 .ti17-go{flex:none}
 .mb17{overflow:hidden}
+/* v17c: 크기 줄이기 · 위 띠 공백 없애기 · 별점 줄 정리 */
+.side{zoom:.92}
+.sheet,.popup,.menu,.toast,.snack{zoom:.9}
+.top17{gap:20px;padding:16px 20px}
+.top17 .hd17-x{flex:0 1 auto;max-width:46%}
+.top17 .c16-n{margin-left:6px}
+.top17 .c16-n::before{content:'· '}
+.top17 .st17{flex:1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.top17 .hd17-h{font-size:21px}
+.st17 div{padding:11px 14px}
+.st17 b{font-size:22px}
+.c16-q{font-size:13px}
+.k17h b{font-size:15px}
+.br17-l b{font-size:14px}
+.br17-v b{font-size:15px}
+.br17-v small,.br17-l small{font-size:12px}
+.bars17.nr .br17{grid-template-columns:minmax(0,1fr) 60px}
+.hb17-l{font-size:13px}
+.hb17-r>b{font-size:14px}
+.in17 li{font-size:13px}
+.in17>b{font-size:14.5px}
+.sg17-h>b{font-size:15px}
+.tb17{font-size:13.5px;height:40px;padding:0 13px}
+.hero17 .h16-n .num{font-size:46px}
+.ti17-h{font-size:16px}
+.ai16c .c-head h3,.st16-h{font-size:16px}
+.tsum17 .ai16c #aiUl li{font-size:13px}
+.sr16 .lx16 b,.lx16 b{font-size:14px}
+.sv16 .num{font-size:20px}
+.home2.t16 .hello{font-size:31px}
+.view.ed.t16 .blk .qt{font-size:23px}
+.view.ed.t16 .blk .opt input{font-size:15px}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4384,7 +4416,7 @@ function donutMulti(rows){
 }
 function barRows(q,rows,{colors,lab,noRank}={}){
   const mx=Math.max(1,...rows.map(r=>r.p)),top=Math.max(...rows.map(r=>r.c));
-  return '<div class="bars17'+(rows.length>6?' dense':'')+(noRank?' nr':'')+'">'+rows.map((r,i)=>'<button class="br17'+(r.c===top&&top>0?' top':'')+(hasF(q.id,r.v)?' on':'')+(colors?' col':'')+'" data-v="'+esc(String(r.v))+'"'+(colors?' style="--c:'+PAL17[i%PAL17.length]+'"':'')+'><span class="br17-no">'+(colors?'<i class="dot17"></i>':(i+1))+'</span><span class="br17-l"><b>'+esc(String(r.k))+'</b>'+(lab&&lab[r.v]?'<small>'+lab[r.v]+'</small>':r.d?'<small>'+esc(r.d)+'</small>':'')+'</span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i>'+(state.filters.length?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 응답에서는 '+Math.round(r.pa)+'%"></u>':'')+'</span><span class="br17-v"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span></button>').join('')+'</div>';
+  return '<div class="bars17'+(rows.length>6?' dense':'')+(noRank?' nr':'')+'">'+rows.map((r,i)=>'<button class="br17'+(r.c===top&&top>0?' top':'')+(hasF(q.id,r.v)?' on':'')+(colors?' col':'')+'" data-v="'+esc(String(r.v))+'"'+(colors?' style="--c:'+PAL17[i%PAL17.length]+'"':'')+'>'+(noRank?'':'<span class="br17-no">'+(colors?'<i class="dot17"></i>':(i+1))+'</span>')+'<span class="br17-l"><b>'+esc(String(r.k))+'</b>'+(lab&&lab[r.v]?'<small>'+lab[r.v]+'</small>':r.d?'<small>'+esc(r.d)+'</small>':'')+'</span><span class="br17-t"><i data-w="'+(r.p/mx*100).toFixed(1)+'%"></i>'+(state.filters.length?'<u style="left:'+(r.pa/mx*100).toFixed(1)+'%" title="전체 응답에서는 '+Math.round(r.pa)+'%"></u>':'')+'</span><span class="br17-v"><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></span></button>').join('')+'</div>';
 }
 function mainViz(q,s,F,all){
   const rows=rqRows(q,s,F,all),[,n]=countBy(F,q);if(!n)return '<p class="q2-empty">이 조건에 맞는 답이 없어요</p>';
@@ -4411,6 +4443,8 @@ function stats17(q,s,F){
   else if(q.type==='rating'){const v=A.map(r=>r.a[q.id]);t=[['평균',avg(v).toFixed(1),'점'],['4점 이상',Math.round(v.filter(x=>x>=4).length/Math.max(1,n)*100),'%'],['2점 이하',Math.round(v.filter(x=>x<=2).length/Math.max(1,n)*100),'%']]}
   else if(q.type==='nps'){const v=A.map(r=>r.a[q.id]);const pr=v.filter(x=>x>=9).length,de=v.filter(x=>x<=6).length;t=[['추천 점수',(pr>=de?'+':'')+Math.round((pr-de)/Math.max(1,n)*100),''],['추천 (9~10점)',Math.round(pr/Math.max(1,n)*100),'%'],['비추천 (0~6점)',Math.round(de/Math.max(1,n)*100),'%']]}
   else{const ln=A.map(r=>String(r.a[q.id]).length);t=[['남긴 의견',n,'개'],['평균 글자 수',Math.round(avg(ln)||0),'자'],['건너뛴 사람',sk,'명']]}
+  if(t.length===3&&!isTextQ(q))t.push(['건너뛴 사람',sk,'명']);
+  if(t.length===3&&isTextQ(q))t.splice(2,0,['답한 비율',Math.round(n/Math.max(1,F.length)*100),'%']);
   return '<div class="st17">'+t.map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'<em>'+x[2]+'</em></b>'+(x[3]?'<span>'+x[3]+'</span>':'')+'</div>').join('')+'</div>';
 }
 function segModes(q,s){
@@ -4539,6 +4573,14 @@ function fitTiles(){
 const _drawRQ17b=drawRQ;
 drawRQ=function(s,F,anim){_drawRQ17b(s,F,anim);if((state.rtab||'sum')==='sum')requestAnimationFrame(fitTiles)};
 addEventListener('resize',()=>{if($('#tiles17')&&(state.rtab||'sum')==='sum'){const s=S(state.sid);if(s&&state.view==='results'){drawRQ(s,filtered(s),false)}}});
+
+/* 전체 크기 10% 줄이기: 화면을 조금 더 넓게 잡고 줄여서 보여 줘요 */
+function fit(){
+  const st=$('#stage'),m=$('#main');if(!st)return;
+  if(innerWidth<=1000){st.style.cssText='';return}
+  const W=m.clientWidth,H=m.clientHeight,k=Math.min(.9,W/1300,H/960);
+  st.style.width=(W/k)+'px';st.style.height=(H/k)+'px';st.style.transform='scale('+k+')';st.style.transformOrigin='0 0';
+}
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
