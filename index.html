@@ -2344,6 +2344,32 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 #undoB svg,#redoB svg{display:block}
 .view.ed .bot .icon-btn.kb{background:transparent;color:var(--t3)}
 .view.ed .bot .icon-btn.kb:hover{background:var(--sub-bg);color:var(--t1)}
+/* ===== v21 · 문항이 많은 설문 ===== */
+.tp21{flex:none;display:flex;align-items:center;gap:10px;margin:-2px 2px -4px;height:30px}
+.tp21[hidden]{display:none}
+.tp21-k{font-size:13px;font-weight:600;color:var(--t3)}
+.tp21-k b{color:var(--t1);font-weight:750}
+.tp21-d{display:flex;gap:6px;margin-left:auto}
+.tp21-d button{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .25s var(--out),background .2s}
+.tp21-d button.on{width:22px;background:var(--claude)}
+.tp21-b{width:30px;height:30px;border-radius:10px;background:var(--card);color:var(--t1);display:grid;place-items:center;transition:background .15s,opacity .15s}
+.tp21-b:hover:not(:disabled){background:var(--hover)}
+.tp21-b:disabled{opacity:.35;cursor:default}
+.tiles17.pg21{grid-auto-rows:auto}
+.tiles17.pg21 .ti17{min-height:0}
+.ti17-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.ti17 .mb17 > div{flex:none}
+/* 탭: 문항이 많으면 번호만 */
+.rail17.many .tb17[data-t]:not([data-t=sum]):not(.on){padding:0 6px;gap:0}
+.rail17.many .tb17[data-t]:not([data-t=sum]):not(.on) .lb21{display:none}
+.rail17.many .tb17[data-t]:not([data-t=sum]) .tb17-n{width:26px;height:26px;border-radius:8px}
+.rail17.many .tb17-s{gap:2px}
+#undoB,#redoB{flex:none}
+.view.ed .toolbar .btn.sm.io21 .tl21{display:none}
+.view.ed .toolbar .btn.sm.io21{padding:0 9px;gap:0}
+.view.ed .toolbar #undoB,.view.ed .toolbar #redoB{width:32px;height:32px;background:var(--card);color:var(--t1)}
+.view.ed .toolbar #undoB:hover:not(:disabled),.view.ed .toolbar #redoB:hover:not(:disabled){background:var(--hover)}
+.view.ed .toolbar #undoB:disabled,.view.ed .toolbar #redoB:disabled{opacity:.45;color:var(--t3)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5320,6 +5346,161 @@ runAI=async function(topic,replace){
 const UNDO_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
 const _renderEditor20=renderEditor;
 renderEditor=function(){_renderEditor20();const u=$('#undoB'),r=$('#redoB');if(u)u.innerHTML=UNDO_SVG;if(r)r.innerHTML='<span style="display:inline-flex;transform:scaleX(-1)">'+UNDO_SVG+'</span>'};
+
+/* ========= v21 · 문항이 많은 설문: 요약 카드 쪽 넘기기, 탭은 번호로 · 기본 설문 3개 추가 ========= */
+/* ---- 한눈에 보기: 카드가 너무 작아지지 않게 한 쪽에 들어가는 만큼만, 나머지는 다음 쪽 ---- */
+function tileLayout(T,n){
+  const W=T.clientWidth,H=T.clientHeight,gap=12;
+  const cols=Math.max(2,Math.min(4,Math.floor((W+gap)/(300+gap))));
+  const rows=Math.max(1,Math.floor((H+gap)/(196+gap)));
+  return {cols,rows,per:cols*rows};
+}
+const _drawRQ21=drawRQ;
+drawRQ=function(s,F,anim){
+  _drawRQ21(s,F,anim);
+  const t=state.rtab||'sum',T=$('#tiles17');if(t!=='sum'||!T)return;
+  let pg=$('#tp21');
+  if(s.qs.length<=6){if(pg)pg.remove();T.classList.remove('pg21');return}
+  if(!pg){T.insertAdjacentHTML('beforebegin','<div class="tp21" id="tp21"></div>');pg=$('#tp21')}
+  T.innerHTML='';T.style.gridTemplateRows='';
+  const L=tileLayout(T,s.qs.length),pages=Math.ceil(s.qs.length/L.per);
+  state.tp21=state.tp21&&state.tp21.sid===s.id?state.tp21:{sid:s.id,p:0};
+  const p=Math.min(state.tp21.p,pages-1);state.tp21.p=p;
+  const part=s.qs.slice(p*L.per,(p+1)*L.per);
+  T.classList.add('pg21');T.style.setProperty('--n',L.cols);T.style.gridTemplateRows='repeat('+Math.ceil(part.length/L.cols)+',minmax(0,1fr))';
+  T.innerHTML=part.map(q=>tile17(q,s,F,s.res,s.qs.indexOf(q))).join('');
+  const rem=part.length%L.cols,last=T.lastElementChild;if(rem&&last&&part.length>L.cols)last.style.gridColumn='span '+(L.cols-rem+1);
+  $$('.ti17',T).forEach(b=>b.onclick=()=>goTab(s,b.dataset.t));
+  const a=p*L.per+1,b=Math.min(s.qs.length,(p+1)*L.per);
+  pg.innerHTML='<span class="tp21-k">문항 <b>'+a+'–'+b+'</b> / '+s.qs.length+'개</span><span class="tp21-d">'+Array.from({length:pages},(_,k)=>'<button data-p="'+k+'" class="'+(k===p?'on':'')+'" aria-label="'+(k+1)+'쪽"></button>').join('')+'</span>'+
+    '<button class="tp21-b" id="tpPrev" aria-label="이전 문항들"'+(p===0?' disabled':'')+'>'+ic('chevL',16)+'</button><button class="tp21-b" id="tpNext" aria-label="다음 문항들"'+(p>=pages-1?' disabled':'')+'>'+ic('chevR',16)+'</button>';
+  pg.hidden=pages<=1;
+  const go=k=>{state.tp21.p=Math.max(0,Math.min(pages-1,k));drawRQ(s,filtered(s),false);const t2=$('#tiles17');if(t2)t2.animate([{opacity:0,transform:'translateX('+(k>p?14:-14)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:E.out})};
+  $$('[data-p]',pg).forEach(x=>x.onclick=()=>go(+x.dataset.p));
+  $('#tpPrev',pg).onclick=()=>go(p-1);$('#tpNext',pg).onclick=()=>go(p+1);
+  requestAnimationFrame(fitTiles);
+};
+if(!IC.chevL)IC.chevL='<path d="m15 18-6-6 6-6"/>';
+if(!IC.chevR)IC.chevR='<path d="m9 18 6-6-6-6"/>';
+/* 휠·키보드로도 쪽 넘기기 */
+document.addEventListener('keydown',e=>{if(state.view!=='results'||(state.rtab||'sum')!=='sum'||/INPUT|TEXTAREA/.test(e.target.tagName))return;const pg=$('#tp21');if(!pg||pg.hidden)return;
+  if(e.key==='PageDown'||e.key===']'){e.preventDefault();$('#tpNext').click()}if(e.key==='PageUp'||e.key==='['){e.preventDefault();$('#tpPrev').click()}});
+
+/* ---- 문항 탭: 문항이 많으면 번호만, 고른 탭만 이름까지 ---- */
+const _drawRail21=drawRail;
+drawRail=function(s,F){
+  _drawRail21(s,F);const R=$('#rail17');if(!R)return;
+  const many=s.qs.length>8;R.classList.toggle('many',many);
+  if(many)$$('.tb17[data-t]:not([data-t=sum])',R).forEach(b=>{const n=b.querySelector('.tb17-n');[...b.childNodes].forEach(x=>{if(x.nodeType===3&&x.textContent.trim()){const sp=document.createElement('span');sp.className='lb21';sp.textContent=x.textContent;x.replaceWith(sp)}})});
+};
+
+/* ---- 핵심 결론이 한 줄뿐이면, 의견이 쏠린 문항과 갈린 문항을 더 알려 줘요 ---- */
+const _localInsights21=localInsights;
+localInsights=function(s,F){
+  const out=_localInsights21(s,F);if(out.length>=3||!F.length)return out;
+  const sh=s.qs.map((q,i)=>{if(q.type!=='single'||state.filters.some(f=>f.qid===q.id))return null;const [c,n]=countBy(F,q);if(n<5)return null;
+    const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return top?{q,i,o:top[0],p:top[1]/n*100}:null}).filter(Boolean);
+  if(sh.length>=2){
+    const hi=sh.slice().sort((a,b)=>b.p-a.p)[0],lo=sh.slice().sort((a,b)=>a.p-b.p)[0];
+    out.push('답이 가장 한쪽으로 모인 문항은 <b>Q'+(hi.i+1)+'</b>예요. <b>'+esc(hi.o)+'</b>'+jo(hi.o,'을를')+' '+Math.round(hi.p)+'%가 골랐어요.');
+    if(out.length<3&&lo!==hi)out.push('답이 가장 고르게 갈린 문항은 <b>Q'+(lo.i+1)+'</b>예요. 1위 답도 '+Math.round(lo.p)+'%에 그쳤어요.');
+  }
+  return out.slice(0,3);
+};
+
+/* ---- 기본 설문 3개 (문항 10·15·20개, 응답 포함) ---- */
+function demoBuild(def,seed){
+  const r=rng(seed),now=Date.now(),res=[];
+  for(let i=0;i<def.n;i++){
+    const mood=Math.min(1,Math.max(0,(r()+r()+r())/3+(r()-.5)*.25));const a={};
+    def.qs.forEach(q=>{
+      const g=q.g||{};
+      if(q.type==='single'){const w=(g.w||q.opts.map(()=>1)).map((x,k)=>Math.max(.2,x*(1+(g.tilt||0)*(mood-.5)*(k/(q.opts.length-1||1)-.5)*2)));a[q.id]=wpick(r,q.opts,w)}
+      else if(q.type==='multi'){const v=q.opts.filter((o,k)=>r()<(g.p?g.p[k]:.35));a[q.id]=v.length?v:[q.opts[0]]}
+      else if(q.type==='rating')a[q.id]=clamp(Math.round((g.m||3.4)+(mood-.5)*2.2+(r()-.5)*1.2),1,5);
+      else if(q.type==='nps')a[q.id]=clamp(Math.round((g.m||6.5)+(mood-.5)*6+(r()-.5)*2.4),0,10);
+      else if(r()<(g.rate||.62))a[q.id]=pick(r,mood>.55&&g.pos?g.pos:def.texts);
+    });
+    const day=Math.floor(Math.pow(r(),1.4)*def.days);
+    res.push({id:uid(),at:now-(def.days-1-day)*864e5-Math.floor(r()*11+1)*36e5-Math.floor(r()*60)*6e4,dur:Math.round(def.qs.length*9+r()*def.qs.length*8),a});
+  }
+  return {id:def.id,title:def.title,desc:def.desc,qs:def.qs.map(q=>({id:q.id,type:q.type,title:q.title,req:q.req!==false&&q.type!=='long',opts:q.opts})),res,starts:Math.round(def.n*1.18),created:now-(def.days+1)*864e5,updated:now-def.upd*36e5,demo:true};
+}
+const DEMO_DEFS=[
+ {id:'demo3',n:84,days:12,upd:5,title:'캠퍼스 카페 이용 실태 조사',desc:'학생회관 카페를 어떻게 쓰고 있는지 여쭤요. 2분이면 끝나요.',
+  texts:['아메리카노 가격을 조금만 내려 주세요','시험 기간에는 늦게까지 열었으면 좋겠어요','콘센트 있는 자리가 더 많았으면 해요','점심시간 줄이 너무 길어요','모바일 주문이 되면 좋겠어요','디저트 종류가 늘었으면 해요','자리가 부족해서 공부하기 어려워요','텀블러 할인을 더 크게 해 주세요'],
+  pos:['라테가 맛있어서 자주 가요','분위기가 좋아서 과제하기 편해요','직원분들이 친절해요'],
+  qs:[
+  {id:'c1',type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상'],g:{w:[30,28,24,18]}},
+  {id:'c2',type:'single',title:'학교 카페에 얼마나 자주 가나요?',opts:['거의 안 가요','주 1~2회','주 3~4회','거의 매일'],g:{w:[12,38,32,18],tilt:1}},
+  {id:'c3',type:'multi',title:'주로 사는 메뉴를 모두 골라 주세요',opts:['아메리카노','라테류','에이드·주스','디저트','샌드위치'],g:{p:[.68,.44,.24,.3,.17]}},
+  {id:'c4',type:'single',title:'한 번에 보통 얼마를 쓰나요?',opts:['3천 원 미만','3천~5천 원','5천~7천 원','7천 원 이상'],g:{w:[18,46,26,10]}},
+  {id:'c5',type:'rating',title:'음료 맛은 어땠나요?',g:{m:3.8}},
+  {id:'c6',type:'rating',title:'가격은 적당하다고 느꼈나요?',g:{m:2.8}},
+  {id:'c7',type:'rating',title:'자리와 분위기는 어땠나요?',g:{m:3.3}},
+  {id:'c8',type:'single',title:'가장 바라는 변화는 무엇인가요?',opts:['가격 할인','좌석 확대','운영 시간 연장','새 메뉴','모바일 주문'],g:{w:[34,24,16,11,15]}},
+  {id:'c9',type:'nps',title:'친구에게 학교 카페를 얼마나 추천하고 싶나요?',g:{m:6.4}},
+  {id:'c10',type:'long',title:'카페에 바라는 점을 자유롭게 적어 주세요',req:false}]},
+ {id:'demo4',n:67,days:10,upd:20,title:'대면·비대면 수업 경험 조사',desc:'이번 학기 수업을 들으며 느낀 점을 여쭤요. 다음 학기 수업 운영에 참고해요. 약 3분 걸려요.',
+  texts:['녹화 강의는 배속으로 들을 수 있어서 좋아요','실시간 수업은 인터넷이 끊길 때가 있어요','비대면이면 질문하기가 더 어려워요','과제가 한 주에 몰려서 힘들었어요','대면 수업은 통학 시간이 너무 길어요','강의자료를 미리 올려 주시면 좋겠어요','조별 과제는 대면이 훨씬 편해요','LMS 공지가 한곳에 모였으면 해요'],
+  pos:['녹화 강의 덕분에 복습이 쉬웠어요','교수님이 질문에 빨리 답해 주셨어요'],
+  qs:[
+  {id:'d1',type:'single',title:'어느 계열에 속해 있나요?',opts:['인문','사회','경상','공학','예체능'],g:{w:[22,20,24,24,10]}},
+  {id:'d2',type:'single',title:'이번 학기에 몇 과목을 듣고 있나요?',opts:['3개 이하','4~5개','6~7개','8개 이상'],g:{w:[8,34,44,14]}},
+  {id:'d3',type:'single',title:'가장 좋아하는 수업 방식은 무엇인가요?',opts:['대면','비대면 실시간','비대면 녹화','대면·비대면 혼합'],g:{w:[30,12,26,32]}},
+  {id:'d4',type:'rating',title:'대면 수업에는 얼마나 만족하나요?',g:{m:3.6}},
+  {id:'d5',type:'rating',title:'비대면 수업에는 얼마나 만족하나요?',g:{m:3.3}},
+  {id:'d6',type:'multi',title:'비대면 수업의 좋은 점을 모두 골라 주세요',opts:['통학 시간 절약','반복해서 보기','내 속도로 공부','자료 정리가 쉬움','질문 부담이 적음'],g:{p:[.72,.58,.44,.26,.18]}},
+  {id:'d7',type:'multi',title:'비대면 수업에서 어려웠던 점을 모두 골라 주세요',opts:['집중이 어려움','소통이 부족함','인터넷·기기 문제','과제 부담','공부 의욕이 떨어짐'],g:{p:[.62,.48,.2,.36,.4]}},
+  {id:'d8',type:'single',title:'수업 외에 한 주에 몇 시간 공부하나요?',opts:['3시간 미만','3~6시간','6~10시간','10시간 이상'],g:{w:[20,38,28,14],tilt:1}},
+  {id:'d9',type:'single',title:'주로 어디에서 공부하나요?',opts:['집','도서관','카페','학교 열람실'],g:{w:[42,26,18,14]}},
+  {id:'d10',type:'rating',title:'강의자료와 LMS는 쓰기 편했나요?',g:{m:3.4}},
+  {id:'d11',type:'single',title:'과제 양은 어땠나요?',opts:['너무 적어요','적당해요','조금 많아요','너무 많아요'],g:{w:[4,38,40,18]}},
+  {id:'d12',type:'rating',title:'교수님과 소통은 잘 됐나요?',g:{m:3.5}},
+  {id:'d13',type:'single',title:'다음 학기에 비대면 수업을 더 들을 생각이 있나요?',opts:['많이 듣고 싶어요','몇 과목은요','별로 없어요','전혀 없어요'],g:{w:[22,46,22,10],tilt:-1}},
+  {id:'d14',type:'nps',title:'지금 수업 방식을 친구에게 얼마나 추천하고 싶나요?',g:{m:6.2}},
+  {id:'d15',type:'long',title:'수업 운영에 바라는 점을 적어 주세요',req:false}]},
+ {id:'demo5',n:52,days:14,upd:30,title:'대학생 생활·진로 종합 조사',desc:'요즘 대학생의 생활과 진로 고민을 넓게 여쭤요. 이름은 남지 않고, 약 4분 걸려요.',
+  texts:['상담센터 예약이 너무 오래 걸려요','취업 특강을 저녁 시간에도 열어 주세요','기숙사 자리가 더 많았으면 좋겠어요','통학 셔틀을 늘려 주세요','진로 상담을 더 쉽게 받을 수 있었으면 해요','장학금 공지를 한눈에 볼 수 있게 해 주세요','운동 시설을 늦게까지 열어 주세요','선배와 이야기할 기회가 더 있었으면 해요'],
+  pos:['진로 프로그램이 생각보다 도움이 됐어요','상담센터 선생님이 친절했어요'],
+  qs:[
+  {id:'e1',type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상'],g:{w:[24,26,26,24]}},
+  {id:'e2',type:'single',title:'지금 어디에서 지내고 있나요?',opts:['본가','자취','기숙사','하숙·셰어하우스'],g:{w:[46,30,18,6]}},
+  {id:'e3',type:'single',title:'통학 시간은 편도로 얼마나 걸리나요?',opts:['30분 미만','30분~1시간','1~2시간','2시간 이상'],g:{w:[30,26,32,12]}},
+  {id:'e4',type:'rating',title:'요즘 학교생활에 전반적으로 얼마나 만족하나요?',g:{m:3.4}},
+  {id:'e5',type:'single',title:'한 달 생활비는 얼마쯤 쓰나요?',opts:['30만 원 미만','30~50만 원','50~80만 원','80만 원 이상'],g:{w:[16,34,32,18]}},
+  {id:'e6',type:'single',title:'아르바이트를 하고 있나요?',opts:['안 해요','주 10시간 미만','주 10~20시간','주 20시간 이상'],g:{w:[40,24,26,10]}},
+  {id:'e7',type:'multi',title:'생활비 중 부담이 큰 항목을 모두 골라 주세요',opts:['월세','식비','교통비','교재·학습비','여가'],g:{p:[.34,.7,.36,.28,.22]}},
+  {id:'e8',type:'rating',title:'요즘 잠은 충분히 자고 있나요?',g:{m:2.9}},
+  {id:'e9',type:'single',title:'하루에 휴대폰을 얼마나 쓰나요?',opts:['2시간 미만','2~4시간','4~6시간','6시간 이상'],g:{w:[6,28,40,26]}},
+  {id:'e10',type:'rating',title:'원하는 진로가 얼마나 분명한가요?',g:{m:3.0}},
+  {id:'e11',type:'single',title:'졸업 후 가장 가고 싶은 길은 무엇인가요?',opts:['기업 취업','공공기관·공무원','창업','대학원·연구','아직 모르겠어요'],g:{w:[36,20,8,10,26]}},
+  {id:'e12',type:'multi',title:'진로를 위해 준비하고 있는 것을 모두 골라 주세요',opts:['자격증','인턴','대외활동','어학 시험','포트폴리오'],g:{p:[.48,.16,.34,.42,.2]}},
+  {id:'e13',type:'single',title:'진로 고민은 주로 누구와 나누나요?',opts:['친구','가족','교수님','선배','혼자 고민해요'],g:{w:[36,24,8,10,22]}},
+  {id:'e14',type:'rating',title:'학교의 취업 지원 프로그램은 도움이 됐나요?',g:{m:3.1}},
+  {id:'e15',type:'single',title:'한 주에 며칠 운동하나요?',opts:['안 해요','1~2일','3~4일','5일 이상'],g:{w:[34,32,24,10],tilt:1}},
+  {id:'e16',type:'single',title:'요즘 스트레스는 어느 정도인가요?',opts:['거의 없어요','조금 있어요','보통이에요','많은 편이에요','매우 많아요'],g:{w:[6,20,30,30,14],tilt:-1}},
+  {id:'e17',type:'multi',title:'스트레스는 주로 어떻게 푸나요?',opts:['운동','게임','친구 만나기','잠','유튜브·OTT'],g:{p:[.3,.28,.46,.5,.56]}},
+  {id:'e18',type:'single',title:'학교 상담센터를 이용해 본 적이 있나요?',opts:['이용해 봤어요','알지만 안 써 봤어요','처음 들어요'],g:{w:[18,58,24]}},
+  {id:'e19',type:'nps',title:'후배에게 우리 학교를 얼마나 추천하고 싶나요?',g:{m:6.6}},
+  {id:'e20',type:'long',title:'학교에 바라는 점을 자유롭게 적어 주세요',req:false}]}
+];
+(function addDemos(){
+  if(!DB)return;DB.seen=DB.seen||{};if(DB.seen.d21)return;
+  DEMO_DEFS.forEach((d,k)=>{if(!S(d.id))DB.surveys.push(demoBuild(d,2027+k*31))});
+  DB.seen.d21=1;persist();
+})();
+
+/* ---- 만들기 화면 위쪽 버튼: 자리가 모자라면 글자를 숨기고 아이콘만 ---- */
+function fitToolbar(){
+  const t=$('.view.ed .toolbar');if(!t)return;
+  $$('.btn.sm',t).forEach(b=>{if(!b.title)b.title=b.textContent.trim();[...b.childNodes].forEach(x=>{if(x.nodeType===3&&x.textContent.trim()){const s=document.createElement('span');s.className='tl21';s.textContent=x.textContent;x.replaceWith(s)}});b.classList.remove('io21')});
+  for(const id of ['eShare','gfB','eCheck','ePlay','eTheme','toRes']){if(t.scrollWidth<=t.clientWidth+1)break;const b=$('#'+id,t);if(b)b.classList.add('io21')}
+}
+const _renderEditor21=renderEditor;
+renderEditor=function(){_renderEditor21();requestAnimationFrame(fitToolbar)};
+const _thBtn21=thBtn;thBtn=function(){_thBtn21();requestAnimationFrame(fitToolbar)};
+addEventListener('resize',()=>{if(state.view==='edit')fitToolbar()});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
