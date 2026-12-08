@@ -1975,6 +1975,9 @@ html.dark .cl17.g-b .cl17-b i{background:#6E6B63}
 @media (max-width:1000px){.mv17h{grid-template-columns:1fr}}
 .bars17.nr .br17{grid-template-columns:minmax(0,1fr) 64px}
 .bars17.nr .br17-t{grid-column:1}.bars17.nr .br17-v{grid-column:2}
+.mb17{justify-content:flex-start;gap:9px}
+.ti17-go{flex:none}
+.mb17{overflow:hidden}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4526,6 +4529,16 @@ function themesFor(q,s){
 }
 
 function uniqT(F,q){const seen=new Set();return F.filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at).filter(r=>{const t=String(r.a[q.id]).trim();if(seen.has(t))return false;seen.add(t);return true})}
+/* 타일 안이 넘치면 마지막 줄부터 덜어 내기 (잘린 줄이 보이지 않게) */
+function fitTiles(){
+  $$('#tiles17 .ti17').forEach(t=>{
+    $$('.mb17,.bb16.sm',t).forEach(c=>{while(c.children.length>1&&c.scrollHeight>c.clientHeight+1)c.lastElementChild.remove()});
+    const bb=$('.bb16.sm',t);while(bb&&bb.children.length&&t.scrollHeight>t.clientHeight+1)bb.lastElementChild.remove();
+  });
+}
+const _drawRQ17b=drawRQ;
+drawRQ=function(s,F,anim){_drawRQ17b(s,F,anim);if((state.rtab||'sum')==='sum')requestAnimationFrame(fitTiles)};
+addEventListener('resize',()=>{if($('#tiles17')&&(state.rtab||'sum')==='sum'){const s=S(state.sid);if(s&&state.view==='results'){drawRQ(s,filtered(s),false)}}});
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
