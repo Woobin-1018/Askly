@@ -2397,6 +2397,41 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .sc16-big{white-space:nowrap;min-width:0}
 .sp22{flex:1 1 auto;min-width:36px;max-width:90px;width:auto}
 .sc22-b small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+/* 홈 카드 추이: 위쪽 줄에 */
+.sc16-t{display:flex;align-items:center;gap:8px}
+.sc16-t .sp22{flex:0 0 74px;width:74px;height:24px;margin-left:auto;max-width:none}
+.sc16-t .kebab{margin-left:0}
+/* 탭: 고른 탭에 마우스를 올려도 글자가 보이게 */
+.tb17.on,.tb17.on:hover{background:var(--t1);color:var(--card)}
+/* 넓은 카드: 그래프 + 요약 */
+.ti17.wx21 .wr21{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.wl21{display:flex;flex-direction:column;gap:8px;min-height:0}
+.wl21 .mc17{flex:1;min-height:0}
+.ws21{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--sub-bg);min-width:0}
+.ws21-k small{display:block;font-size:12px;font-weight:600;color:var(--t3)}
+.ws21-k b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--t1);font-variant-numeric:tabular-nums}
+.ws21-k b em{font-style:normal;font-size:14px;font-weight:700;color:var(--t2);margin-left:2px}
+.ws21-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
+.ws21 i.g{background:var(--claude)}.ws21 i.m{background:var(--bar)}.ws21 i.b{background:#9C978C}
+.ws21-l{display:flex;flex-direction:column;gap:6px}
+.ws21-l span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--t2)}
+.ws21-l span i{width:8px;height:8px;border-radius:50%;flex:none}
+.ws21-l b{margin-left:auto;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+.ws21-p{margin:0;font-size:11.5px;color:var(--t3);font-weight:500;line-height:1.45}
+/* 문항 탭 숫자 칸 + 작은 그래프 */
+.st17 > div.st22{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.st22-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mv22.ring{width:44px;height:44px}
+.mv22.ring .rt{fill:none;stroke:var(--bar);stroke-width:6}
+.mv22.ring .rv{fill:none;stroke:var(--claude);stroke-width:6;stroke-linecap:round}
+.mv22.bars{display:flex;align-items:flex-end;gap:3px;height:40px;width:min(120px,100%);min-width:56px}
+.mv22.bars i{flex:1;border-radius:3px;background:var(--bar);min-height:3px}
+.mv22.bars i.hi{background:var(--claude)}
+.ws21{overflow:hidden;min-height:0}
+.ws21.tight{gap:6px;padding:10px 14px}.ws21.tight .ws21-k b{font-size:24px}.ws21.tight .ws21-l{gap:3px}.ws21.tight .ws21-l span{font-size:12px}
+.mv22.bars{width:120px}
+.st22-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv22.bars{width:auto;flex:none;min-width:56px;max-width:110px;inline-size:clamp(56px,7vw,110px)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5604,7 +5639,7 @@ renderHome=function(){
       $$('.sc22',v).forEach(x=>x.classList.toggle('on',x===b))});
   }
   /* 내 설문 카드에 최근 14일 추이 */
-  $$('.sc16[data-id]',v).forEach(el=>{const s=S(el.dataset.id);const big=$('.sc16-big',el);if(s&&big&&s.res.length&&!$('.sp22',el))big.insertAdjacentHTML('beforeend',spark(s))});
+  $$('.sc16[data-id]',v).forEach(el=>{const s=S(el.dataset.id);const kb=$('.sc16-t .kebab',el);if(s&&kb&&s.res.length&&!$('.sp22',el))kb.insertAdjacentHTML('beforebegin',spark(s))});
 };
 /* 시작 카드로 만든 설문에는 그 디자인을 입혀요 */
 const _createFromTopic22=createFromTopic;
@@ -5612,6 +5647,42 @@ createFromTopic=function(topic){
   const p=state.pendTheme;state.pendTheme=null;
   _createFromTopic22(topic);
   if(p&&String(topic).includes(p.c)){const s=S(state.sid);if(s){s.theme=p.t;s.layout=s.layout||'card';persist();if(typeof thBtn==='function')thBtn();if(typeof schedulePreview==='function')schedulePreview(true)}}
+};
+
+/* ---- 결과: 넓은 카드(두 칸)는 그래프 옆에 요약 숫자를 붙여 빈 곳이 없게 ---- */
+function sideRating(v){const n=Math.max(1,v.length),g=v.filter(x=>x>=4).length/n*100,b=v.filter(x=>x<=2).length/n*100,m=100-g-b;
+  return '<div class="ws21"><div class="ws21-k"><small>평균</small><b>'+(avg(v)||0).toFixed(1)+'<em>점</em></b></div><div class="ws21-bar"><i class="g" style="flex:'+g.toFixed(1)+'"></i><i class="m" style="flex:'+m.toFixed(1)+'"></i><i class="b" style="flex:'+b.toFixed(1)+'"></i></div>'+
+  '<div class="ws21-l"><span><i class="g"></i>만족(4~5점) <b>'+Math.round(g)+'%</b></span><span><i class="m"></i>보통(3점) <b>'+Math.round(m)+'%</b></span><span><i class="b"></i>불만(1~2점) <b>'+Math.round(b)+'%</b></span></div></div>'}
+function sideNps(v){const n=Math.max(1,v.length),pr=v.filter(x=>x>=9).length/n*100,de=v.filter(x=>x<=6).length/n*100,sc=Math.round(pr-de);
+  return '<div class="ws21"><div class="ws21-k"><small>추천 점수</small><b>'+(sc>0?'+':'')+sc+'</b></div><div class="ws21-l"><span><i class="g"></i>추천(9~10점) <b>'+Math.round(pr)+'%</b></span><span><i class="m"></i>중립(7~8점) <b>'+Math.round(100-pr-de)+'%</b></span><span><i class="b"></i>비추천(0~6점) <b>'+Math.round(de)+'%</b></span></div><p class="ws21-p">추천 점수는 추천 비율에서 비추천 비율을 뺀 값이에요</p></div>'}
+const _drawRQ22=drawRQ;
+drawRQ=function(s,F,anim){
+  _drawRQ22(s,F,anim);
+  if((state.rtab||'sum')!=='sum')return;
+  $$('#tiles17 .ti17.w21').forEach(t=>{const q=s.qs.find(x=>x.id===t.dataset.t);if(!q)return;const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);if(!v.length)return;
+    if(q.type==='rating'||q.type==='nps'){const ch=[...t.children].filter(c=>!c.classList.contains('ti17-t')&&!c.classList.contains('ti17-h'));
+      const w=document.createElement('div');w.className='wr21';const l=document.createElement('div');l.className='wl21';ch.forEach(c=>l.appendChild(c));w.appendChild(l);w.insertAdjacentHTML('beforeend',q.type==='rating'?sideRating(v):sideNps(v));t.appendChild(w);t.classList.add('wx21');const sd=$('.ws21',w);requestAnimationFrame(()=>{for(const sel of ['.ws21-p','.ws21-bar']){if(sd.scrollHeight<=sd.clientHeight+1)break;const e=$(sel,sd);if(e)e.remove()}if(sd.scrollHeight>sd.clientHeight+1)sd.classList.add('tight')})}});
+};
+
+/* ---- 문항 탭 위쪽 숫자 칸: 남는 자리에 작은 그래프 ---- */
+function ring22(p){const r=15,c=2*Math.PI*r,d=c*Math.max(0,Math.min(100,p))/100;return '<svg class="mv22 ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="'+r+'" class="rt"/>'+(d<.6?'':'<circle cx="20" cy="20" r="'+r+'" class="rv" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 20 20)"/>')+'</svg>'}
+function bars22(vals,hi){const mx=Math.max(1,...vals);return '<span class="mv22 bars">'+vals.map((v,i)=>'<i style="height:'+Math.max(6,v/mx*100).toFixed(0)+'%"'+(i===hi?' class="hi"':'')+'></i>').join('')+'</span>'}
+function days22(F,q){const now=Date.now();const d=Array.from({length:14},(_,k)=>F.filter(r=>r.a[q.id]!=null&&r.a[q.id]!==''&&Math.floor((now-r.at)/864e5)===13-k).length);return bars22(d,13)}
+const _drawQTab22=drawQTab;
+drawQTab=function(s,F,q){
+  _drawQTab22(s,F,q);
+  const cells=$$('#tQ .top17 .st17 > div');if(!cells.length)return;
+  const A=F.filter(r=>{const v=r.a[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)});
+  cells.forEach(c=>{if($('.mv22',c))return;const lab=($('small',c)||{}).textContent||'',val=parseFloat((($('b',c)||{}).textContent||'').replace(/[^\d.+-]/g,''))||0;let h='';
+    if(/평균 글자/.test(lab)){const L=A.map(r=>String(r.a[q.id]).length);h=bars22([L.filter(x=>x<10).length,L.filter(x=>x>=10&&x<20).length,L.filter(x=>x>=20&&x<30).length,L.filter(x=>x>=30&&x<45).length,L.filter(x=>x>=45).length])}
+    else if(/^평균$/.test(lab)){const v=A.map(r=>r.a[q.id]);h=bars22([1,2,3,4,5].map(k=>v.filter(x=>x===k).length),Math.round(val)-1)}
+    else if(/고른 수/.test(lab)){const k=A.map(r=>(r.a[q.id]||[]).length);h=bars22([1,2,3,4].map(x=>k.filter(y=>x===4?y>=4:y===x).length))}
+    else if(/추천 점수/.test(lab)){h=ring22((val+100)/2)}
+    else if(/차이/.test(lab)){const rows=rqRows(q,s,F,s.res);h=bars22([rows[0]?rows[0].p:0,rows[1]?rows[1].p:0],0)}
+    else if(/건너뛴/.test(lab)){h=ring22(F.length?val/F.length*100:0)}
+    else if(/%/.test(($('em',c)||{}).textContent||'')){h=ring22(val)}
+    else if(/답한 사람|남긴 의견/.test(lab)){h=days22(F,q)}
+    if(h){const t=document.createElement('div');t.className='st22-t';[...c.childNodes].forEach(x=>t.appendChild(x));c.appendChild(t);c.insertAdjacentHTML('beforeend',h);c.classList.add('st22')}});
 };
 
 (function boot(){
