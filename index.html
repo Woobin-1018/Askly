@@ -2321,6 +2321,9 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .rs.narrow:not(.at-intro):not(.at-done):not(.ly-card) .nav{margin-top:auto;padding-top:16px}
 .rs.thm.ly-card:not(.small) .body{padding:18px 24px}
 .rs.thm.ly-card:not(.small):not(.at-intro) .inner::before{height:80px;margin-bottom:20px}
+.gen17-tag.err{background:var(--red-l,#FFEEEE);color:var(--red,#F04452)}
+.gen19-act{display:flex;gap:8px}
+.gen19-act .btn{height:46px;padding:0 22px;border-radius:14px;font-size:15px}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5169,6 +5172,123 @@ function localVisit(s){
   new MutationObserver(()=>{const d=$('.done',w);if(d&&!$('#vMake',d)){d.insertAdjacentHTML('beforeend','<p class="vmk">나도 설문을 만들고 싶다면 <a id="vMake" href="'+esc(CFG.web)+'">Askly로 만들기 ›</a></p>')}}).observe(w,{childList:true,subtree:true});
   setTimeout(()=>c&&c.focus&&c.focus(),50);
 }
+
+/* ========= v19 · AI 설문 품질: 설계 → 문항, 잘린 답 살리기, 모자라면 더 받기, 실패하면 솔직하게 ========= */
+const AGREE5=['전혀 동의하지 않아요','동의하지 않는 편이에요','보통이에요','동의하는 편이에요','매우 동의해요'];
+const AI_SYS=[
+ '너는 15년 차 설문 방법론 전문가야. 사회조사·여론조사·UX 리서치 설문을 모두 설계해 봤다. 사용자의 요청 하나로, 연구자가 그대로 배포해도 될 수준의 한국어 설문을 만든다.',
+ '[설계 원칙]',
+ '1. 먼저 요청의 목적·응답 대상·측정할 하위 영역(3~6개)을 정하고, 문항을 영역에 고르게 나눈다. 모든 문항은 목적에 직접 쓰여야 한다.',
+ '2. 주제 성격에 맞는 틀을 고른다.',
+ '   - 서비스·행사·수업·가게처럼 "경험을 평가"하는 주제: 이용 행태, 항목별 만족(rating), 개선점, 추천 의향(nps)',
+ '   - 생각·가치관·성향·사회 이슈처럼 "의견을 재는" 주제: 구체적인 진술문을 보여 주고 5점 동의 척도로 묻는다(type single, 보기는 정확히 '+JSON.stringify(AGREE5)+'). 진술문은 찬성·반대 방향을 섞어 한쪽으로 쏠리지 않게 쓴다. 만족도·추천·"좋았던 점" 같은 서비스용 질문은 절대 쓰지 않는다.',
+ '   - 실태·행동 조사: 빈도·기간·금액·경험 유무를 구체적인 구간 보기로 묻는다.',
+ '   - 선호·결정 조사: 실제 후보를 보기로 주고 고르게 한 뒤 이유를 묻는다.',
+ '3. 민감한 주제(정치·종교·소득·건강·성별·성적 지향 등): 용어는 중립적으로, 어느 쪽도 좋거나 나쁘게 들리지 않게 쓴다. 정당·인물 이름을 묻지 말고 정책·가치에 대한 생각을 묻는다. 관련 보기 끝에 "응답하고 싶지 않아요"를 넣고, 서술형은 선택(req false)으로 둔다.',
+ '4. 한 문항에는 하나만 묻는다(이중 질문 금지). 유도·전제하는 표현("~하지 않나요?", "얼마나 좋았나요")을 쓰지 않는다.',
+ '5. 보기는 서로 겹치지 않고 빠짐없이, 3~6개. 정도·빈도·금액은 작은 것부터 순서대로, 척도는 좌우 대칭. "기타"는 정말 필요할 때만.',
+ '6. 요청에 나온 구체적인 대상·이름·상황을 질문과 보기에 그대로 써서, 어느 설문에나 붙일 수 있는 뻔한 문항(예: "얼마나 만족하나요?", "어떤 경로로 알게 되었나요?", "한 단어로 표현한다면?")은 만들지 않는다.',
+ '7. 순서: 쉬운 배경 질문 1~2개 → 핵심 영역별 문항 → 마무리 서술형 1개. 같은 문항을 반복하지 않는다.',
+ '8. 문체는 부드러운 해요체, 질문은 40자 이내, 전문용어·영어 약어 금지.',
+ '[출력] JSON 객체 하나만 출력한다. 앞뒤 설명·코드 블록 표시 금지.'
+].join('\n');
+function aiUserPrompt(topic,n){
+  return '주제: "'+topic+'"\n\n정확히 '+n+'개 문항을 만들어 줘.\n\n'+
+   '[유형] single(하나 고르기) multi(여러 개 고르기) rating(1~5점 평가) nps(0~10 추천, 경험 평가 주제에서만 최대 1개) short(한 줄) long(긴 의견)\n\n'+
+   '[출력 형식 — 이 순서대로]\n{"plan":{"purpose":"이 설문으로 알아낼 것 한 문장","audience":"응답 대상","kind":"경험 평가|의견·성향|실태·행동|선호·결정","dims":["하위 영역 3~6개"]},'+
+   '"title":"응답자가 바로 이해하는 20자 이내 제목","desc":"무엇을 위해 묻는지와 걸리는 시간(약 N분)을 알려 주는 1~2문장","qs":[{"dim":"하위 영역","type":"single","title":"질문","opts":["보기"],"req":true}]}\n'+
+   '- opts는 single·multi에만. long·short는 req false.\n- qs는 꼭 '+n+'개.';
+}
+/* AI 답에서 JSON 꺼내기 — 길어서 끝이 잘려도 완성된 문항까지는 살려요 */
+function parseAI(t){
+  t=String(t||'').replace(/```(?:json)?/gi,'');
+  const a=t.indexOf('{');if(a<0)throw new Error('AI 답에 설문이 없어요');
+  const s=t.slice(a),fix=x=>x.replace(/,\s*([\]}])/g,'$1');
+  try{return JSON.parse(fix(s.slice(0,s.lastIndexOf('}')+1)))}catch(e){}
+  const k=s.indexOf('"qs"');if(k<0)throw new Error('AI 답을 읽지 못했어요');
+  const b=s.indexOf('[',k);let depth=0,inS=false,esc_=false,last=-1;
+  for(let i=b+1;i<s.length;i++){const c=s[i];
+    if(inS){if(esc_)esc_=false;else if(c==='\\')esc_=true;else if(c==='"')inS=false;continue}
+    if(c==='"')inS=true;else if(c==='{'||c==='[')depth++;else if(c==='}'||c===']'){if(depth===0)break;depth--;if(depth===0&&c==='}')last=i}}
+  if(last<0)throw new Error('AI 답이 중간에 끊겼어요');
+  return JSON.parse(fix(s.slice(0,last+1)+']}'));
+}
+function cleanQs(list){
+  const seen=new Set();let nps=0;
+  return (list||[]).map(q=>({type:String(q.type||'').trim(),title:String(q.title||'').trim(),opts:q.opts,req:q.req,dim:q.dim}))
+   .filter(q=>{if(!TYPES[q.type]||!q.title)return false;const key=q.title.replace(/\s/g,'');if(seen.has(key))return false;seen.add(key);
+     if(q.type==='nps'&&++nps>1)return false;
+     if(hasOpts(q.type)){q.opts=[...new Set((q.opts||[]).map(x=>String(x).trim()).filter(Boolean))].slice(0,8);if(q.opts.length<2)return false}else delete q.opts;
+     q.req=q.req!=null?!!q.req:!(q.type==='long'||q.type==='short');return true});
+}
+function aiErrText(e){
+  const m=String(e&&e.message||e||'');
+  if(window.AIERR==='login'||/login/.test(m))return {k:'login',t:'AI로 설문을 만들려면 Google로 로그인해 주세요.'};
+  if(window.AIERR==='limit'||/횟수/.test(m))return {k:'limit',t:'오늘 쓸 수 있는 AI 횟수를 다 썼어요. 내일 다시 써 주세요.'};
+  if(/Failed to fetch|NetworkError|network/i.test(m))return {k:'net',t:'인터넷 연결이 불안정해서 AI에 닿지 못했어요.'};
+  return {k:'ai',t:m&&m.length<80?m:'AI가 설문을 완성하지 못했어요.'};
+}
+aiDraft=async function(topic){
+  const n=state.qn||6;
+  const call=async(p,max)=>{const t=await askClaude(AI_SYS,p,max);window.AILAST=t;return parseAI(t)};
+  let j;
+  try{j=await call(aiUserPrompt(topic,n),Math.min(8000,1800+n*260))}
+  catch(e){if(window.AIERR)throw e;console.warn('AI 1차 실패',e);j=await call(aiUserPrompt(topic,n)+'\n\n이전 답이 형식에 맞지 않았어. 설명 없이 JSON 객체 하나만, 간결하게.',Math.min(8000,1800+n*260))}
+  let qs=cleanQs(j.qs);
+  if(!qs.length)throw new Error('AI가 문항을 만들지 못했어요');
+  /* 모자라면 겹치지 않게 더 받아요 (뻔한 문항으로 채우지 않아요) */
+  if(qs.length<n){
+    const need=n-qs.length;
+    try{const p='주제: "'+topic+'"\n이미 만든 문항:\n'+qs.map((q,i)=>(i+1)+'. '+q.title).join('\n')+'\n\n위와 겹치지 않는 문항을 정확히 '+need+'개 더 만들어 줘. 하위 영역: '+((j.plan&&j.plan.dims)||[]).join(', ')+
+        '\n출력: {"qs":[{"dim":"","type":"","title":"","opts":[],"req":true}]} JSON만.';
+      const more=cleanQs((await call(p,Math.min(8000,900+need*280))).qs).filter(m=>!qs.some(q=>q.title.replace(/\s/g,'')===m.title.replace(/\s/g,'')));
+      const tail=qs.length&&qs[qs.length-1].type==='long'?qs.pop():null;qs.push(...more.slice(0,need));if(tail)qs.push(tail);
+    }catch(e){console.warn('추가 문항 실패',e)}
+  }
+  if(qs.length>n){const tail=qs[qs.length-1].type==='long'?qs.pop():null;qs=qs.slice(0,tail?n-1:n);if(tail)qs.push(tail)}
+  return {title:String(j.title||'').trim(),desc:String(j.desc||'').trim(),qs,plan:j.plan};
+};
+
+/* AI로 만들기: 실패하면 뻔한 틀을 넣지 않고, 이유와 '다시 만들기'를 보여 줘요 */
+runAI=async function(topic,replace){
+  const s=S(state.sid);if(!s||!topic)return;
+  const doc=$('.view.ed.t16 .doc')||$('.view.ed .doc'),btn=$('#aiB');let ov=null,tm=[];
+  if(btn)btn.classList.add('loading');
+  if(doc){
+    ov=document.createElement('div');ov.className='gen17';
+    ov.innerHTML='<div class="gen17-in"><span class="gen17-tag"><i></i>AI가 만들고 있어요</span><h2>요청에 꼭 맞는 설문을 설계하는 중이에요</h2>'+
+      '<div class="gen17-q"><small>요청</small><p>'+esc(topic)+'</p></div>'+
+      '<ol class="gen17-s">'+GEN_STEPS.map(t=>'<li><span class="gs"></span>'+t+'</li>').join('')+'</ol>'+
+      '<div class="gen17-sk">'+[0,1,2].map(()=>'<div><i></i><i></i><i></i><i></i></div>').join('')+'</div>'+
+      '<p class="gen17-f">문항 '+(state.qn||6)+'개 기준으로 보통 15~40초 걸려요.</p></div>';
+    doc.appendChild(ov);
+    const L=$$('.gen17-s li',ov);const set=k=>L.forEach((li,i)=>{li.className=i<k?'done':i===k?'now':''});set(0);
+    [2500,7000,14000].forEach((ms,i)=>tm.push(setTimeout(()=>set(i+1),ms)));
+  }
+  let d=null,err=null;
+  try{d=await aiDraft(topic)}catch(e){err=e;console.warn('AI 설문 실패',e,window.AILAST)}
+  tm.forEach(clearTimeout);if(btn)btn.classList.remove('loading');
+  if(state.view!=='edit'||state.sid!==s.id){if(ov)ov.remove();return}
+  if(err){
+    const E2=aiErrText(err);
+    if(!ov){toast(E2.t);return}
+    ov.innerHTML='<div class="gen17-in gen19-err"><span class="gen17-tag err">만들지 못했어요</span><h2>'+esc(E2.t)+'</h2>'+
+      '<div class="gen17-q"><small>요청</small><p>'+esc(topic)+'</p></div>'+
+      '<p class="gen17-f">빈 틀이나 뻔한 문항을 대신 넣지 않았어요. 다시 만들거나, 직접 문항을 적어 주세요.</p>'+
+      '<div class="gen19-act">'+(E2.k==='login'?'<button class="btn pri" id="g19Login">Google로 로그인</button>':'<button class="btn pri" id="g19Re">다시 만들기</button>')+'<button class="btn" id="g19X">직접 만들기</button></div></div>';
+    const re=$('#g19Re',ov);if(re)re.onclick=()=>{ov.remove();runAI(topic,replace)};
+    const li=$('#g19Login',ov);if(li)li.onclick=()=>AUTH.login();
+    $('#g19X',ov).onclick=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),260)};
+    return;
+  }
+  if(ov){$$('.gen17-s li',ov).forEach(li=>li.className='done');setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),260)},350)}
+  touch();
+  if(replace||!s.qs.length){s.title=d.title||topicOf(topic);s.desc=d.desc||'';const t=$('#sT'),de=$('#sD');if(t){t.value=s.title;autoGrow(t)}if(de){de.value=s.desc;autoGrow(de)}}
+  const add=d.qs.map(q=>({id:uid(),type:q.type,title:q.title,req:q.req,opts:hasOpts(q.type)?q.opts:undefined}));
+  s.qs.push(...add);renderBlocks(true);renderGnbTitle();const ai=$('#aiI');if(ai)ai.value='';
+  toast('AI가 문항 '+add.length+'개를 만들었어요. 마음에 안 들면 되돌리기(↶)를 눌러 주세요',null,null,4200);
+  if($('.view.ed.t16')&&s.qs.length){state.sel=s.qs[0].id;if(typeof focusMode==='function')focusMode()}
+};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
