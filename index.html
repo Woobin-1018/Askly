@@ -2045,6 +2045,8 @@ html.dark .cl17.g-b .cl17-b i{background:#6E6B63}
 .br17{align-content:center}
 .bars17{justify-content:space-evenly}
 .tx17-r .bb16{justify-content:space-between}
+/* 위 띠: 다시 흰 바탕 */
+.top17{background:var(--card);border-radius:20px;padding:16px 22px}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4670,6 +4672,15 @@ localDraft=function(topic){
     {type:'single',title:'앞으로 더 늘었으면 하나요?',opts:['많이 늘었으면 해요','조금 늘었으면 해요','지금이 알맞아요','줄었으면 해요']},
     {type:'long',title:noun+'에 바라는 점을 적어 주세요'}]};
   return d?fitCount(d,state.qn||6):_localDraft17(topic);
+};
+/* Google 폼 오류를 알아듣기 쉬운 말로 */
+const _gformSheet17=gformSheet;
+gformSheet=function(s,err){
+  if(err){const e=String(err);
+    if(/has not been used|is disabled|SERVICE_DISABLED|accessNotConfigured/i.test(e))err='이 웹앱이 쓰는 Google Cloud 프로젝트에서 ‘Google Forms API’가 아직 꺼져 있어서 폼을 만들지 못했어요. 프로젝트 관리자가 API를 켜면 바로 돼요. 그동안은 아래 Apps Script로 만들 수 있어요.';
+    else if(/insufficient|scope|PERMISSION_DENIED|403/i.test(e))err='Google 폼을 만들 권한을 받지 못했어요. 다시 로그인할 때 ‘Google Forms’ 권한에 체크해 주세요.';
+    else if(/401|invalid_token|Invalid Credentials/i.test(e))err='로그인이 만료됐어요. 다시 로그인한 뒤 해 주세요.';}
+  return _gformSheet17(s,err);
 };
 
 (function boot(){
