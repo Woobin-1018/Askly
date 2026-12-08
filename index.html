@@ -1406,10 +1406,10 @@ html.dark .rs-trend .trend .ar{fill:rgba(255,255,255,.05)}
 .big2 small{display:block;font-size:12.5px;color:var(--t3);font-weight:600;margin-top:8px}
 .big2 p{font-size:13.5px;color:var(--t2);font-weight:500;margin:10px 0 0;line-height:1.45}
 .big2 p strong{color:var(--t1);font-weight:700}
-.seg2{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 12px}
-.seg2 i,.dot2{background:var(--bar)}
-.seg2 i.sg-추천,.dot2.sg-추천{background:var(--blue)}
-.seg2 i.sg-중립,.dot2.sg-중립{background:#9AA1AC}
+.npsbar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 12px}
+.npsbar i,.dot2{background:var(--bar)}
+.npsbar i.sg-추천,.dot2.sg-추천{background:var(--blue)}
+.npsbar i.sg-중립,.dot2.sg-중립{background:#9AA1AC}
 .dot2{display:inline-block;width:9px;height:9px;border-radius:3px}
 /* 서술형: 의견 카드 */
 .q2-sub{font-size:13px;font-weight:600;color:var(--t2);margin:4px 0 8px}
@@ -1440,6 +1440,14 @@ html.dark .rs-trend .trend .ar{fill:rgba(255,255,255,.05)}
 .b2.nps .b2t i,.b2.nps.sg-비추천 .b2t i{background:var(--bar)}
 .b2.nps.sg-추천 .b2t i{background:var(--blue)}
 .b2.nps.sg-중립 .b2t i{background:#9AA1AC}
+.r2-ai .foot{min-height:30px}
+.r2-ai .foot .sp{display:block;flex:1}
+.fbx{display:flex;align-items:center;gap:6px;margin-left:auto}
+.fbq{font-size:12.5px;color:var(--t3);font-weight:500;margin-right:4px}
+.fbb{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--t2);background:var(--card);transition:background .12s,color .12s,border-color .12s}
+.fbb:hover{background:var(--hover);color:var(--t1)}
+.fbb.on{background:var(--t1);border-color:var(--t1);color:var(--card)}
+.fbb.on svg path:last-child{fill:currentColor}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -3494,7 +3502,7 @@ function qBlock(q,s,F,all,i,anim){
   }else if(q.type==='nps'){
     const v=F.map(r=>r.a[q.id]).filter(x=>x!=null),pr=v.filter(x=>x>=9).length,de=v.filter(x=>x<=6).length,sc=Math.round((pr-de)/v.length*100);
     const seg=rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('');
-    body='<div class="q2-split"><div class="big2"><b>'+(sc>0?'+':'')+sc+'</b><small>추천 점수 (−100 ~ +100)</small><p>추천한 사람 비율 − 추천하지 않은 사람 비율</p></div><div><div class="seg2">'+seg+'</div><div class="b2s">'+rows.map(r=>{const x=bar(r);return x.replace('class="b2','class="b2 nps sg-'+r.k).replace('<b>'+r.k+'</b>','<b><span class="dot2 sg-'+r.k+'"></span>'+r.k+'</b>')}).join('')+'</div></div></div>';
+    body='<div class="q2-split"><div class="big2"><b>'+(sc>0?'+':'')+sc+'</b><small>추천 점수 (−100 ~ +100)</small><p>추천한 사람 비율 − 추천하지 않은 사람 비율</p></div><div><div class="npsbar">'+seg+'</div><div class="b2s">'+rows.map(r=>{const x=bar(r);return x.replace('class="b2','class="b2 nps sg-'+r.k).replace('<b>'+r.k+'</b>','<b><span class="dot2 sg-'+r.k+'"></span>'+r.k+'</b>')}).join('')+'</div></div></div>';
   }else if(isText){
     const quotes=F.filter(r=>r.a[q.id]).sort((a,b)=>b.at-a.at);const lim=state.q2more===q.id?30:6;
     body=(rows.length?'<div class="q2-sub">자주 나온 이야기</div><div class="b2s">'+rows.map(bar).join('')+'</div>':'')+
@@ -3551,6 +3559,24 @@ renderResults=function(u){
   const a=$('#rsAll');if(a)a.remove();
   bindSpy();
 };
+/* 답변 피드백: 이모지 대신 선 아이콘, 누른 상태가 남게 */
+const FB_IC={up:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
+  down:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>'};
+function fixFb(){
+  const card=$('#aiCard');if(!card)return;const bs=$$('[data-fb]',card);if(!bs.length)return;
+  const foot=$('.foot',card);const key=state.aiFor||'';
+  const box=document.createElement('div');box.className='fbx';
+  box.innerHTML='<span class="fbq"></span>'+['up','down'].map(k=>'<button class="fbb" data-fb2="'+k+'" aria-label="'+(k==='up'?'도움이 됐어요':'아쉬워요')+'" title="'+(k==='up'?'도움이 됐어요':'아쉬워요')+'">'+FB_IC[k]+'</button>').join('');
+  bs.forEach(b=>b.remove());foot.appendChild(box);
+  const paint=()=>{const cur=state.aiFb&&state.aiFb[key];$('.fbq',box).textContent=cur?'알려 주셔서 고마워요':'이 정리가 도움이 됐나요?';
+    $$('[data-fb2]',box).forEach(b=>{const on=cur===b.dataset.fb2;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+  paint();
+  $$('[data-fb2]',box).forEach(b=>b.onclick=()=>{state.aiFb=state.aiFb||{};const k=b.dataset.fb2;state.aiFb[key]=state.aiFb[key]===k?null:k;paint();
+    if(state.aiFb[key])b.animate([{transform:'scale(1)'},{transform:'scale(1.18)',offset:.4},{transform:'scale(1)'}],{duration:320,easing:E.spr});
+    if(state.aiFb[key]==='down')toast('의견 고마워요. ‘다시 정리하기’를 누르면 새로 정리해요')});
+}
+const _renderAI15=renderAI;
+renderAI=function(s,F,anim){_renderAI15(s,F,anim);fixFb()};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
