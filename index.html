@@ -2451,6 +2451,45 @@ body:has(.view.ed.t16) .toast{bottom:104px}
 .frame.pc::before{content:'woobin-1018.github.io/Askly';flex:none;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--t3);background:radial-gradient(circle at 14px 50%,#E5867A 4px,transparent 4.5px),radial-gradient(circle at 28px 50%,#E8C26A 4px,transparent 4.5px),radial-gradient(circle at 42px 50%,#7FC08E 4px,transparent 4.5px),var(--sub-bg);border-bottom:1px solid var(--line)}
 .frame.pc > .rs{flex:1;min-height:0;height:auto}
 .frame.pc .rs .bar{margin:0;border-radius:0}
+/* ===== v23 · 성의 없는 응답 · 믿을 수 있는 정도 ===== */
+.lq22{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:700;background:#FFF1DD;color:#B4690E;transition:filter .15s}
+.lq22:hover{filter:brightness(.97)}
+.lq22 .lqd{width:7px;height:7px;border-radius:50%;background:#E8880C}
+.lq22.on{background:var(--claude-l);color:var(--claude-d)}
+.lq22.ok{background:var(--sub-bg);color:var(--t3)}
+.lqsheet .sb{max-height:min(62vh,560px)}
+.lq-lead{font-size:14.5px;color:var(--t2);margin:0 0 14px;line-height:1.55}.lq-lead b{color:var(--t1)}
+.lq-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.lq-k div{background:var(--sub-bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.lq-k b{font-size:24px;font-weight:800;color:var(--t1)}
+.lq-k span{font-size:13px;font-weight:700;color:var(--t1)}
+.lq-k small{font-size:11.5px;color:var(--t3);font-weight:500}
+.lq-l{display:flex;flex-direction:column;max-height:190px;overflow:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+.lq-r{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line2);font-size:13px}
+.lq-r:last-child{border-bottom:0}
+.lq-t{color:var(--t3);font-weight:600;font-variant-numeric:tabular-nums}
+.lq-w{color:var(--t2);font-weight:500;line-height:1.5}
+.lq-none{font-size:14px;color:var(--t3);margin:0 0 14px}
+.lq-sw{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--sub-bg);cursor:pointer}
+.lq-sw span{flex:1;display:flex;flex-direction:column;gap:2px}.lq-sw b{font-size:14.5px;color:var(--t1)}.lq-sw small{font-size:12px;color:var(--t3);font-weight:500}
+.lq-sw input{position:absolute;opacity:0;pointer-events:none}
+.lq-sw i{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.lq-sw i::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .25s var(--spring)}
+.lq-sw input:checked+i{background:var(--claude)}.lq-sw input:checked+i::after{transform:translateX(18px)}
+.lq-sw input:disabled+i{opacity:.4}
+/* 모인 응답 옆: 믿을 수 있는 정도 */
+.h17-l.h23{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:end}
+.h17-l.h23 > .h16-k,.h17-l.h23 > .h16-d{grid-column:1/-1}
+.h17-l.h23 > .h16-n{grid-column:1;grid-row:2}
+.tr23{grid-column:2;grid-row:2;justify-self:end;align-self:center;width:min(220px,100%);display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--sub-bg)}
+.tr23-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tr23-h small{font-size:11.5px;font-weight:700;color:var(--t3);white-space:nowrap}
+.tr23-h b{font-size:18px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr23-h b em{font-style:normal;font-size:11px;font-weight:700;color:var(--t2);margin-left:1px}
+.tr23-m{display:flex;gap:3px}.tr23-m i{flex:1;height:6px;border-radius:99px;background:var(--line)}.tr23-m i.on{background:var(--claude)}
+.tr23-t{margin:0;font-size:11px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr23-t b{color:var(--t1);font-weight:700}
+.uc23{display:inline-flex;vertical-align:2px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#FFF1DD;color:#B4690E;cursor:help}
+.cp23.sure{color:#2F8F5B}.cp23.unsure{color:#B4690E}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -5720,6 +5759,99 @@ drawQTab=function(s,F,q){
 /* ---- 메뉴: 여는 클릭이 바로 닫기로 이어져 '내보내기' 같은 메뉴가 안 열리던 문제 ---- */
 const _menu22=menu;
 menu=function(anchor,items,opt){const ev=window.event;if(ev&&ev.type==='click'&&ev.stopPropagation)ev.stopPropagation();return _menu22(anchor,items,opt)};
+
+/* ========= v23 · ① 성의 없는 응답 걸러내기 ② 결과를 얼마나 믿을 수 있는지 ========= */
+
+/* ---- ① 성의 없는 응답 찾기 ---- */
+function median(a){if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
+function lowQ(s){
+  if(s._lq&&s._lq.n===s.res.length&&s._lq.q===s.qs.length)return s._lq.m;
+  const m=new Map(),med=median(s.res.map(r=>r.dur||0).filter(x=>x>0));
+  const fastCut=Math.max(s.qs.length*2,med*.4);
+  const req=s.qs.filter(q=>q.req);
+  s.res.forEach(r=>{const why=[];
+    if(r.dur&&r.dur<fastCut)why.push({k:'fast',t:r.dur+'초 만에 끝냈어요 (보통 '+Math.round(med)+'초)'});
+    const pos=[];s.qs.forEach(q=>{const v=r.a[q.id];if(v==null||v==='')return;
+      if(q.type==='rating')pos.push(v);else if(q.type==='single'&&q.opts)pos.push(q.opts.indexOf(v)+1)});
+    if(pos.length>=4&&pos.every(x=>x===pos[0]))why.push({k:'same',t:'객관식·별점 '+pos.length+'개를 모두 '+pos[0]+'번째로 골랐어요'});
+    if(req.length>=3){const done=req.filter(q=>{const v=r.a[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)}).length;if(done/req.length<.5)why.push({k:'skip',t:'꼭 답할 문항 '+req.length+'개 중 '+done+'개만 답했어요'})}
+    if(why.length)m.set(r.id,why)});
+  Object.defineProperty(s,'_lq',{value:{n:s.res.length,q:s.qs.length,m,med,fastCut},writable:true,configurable:true,enumerable:false});
+  return m;
+}
+state.lqOff=state.lqOff||{};
+const _filtered23=filtered;
+filtered=function(s){const F=_filtered23(s);if(!state.lqOff[s.id])return F;const m=lowQ(s);return F.filter(r=>!m.has(r.id))};
+
+function lqSheet(s){
+  const m=lowQ(s),info=s._lq,list=[...m.entries()],cnt=k=>list.filter(([,w])=>w.some(x=>x.k===k)).length;
+  const fmtT=at=>{const d=new Date(at);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+  const body='<p class="lq-lead">아래 기준에 걸린 응답 <b>'+list.length+'개</b>를 찾았어요. 결과에서 빼면 숫자와 그래프가 모두 다시 계산돼요.</p>'+
+    '<div class="lq-k"><div><b>'+cnt('fast')+'</b><span>너무 빨리 끝낸 응답</span><small>'+Math.round(info.fastCut)+'초 미만 (보통 '+Math.round(info.med)+'초)</small></div>'+
+    '<div><b>'+cnt('same')+'</b><span>같은 번호만 고른 응답</span><small>객관식·별점 4개 이상을 모두 같은 번호로</small></div>'+
+    '<div><b>'+cnt('skip')+'</b><span>대부분 건너뛴 응답</span><small>꼭 답할 문항의 절반도 안 답함</small></div></div>'+
+    (list.length?'<div class="lq-l">'+list.slice(0,40).map(([id,w])=>{const r=s.res.find(x=>x.id===id);return '<div class="lq-r"><span class="lq-t">'+(r?fmtT(r.at):'')+'</span><span class="lq-w">'+w.map(x=>esc(x.t)).join('<br>')+'</span></div>'}).join('')+'</div>':'<p class="lq-none">걸러낼 응답이 없어요. 모두 성실하게 답했어요.</p>')+
+    '<label class="lq-sw"><span><b>결과에서 빼고 보기</b><small>지운 게 아니라 잠시 가려요. 언제든 다시 켤 수 있어요.</small></span><input type="checkbox" id="lqT"'+(state.lqOff[s.id]?' checked':'')+(list.length?'':' disabled')+'><i></i></label>';
+  sheet('성의 없어 보이는 응답',body,{foot:'<button class="btn pri" data-x style="flex:1">확인</button>',onMount:(sh)=>{
+    sh.classList.add('lqsheet');const t=$('#lqT',sh);if(t)t.onchange=()=>{state.lqOff[s.id]=t.checked;renderResults(true);toast(t.checked?'응답 '+list.length+'개를 빼고 다시 계산했어요':'모든 응답으로 다시 계산했어요')}}});
+}
+
+/* ---- ② 믿을 수 있는 정도: 오차범위 ---- */
+const moe=n=>n>0?196*Math.sqrt(.25/n):100;            /* 95% 신뢰수준, 가장 넓게 잡은 오차(%p) */
+const TRUST=[[30,'참고만 해 주세요'],[100,'대략적인 경향이에요'],[400,'비교적 믿을 만해요'],[1e9,'믿을 만해요']];
+function trustOf(n){const i=TRUST.findIndex(t=>n<t[0]);return {i,t:TRUST[i][1],next:i<3?TRUST[i][0]:null}}
+/* 1위와 2위 차이가 오차보다 큰가 (같은 사람들 안에서 두 비율 차이) */
+function gapSure(a,b,n){if(!a||!b||!n)return null;const p1=a.p/100,p2=b.p/100,se=Math.sqrt(Math.max(1e-9,(p1+p2-(p1-p2)**2)/n))*100;return {sure:(a.p-b.p)>1.96*se,me:1.96*se}}
+
+const _renderResults23=renderResults;
+renderResults=function(u){
+  _renderResults23(u);
+  const s=S(state.sid);if(!s||state.view!=='results')return;
+  /* 위쪽 정보 줄에 성의 없는 응답 표시 */
+  const meta=$('.d-top .meta')||$('#dash .meta');
+  if(meta&&s.res.length){const old=$('#lqB',meta);if(old)old.remove();const n=lowQ(s).size,off=state.lqOff[s.id];
+    meta.insertAdjacentHTML('beforeend','<button class="lq22'+(off?' on':'')+(n?'':' ok')+'" id="lqB">'+(n?(off?ic('check',13)+'성의 없는 응답 '+n+'개 빼고 보는 중':'<i class="lqd"></i>성의 없어 보이는 응답 '+n+'개'):ic('check',13)+'성의 없는 응답 없음')+'</button>');
+    $('#lqB',meta).onclick=()=>lqSheet(s)}
+};
+const _drawRQ23=drawRQ;
+drawRQ=function(s,F,anim){
+  _drawRQ23(s,F,anim);
+  if((state.rtab||'sum')!=='sum')return;
+  /* 모인 응답 옆에 믿을 수 있는 정도 */
+  const L=$('.hero17 .h17-l');
+  if(L){let w=$('.tr23',L);if(!w){L.classList.add('h23');L.insertAdjacentHTML('beforeend','<div class="tr23" id="tr23"></div>');w=$('.tr23',L)}
+    const n=F.length,t=trustOf(n),me=moe(n);
+    w.innerHTML='<div class="tr23-h"><small>믿을 수 있는 정도</small><b>±'+(n?me.toFixed(1):'-')+'<em>%p</em></b></div><div class="tr23-m">'+[0,1,2,3].map(k=>'<i class="'+(k<=t.i?'on':'')+'"></i>').join('')+'</div>'+
+      '<p class="tr23-t"><b>'+t.t+'</b>'+(t.next?' · '+t.next+'명이면 ±'+moe(t.next).toFixed(1)+'%p':'')+'</p>';
+    w.title='응답 '+n+'명 기준, 95% 신뢰수준에서 비율이 최대 ±'+me.toFixed(1)+'%p 정도 달라질 수 있어요';}
+  /* 1위와 2위가 오차범위 안이면 카드 제목 옆에 표시 */
+  $$('#tiles17 .ti17').forEach(t=>{const q=s.qs.find(x=>x.id===t.dataset.t);if(!q||!hasOpts(q.type)||$('.uc23',t))return;
+    const rows=rqRows(q,s,F,s.res),n=answered(F,q).length,g=gapSure(rows[0],rows[1],n);
+    if(g&&!g.sure){const h=$('.ti17-h',t);if(h)h.insertAdjacentHTML('beforeend',' <span class="uc23" title="1위와 2위 차이('+Math.round(rows[0].p-rows[1].p)+'%p)가 오차범위(±'+g.me.toFixed(0)+'%p)보다 작아요">2위와 비슷</span>')}});
+};
+/* 문항 탭: 1위와 2위 차이 칸·인사이트에 오차 설명 */
+const _drawQTab23=drawQTab;
+drawQTab=function(s,F,q){
+  _drawQTab23(s,F,q);
+  if(!hasOpts(q.type))return;
+  const rows=rqRows(q,s,F,s.res),n=answered(F,q).length,g=gapSure(rows[0],rows[1],n);if(!g)return;
+  const cell=$$('#tQ .top17 .st17 > div').find(c=>/차이/.test(($('small',c)||{}).textContent||''));
+  if(cell){const f=$('.mv22',cell);if(f&&!$('.cp23',f))f.insertAdjacentHTML('beforeend','<figcaption class="cp22 cp23 '+(g.sure?'sure':'unsure')+'">'+(g.sure?'오차범위(±'+g.me.toFixed(0)+'%p)보다 커요 · 확실한 차이':'오차범위(±'+g.me.toFixed(0)+'%p) 안 · 아직 비슷해요')+'</figcaption>')}
+  const ul=$('#tQ .in17 ul')||$('#tQ .in17');
+  if(ul&&!$('.in23',ul)){const li=document.createElement('li');li.className='in23';
+    li.innerHTML='<i class="lt"></i><span>'+(g.sure?'1위와 2위 차이 '+Math.round(rows[0].p-rows[1].p)+'%p는 오차범위 ±'+g.me.toFixed(0)+'%p보다 커서, 응답이 더 모여도 순위가 바뀔 가능성은 낮아요.':'1위와 2위 차이 '+Math.round(rows[0].p-rows[1].p)+'%p는 오차범위 ±'+g.me.toFixed(0)+'%p 안이에요. 응답이 더 모이면 순위가 바뀔 수 있어요.')+'</span>';
+    (ul.tagName==='UL'?ul:ul).appendChild(li)}
+};
+
+/* ---- 기본 설문에 성의 없는 응답을 몇 개 섞어 두기 (기능 시연용) ---- */
+(function seedLow(){
+  if(!DB)return;DB.seen=DB.seen||{};if(DB.seen.lq23)return;
+  DB.surveys.filter(s=>s.demo&&s.res.length>20).forEach((s,si)=>{const r=rng(777+si*13),k=Math.max(2,Math.round(s.res.length*.06));
+    for(let i=0;i<k;i++){const x=s.res[Math.floor(r()*s.res.length)],mode=i%3;
+      if(mode===0||mode===2)x.dur=Math.max(3,Math.round(s.qs.length*(1+r())));
+      if(mode>=1)s.qs.forEach(q=>{if(q.type==='single'&&q.opts)x.a[q.id]=q.opts[0];else if(q.type==='rating')x.a[q.id]=1})}});
+  DB.seen.lq23=1;persist();
+})();
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
