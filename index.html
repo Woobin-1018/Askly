@@ -5147,7 +5147,7 @@ localDraft=function(topic){
     {type:'single',title:'얼마나 자주 이용하나요?',opts:['거의 안 먹어요','일주일에 1~2번','일주일에 3~4번','거의 매일']},
     {type:'multi',title:'가장 좋아하는 메뉴 종류를 모두 골라 주세요',opts:['한식 백반','덮밥','면류','분식','양식','샐러드']},
     {type:'rating',title:'지금 '+noun+'의 맛에 얼마나 만족하나요?'},
-    {type:'single',title:'한 끼 가격은 얼마가 알맞다고 생각하나요?',opts:['4천 원 미만','4천~5천 원','5천~6천 원','6천 원 이상']},
+    {type:'single',title:'한 끼 가격은 얼마가 알맞다고 생각하나요?',opts:['4천 원 미만','4천 원대','5천 원대','6천 원 이상']},
     {type:'multi',title:'고를 때 가장 중요하게 보는 것을 모두 골라 주세요',opts:['맛','가격','양','대기 시간','건강함']},
     {type:'long',title:'새로 생겼으면 하는 메뉴를 적어 주세요'}]};
   else if(has('동아리','모집','신입','회원','지원'))d={title:noun.includes('모집')?noun+' 신청':noun+' 모집 신청',desc:'함께할 분을 찾고 있어요. 편하게 적어 주세요.',qs:[
@@ -5615,7 +5615,7 @@ const DEMO_DEFS=[
   {id:'c1',type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상'],g:{w:[30,28,24,18]}},
   {id:'c2',type:'single',title:'학교 카페에 얼마나 자주 가나요?',opts:['거의 안 가요','주 1~2회','주 3~4회','거의 매일'],g:{w:[12,38,32,18],tilt:1}},
   {id:'c3',type:'multi',title:'주로 사는 메뉴는 무엇인가요?',opts:['아메리카노','라테류','에이드·주스','디저트','샌드위치'],g:{p:[.68,.44,.24,.3,.17]}},
-  {id:'c4',type:'single',title:'한 번에 보통 얼마를 쓰나요?',opts:['3천 원 미만','3천~5천 원','5천~7천 원','7천 원 이상'],g:{w:[18,46,26,10]}},
+  {id:'c4',type:'single',title:'한 번에 보통 얼마를 쓰나요?',opts:['3천 원 미만','3천~4천 원대','5천~6천 원대','7천 원 이상'],g:{w:[18,46,26,10]}},
   {id:'c5',type:'rating',title:'음료 맛은 어땠나요?',g:{m:3.8}},
   {id:'c6',type:'rating',title:'가격은 적당하다고 느꼈나요?',g:{m:2.8}},
   {id:'c7',type:'rating',title:'자리와 분위기는 어땠나요?',g:{m:3.3}},
@@ -5647,10 +5647,10 @@ const DEMO_DEFS=[
   qs:[
   {id:'e1',type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상'],g:{w:[24,26,26,24]}},
   {id:'e2',type:'single',title:'지금 어디에서 지내고 있나요?',opts:['본가','자취','기숙사','하숙·셰어하우스'],g:{w:[46,30,18,6]}},
-  {id:'e3',type:'single',title:'통학 시간은 편도로 얼마나 걸리나요?',opts:['30분 미만','30분~1시간','1~2시간','2시간 이상'],g:{w:[30,26,32,12]}},
+  {id:'e3',type:'single',title:'통학 시간은 편도로 얼마나 걸리나요?',opts:['30분 미만','30~59분','1~2시간','2시간 초과'],g:{w:[30,26,32,12]}},
   {id:'e4',type:'rating',title:'요즘 학교생활에 전반적으로 얼마나 만족하나요?',g:{m:3.4}},
   {id:'e5',type:'single',title:'한 달 생활비는 얼마쯤 쓰나요?',opts:['30만 원 미만','30~49만 원','50~79만 원','80만 원 이상'],g:{w:[16,34,32,18]}},
-  {id:'e6',type:'single',title:'아르바이트를 하고 있나요?',opts:['안 해요','주 10시간 미만','주 10~20시간','주 20시간 이상'],g:{w:[40,24,26,10]}},
+  {id:'e6',type:'single',title:'아르바이트를 하고 있나요?',opts:['안 해요','주 10시간 미만','주 10~19시간','주 20시간 이상'],g:{w:[40,24,26,10]}},
   {id:'e7',type:'multi',title:'생활비 중 부담이 큰 항목은 무엇인가요?',opts:['월세','식비','교통비','교재·학습비','여가'],g:{p:[.34,.7,.36,.28,.22]}},
   {id:'e8',type:'rating',title:'요즘 잠은 충분히 자고 있나요?',g:{m:2.9}},
   {id:'e9',type:'single',title:'하루에 휴대폰을 얼마나 쓰나요?',opts:['2시간 미만','2~3시간','4~5시간','6시간 이상'],g:{w:[6,28,40,26]}},
@@ -5893,7 +5893,7 @@ drawQTab=function(s,F,q){
   if(!hasOpts(q.type))return;
   const rows=rqRows(q,s,F,s.res),n=answered(F,q).length,g=gapSure(rows[0],rows[1],n);if(!g)return;
   const cell=$$('#tQ .top17 .st17 > div').find(c=>/차이/.test(($('small',c)||{}).textContent||''));
-  if(cell){const f=$('.mv22',cell);if(f&&!$('.cp23',f))f.insertAdjacentHTML('beforeend','<figcaption class="cp22 cp23 '+(g.sure?'sure':'unsure')+'">'+(g.sure?'오차범위(±'+g.me.toFixed(0)+'%p)보다 커요 · 확실한 차이':'오차범위(±'+g.me.toFixed(0)+'%p) 안 · 아직 비슷해요')+'</figcaption>')}
+  if(cell){const f=$('.mv22',cell);if(f&&!$('.cp23',f))f.insertAdjacentHTML('beforeend','<figcaption title="95% 기준 오차범위와 비교했어요" class="cp22 cp23 '+(g.sure?'sure':'unsure')+'">'+(g.sure?'오차(±'+g.me.toFixed(0)+'%p)보다 큰 차이':'오차(±'+g.me.toFixed(0)+'%p) 안 · 비슷해요')+'</figcaption>')}
   const ul=$('#tQ .in17 ul')||$('#tQ .in17');
   if(ul&&!$('.in23',ul)){const li=document.createElement('li');li.className='in23';
     li.innerHTML='<i class="lt"></i><span>'+(g.sure?'1위와 2위 차이 '+Math.round(rows[0].p-rows[1].p)+'%p는 오차범위 ±'+g.me.toFixed(0)+'%p보다 커서, 응답이 더 모여도 순위가 바뀔 가능성은 낮아요.':'1위와 2위 차이 '+Math.round(rows[0].p-rows[1].p)+'%p는 오차범위 ±'+g.me.toFixed(0)+'%p 안이에요. 응답이 더 모이면 순위가 바뀔 수 있어요.')+'</span>';
@@ -5932,7 +5932,21 @@ function tblPer(){const z=.9,h=innerHeight/z*0.86-275;return Math.max(4,Math.min
 
 /* ---- ① 문항 점검: 새 기준 ---- */
 const _checkQs25=checkQs;
-function rangesOf(o){return o.map(x=>{const m=String(x).replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*[~\-–]\s*(\d+(?:\.\d+)?)/);return m?{t:String(x),lo:+m[1],hi:+m[2]}:null}).filter(r=>r&&r.hi>r.lo)}
+/* 보기 글자에서 숫자 범위 읽기: 천·만 단위, ‘~원대’, 미만·이하·이상·초과까지 */
+const UNIT25={'천':1e3,'만':1e4,'십만':1e5,'백만':1e6,'천만':1e7},TIME25={'분':1,'시간':60,'일':1440,'주':10080,'개월':43200,'년':525600};
+function rangesOf(o){const E=1e-6,N='(\\d+(?:\\.\\d+)?)\\s*(천만|백만|십만|천|만)?\\s*(분|시간|일|개월|년)?';return o.map(x=>{const s=String(x).replace(/,/g,'');
+  let m=s.match(new RegExp(N+'\\s*[~\\-–]\\s*'+N+'(.*)$'));
+  if(m){const u2=UNIT25[m[5]]||1,u1=m[2]?UNIT25[m[2]]:u2,t2=TIME25[m[6]]||1,t1=m[3]?TIME25[m[3]]:t2;let lo=+m[1]*u1*t1,hi=+m[4]*u2*t2,step=u2*t2;
+    if(/^\s*[가-힣]{0,2}\s*대/.test(m[7])){step=m[5]?u2:10;hi+=step-1}
+    return hi>lo?{t:String(x),lo,hi,step}:null}
+  m=s.match(new RegExp(N+'\\s*[가-힣]{0,2}\\s*(미만|이하|이상|초과)'));
+  if(m){let step=(UNIT25[m[2]]||1)*(TIME25[m[3]]||1);const v=+m[1]*step,k=m[4];
+    /* ‘10대 이하’·‘50대 이상’처럼 나이대면 그 10년을 통째로 */
+    if(/대\s*(이하|이상|미만|초과)/.test(s)){step=m[2]?UNIT25[m[2]]:10;if(k==='이하')return {t:String(x),lo:-Infinity,hi:v+step-1,step};if(k==='초과')return {t:String(x),lo:v+step,hi:Infinity,step}}
+    return k==='미만'?{t:String(x),lo:-Infinity,hi:v-E,step}:k==='이하'?{t:String(x),lo:-Infinity,hi:v,step}:k==='이상'?{t:String(x),lo:v,hi:Infinity,step}:{t:String(x),lo:v+E,hi:Infinity,step}}
+  m=s.match(/(\d+)\s*(천만|백만|십만|천|만)?\s*[가-힣]{0,1}\s*대(?![가-힣])/);
+  if(m){const step=m[2]?UNIT25[m[2]]:10,lo=+m[1]*(m[2]?UNIT25[m[2]]:1);return {t:String(x),lo,hi:lo+step-1,step}}
+  return null}).filter(Boolean)}
 const NEG25=/(불만|나쁘|나빴|싫|그렇지 않|아니|반대|동의하지 않|거의 안|전혀|낮|부족|불편|어렵)/,POS25=/(만족|좋|그렇다|그래요|동의|자주|높|편리|충분|쉬)/;
 checkQs=function(s){
   /* ‘좋은 점을 골라 주세요’처럼 좋은 점 자체를 묻는 건 유도 질문이 아니에요 */
@@ -5943,10 +5957,10 @@ checkQs=function(s){
       out.push({no,qi:i,kind:'물음표 없음',level:'orange',why:ok?'묻는 말인데 물음표가 빠졌어요. 물음표가 있으면 응답자가 질문이라는 걸 바로 알아요.':'‘~해 주세요’ 같은 부탁보다 ‘~하시나요?’처럼 묻는 말이 응답자에게 더 자연스러워요.',fix:ok?t+'?':'',act:ok?'title':null})}
     if(hasOpts(q.type)){const o=(q.opts||[]).map(x=>String(x).trim()).filter(Boolean);
       /* 숫자 범위가 겹치거나 비는지 */
-      const R=rangesOf(o).sort((a,b)=>a.lo-b.lo);
-      for(let k=1;k<R.length;k++){const a=R[k-1],b=R[k];
-        if(b.lo<=a.hi){out.push({no,qi:i,kind:'겹치는 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’에 '+(b.lo===a.hi?b.lo+jo(b.lo,'이가'):b.lo+'~'+a.hi+jo(a.hi,'이가'))+' 함께 들어 있어요. 딱 그 값인 사람은 어디를 골라야 할지 헷갈려요.'});break}
-        if(Number.isInteger(a.hi)&&Number.isInteger(b.lo)&&b.lo>a.hi+1){out.push({no,qi:i,kind:'빠진 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’ 사이에 '+(a.hi+1===b.lo-1?(a.hi+1)+jo(a.hi+1,'이가'):(a.hi+1)+'~'+(b.lo-1)+jo(b.lo-1,'이가'))+' 빠져 있어요. 그 값인 사람은 고를 보기가 없어요.'});break}}
+      const R=rangesOf(o).sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
+      if(R.length>=2)for(let k=1;k<R.length;k++){const a=R[k-1],b=R[k];
+        if(b.lo<=a.hi){out.push({no,qi:i,kind:'겹치는 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’에 같은 값이 함께 들어 있어요. 딱 경계에 있는 사람은 어디를 골라야 할지 헷갈려요. 한쪽을 ‘~미만’이나 ‘~원대’로 바꿔 보세요.'});break}
+        if(isFinite(a.hi)&&isFinite(b.lo)&&b.lo-a.hi>a.step+1e-9){out.push({no,qi:i,kind:'빠진 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’ 사이 값이 빠져 있어요. 그 사이에 있는 사람은 고를 보기가 없어요.'});break}}
       /* 좋은 쪽·나쁜 쪽 보기 개수가 맞는지 */
       if(q.type==='single'&&o.length>=3){let p=0,n=0;o.forEach(x=>{if(NEG25.test(x))n++;else if(POS25.test(x))p++});
         if(p+n>=3&&Math.abs(p-n)>=2)out.push({no,qi:i,kind:'한쪽으로 쏠린 보기',level:'orange',why:(p>n?'좋은':'나쁜')+' 쪽 보기가 '+Math.max(p,n)+'개, '+(p>n?'나쁜':'좋은')+' 쪽이 '+Math.min(p,n)+'개예요. 양쪽 개수를 맞춰야 결과가 한쪽으로 쏠리지 않아요.'})}}
@@ -6038,7 +6052,7 @@ drawQTab=function(s,F,q){
 /* 예전에 저장된 기본 설문: 바뀐 문항 제목·보기로 옮기기 */
 (function(){
   const M={'주로 사는 메뉴를 모두 골라 주세요':'주로 사는 메뉴는 무엇인가요?','비대면 수업의 좋은 점을 모두 골라 주세요':'비대면 수업의 좋은 점은 무엇인가요?','비대면 수업에서 어려웠던 점을 모두 골라 주세요':'비대면 수업에서 어려웠던 점은 무엇인가요?','생활비 중 부담이 큰 항목을 모두 골라 주세요':'생활비 중 부담이 큰 항목은 무엇인가요?','진로를 위해 준비하고 있는 것을 모두 골라 주세요':'진로를 위해 준비하고 있는 것은 무엇인가요?'};
-  const O={d8:{'3~6시간':'3~5시간','6~10시간':'6~9시간'},e5:{'30~50만 원':'30~49만 원','50~80만 원':'50~79만 원'},e9:{'2~3시간':'2~3시간','2~4시간':'2~3시간','4~6시간':'4~5시간'}};
+  const O={c4:{'3천~5천 원':'3천~4천 원대','5천~7천 원':'5천~6천 원대'},e3:{'30분~1시간':'30~59분','2시간 이상':'2시간 초과'},e6:{'주 10~20시간':'주 10~19시간'},d8:{'3~6시간':'3~5시간','6~10시간':'6~9시간'},e5:{'30~50만 원':'30~49만 원','50~80만 원':'50~79만 원'},e9:{'2~3시간':'2~3시간','2~4시간':'2~3시간','4~6시간':'4~5시간'}};
   let ch=0;['demo3','demo4','demo5'].forEach(id=>{const s=S(id);if(!s)return;
     s.qs.forEach(q=>{if(M[q.title]){q.title=M[q.title];ch=1}const m=O[q.id];if(!m||!q.opts)return;
       if(q.opts.some(o=>m[o]&&m[o]!==o)){q.opts=q.opts.map(o=>m[o]||o);ch=1;s.res.forEach(r=>{const v=r.a[q.id];if(typeof v==='string'&&m[v])r.a[q.id]=m[v]})}})});
