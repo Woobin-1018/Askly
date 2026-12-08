@@ -2518,6 +2518,35 @@ body:has(.view.ed.t16) .toast{bottom:104px}
   .thsheet .thpv{height:410px;width:236px;border-radius:34px}.thsheet .thpv .scr{border-radius:27px}
   .thsheet .thp{grid-template-columns:minmax(0,1fr) 250px}
 }
+/* v25 · 편집기 문항 점검 칩 */
+.blk .bot .lt25{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--sub-bg,#F2F4F6);color:var(--t2);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;transition:background .15s,transform .1s}
+.blk .bot .lt25 i{width:7px;height:7px;border-radius:50%;background:var(--t4,#B0B8C1);flex:none}
+.blk .bot .lt25 em{font-style:normal;font-weight:600;color:var(--t3)}
+.blk .bot .lt25.orange{background:var(--orange-l);color:var(--orange)}.blk .bot .lt25.orange i{background:var(--orange)}
+.blk .bot .lt25.red{background:var(--red-l);color:var(--red)}.blk .bot .lt25.red i{background:var(--red)}
+.blk .bot .lt25:hover{filter:brightness(.97)}.blk .bot .lt25:active{transform:scale(.97)}
+.blk .bot .lt25 + .kb,.blk .bot .lt25 ~ .kb{margin-left:0!important}
+#eCheck{position:relative}
+#eCheck .ck25{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;line-height:1}
+#eCheck.io21 .ck25{position:absolute;top:-5px;right:-5px;margin:0}
+.ck-item.hit25{box-shadow:0 0 0 2px var(--orange) inset}
+/* v25 · 나눠 보기 판정 */
+.sl25{position:relative;display:inline-flex;align-items:center}
+.sl25 select{appearance:none;-webkit-appearance:none;height:30px;padding:0 30px 0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card,#fff);font:inherit;font-size:12.5px;font-weight:650;color:var(--t1);cursor:pointer;max-width:200px;text-overflow:ellipsis}
+.sl25 svg{position:absolute;right:10px;pointer-events:none;color:var(--t3)}
+.sgc25{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--sub-bg,#F2F4F6);color:var(--t3);white-space:nowrap}
+.sgc25.ok{background:var(--green-l,#E5F7EF);color:var(--green,#0F9D69)}
+.in17 .sg25{display:none}
+.ql-no{position:relative}
+.ql-no .ld25{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;border:2px solid var(--card,#fff);background:var(--orange)}
+.ql-no .ld25.red{background:var(--red)}
+.qr25{display:flex;gap:16px;align-items:center;margin-top:14px;padding:14px;border-radius:14px;background:var(--sub-bg,#F2F4F6)}
+.qr25-i{flex:none;width:112px;height:112px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.qr25-i img{width:104px;height:104px;display:block}
+.qr25-i .qrerr{font-size:11.5px;color:var(--t3);text-align:center;line-height:1.4;padding:6px}
+.qr25-t b{display:block;font-size:15px;font-weight:700;color:var(--t1)}
+.qr25-t p{margin:4px 0 10px;font-size:13px;color:var(--t3);line-height:1.5}
+.qr25-i .qrerr{word-break:keep-all}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4387,7 +4416,7 @@ function checkSheet(s){
   if(!s||!s.qs.length)return toast('먼저 문항을 하나 이상 만들어 주세요');
   let items=checkQs(s),aiOn=false;
   const body=()=>{
-    const head='<div class="ck-sum"><span class="ck-ring '+(items.length?'warn':'ok')+'">'+ic(items.length?'shield':'check',20)+'</span><div><b>'+(items.length?'고쳐 볼 곳이 '+items.length+'군데 있어요':'문제를 찾지 못했어요')+'</b><small>'+(aiOn?'Claude가 문항 '+s.qs.length+'개를 읽고 찾았어요':'유도 질문 · 두 가지를 한 번에 묻기 · 개인정보 · 보기 문제를 살펴봤어요')+'</small></div></div>';
+    const head='<div class="ck-sum"><span class="ck-ring '+(items.length?'warn':'ok')+'">'+ic(items.length?'shield':'check',20)+'</span><div><b>'+(items.length?'고쳐 볼 곳이 '+items.length+'군데 있어요':'문제를 찾지 못했어요')+'</b><small>'+(aiOn?'Claude가 문항 '+s.qs.length+'개를 읽고 찾았어요':'유도 질문 · 물음표 · 두 가지를 한 번에 묻기 · 겹치는 범위 · 쏠린 보기 · 개인정보를 살펴봤어요')+'</small></div></div>';
     return head+'<div class="ck-items">'+items.map((it,k)=>'<div class="ck-item" data-k="'+k+'"><div class="ci-h"><span class="ci-no">'+(it.no?'Q'+it.no:'전체')+'</span><span class="chip '+(it.level||'gray')+'">'+esc(it.kind)+'</span></div>'+
       (it.no?'<p class="ci-q">'+esc(s.qs[it.qi]?s.qs[it.qi].title:'')+'</p>':'')+'<p class="ci-why">'+esc(it.why)+'</p>'+
       (it.fix?'<div class="ci-fix"><small>이렇게 바꿔 보세요</small><b>'+esc(it.fix)+'</b></div>':'')+
@@ -5124,7 +5153,7 @@ localDraft=function(topic){
   else if(has('동아리','모집','신입','회원','지원'))d={title:noun.includes('모집')?noun+' 신청':noun+' 모집 신청',desc:'함께할 분을 찾고 있어요. 편하게 적어 주세요.',qs:[
     {type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상']},
     {type:'multi',title:'관심 있는 활동을 모두 골라 주세요',opts:['정기 모임','프로젝트','스터디','친목 행사','대외 활동']},
-    {type:'single',title:'일주일에 활동할 수 있는 시간은 얼마인가요?',opts:['2시간 미만','2~4시간','4~6시간','6시간 이상']},
+    {type:'single',title:'일주일에 활동할 수 있는 시간은 얼마인가요?',opts:['2시간 미만','2~3시간','4~5시간','6시간 이상']},
     {type:'multi',title:'모임이 가능한 요일을 모두 골라 주세요',opts:['월','화','수','목','금','주말']},
     {type:'short',title:'우리를 어떻게 알게 되었나요?'},
     {type:'long',title:'지원 동기와 하고 싶은 활동을 적어 주세요'}]};
@@ -5193,7 +5222,7 @@ localDraft=function(topic){
   const T=(topic||'').trim();const has=(...w)=>w.some(x=>T.includes(x));
   if(has('주식','투자','종목','ETF','코인','펀드')){const sec=listOf(T)||['반도체','2차전지','빅테크','헬스케어','금융','에너지'];const ov=has('해외','미국','나스닥');
     return fitCount({title:(ov?'해외주식':'주식')+' 투자 현황 조사',desc:'지금 어떤 종목에 투자하고 있는지 여쭤요. 이름은 남지 않고, 2분이면 끝나요.',qs:[
-      {type:'single',title:'투자한 지 얼마나 됐나요?',opts:['1년 미만','1~3년','3~5년','5년 이상']},
+      {type:'single',title:'투자한 지 얼마나 됐나요?',opts:['1년 미만','1~2년','3~4년','5년 이상']},
       {type:'multi',title:'지금 투자 중인 섹터를 모두 골라 주세요',opts:sec.concat(sec.includes('기타')?[]:['기타'])},
       {type:'single',title:'가장 많이 투자한 섹터는 어디인가요?',opts:sec},
       {type:'single',title:'지금 들고 있는 종목은 몇 개인가요?',opts:['1~2개','3~5개','6~10개','11개 이상']},
@@ -5585,7 +5614,7 @@ const DEMO_DEFS=[
   qs:[
   {id:'c1',type:'single',title:'몇 학년인가요?',opts:['1학년','2학년','3학년','4학년 이상'],g:{w:[30,28,24,18]}},
   {id:'c2',type:'single',title:'학교 카페에 얼마나 자주 가나요?',opts:['거의 안 가요','주 1~2회','주 3~4회','거의 매일'],g:{w:[12,38,32,18],tilt:1}},
-  {id:'c3',type:'multi',title:'주로 사는 메뉴를 모두 골라 주세요',opts:['아메리카노','라테류','에이드·주스','디저트','샌드위치'],g:{p:[.68,.44,.24,.3,.17]}},
+  {id:'c3',type:'multi',title:'주로 사는 메뉴는 무엇인가요?',opts:['아메리카노','라테류','에이드·주스','디저트','샌드위치'],g:{p:[.68,.44,.24,.3,.17]}},
   {id:'c4',type:'single',title:'한 번에 보통 얼마를 쓰나요?',opts:['3천 원 미만','3천~5천 원','5천~7천 원','7천 원 이상'],g:{w:[18,46,26,10]}},
   {id:'c5',type:'rating',title:'음료 맛은 어땠나요?',g:{m:3.8}},
   {id:'c6',type:'rating',title:'가격은 적당하다고 느꼈나요?',g:{m:2.8}},
@@ -5602,9 +5631,9 @@ const DEMO_DEFS=[
   {id:'d3',type:'single',title:'가장 좋아하는 수업 방식은 무엇인가요?',opts:['대면','비대면 실시간','비대면 녹화','대면·비대면 혼합'],g:{w:[30,12,26,32]}},
   {id:'d4',type:'rating',title:'대면 수업에는 얼마나 만족하나요?',g:{m:3.6}},
   {id:'d5',type:'rating',title:'비대면 수업에는 얼마나 만족하나요?',g:{m:3.3}},
-  {id:'d6',type:'multi',title:'비대면 수업의 좋은 점을 모두 골라 주세요',opts:['통학 시간 절약','반복해서 보기','내 속도로 공부','자료 정리가 쉬움','질문 부담이 적음'],g:{p:[.72,.58,.44,.26,.18]}},
-  {id:'d7',type:'multi',title:'비대면 수업에서 어려웠던 점을 모두 골라 주세요',opts:['집중이 어려움','소통이 부족함','인터넷·기기 문제','과제 부담','공부 의욕이 떨어짐'],g:{p:[.62,.48,.2,.36,.4]}},
-  {id:'d8',type:'single',title:'수업 외에 한 주에 몇 시간 공부하나요?',opts:['3시간 미만','3~6시간','6~10시간','10시간 이상'],g:{w:[20,38,28,14],tilt:1}},
+  {id:'d6',type:'multi',title:'비대면 수업의 좋은 점은 무엇인가요?',opts:['통학 시간 절약','반복해서 보기','내 속도로 공부','자료 정리가 쉬움','질문 부담이 적음'],g:{p:[.72,.58,.44,.26,.18]}},
+  {id:'d7',type:'multi',title:'비대면 수업에서 어려웠던 점은 무엇인가요?',opts:['집중이 어려움','소통이 부족함','인터넷·기기 문제','과제 부담','공부 의욕이 떨어짐'],g:{p:[.62,.48,.2,.36,.4]}},
+  {id:'d8',type:'single',title:'수업 외에 한 주에 몇 시간 공부하나요?',opts:['3시간 미만','3~5시간','6~9시간','10시간 이상'],g:{w:[20,38,28,14],tilt:1}},
   {id:'d9',type:'single',title:'주로 어디에서 공부하나요?',opts:['집','도서관','카페','학교 열람실'],g:{w:[42,26,18,14]}},
   {id:'d10',type:'rating',title:'강의자료와 LMS는 쓰기 편했나요?',g:{m:3.4}},
   {id:'d11',type:'single',title:'과제 양은 어땠나요?',opts:['너무 적어요','적당해요','조금 많아요','너무 많아요'],g:{w:[4,38,40,18]}},
@@ -5620,14 +5649,14 @@ const DEMO_DEFS=[
   {id:'e2',type:'single',title:'지금 어디에서 지내고 있나요?',opts:['본가','자취','기숙사','하숙·셰어하우스'],g:{w:[46,30,18,6]}},
   {id:'e3',type:'single',title:'통학 시간은 편도로 얼마나 걸리나요?',opts:['30분 미만','30분~1시간','1~2시간','2시간 이상'],g:{w:[30,26,32,12]}},
   {id:'e4',type:'rating',title:'요즘 학교생활에 전반적으로 얼마나 만족하나요?',g:{m:3.4}},
-  {id:'e5',type:'single',title:'한 달 생활비는 얼마쯤 쓰나요?',opts:['30만 원 미만','30~50만 원','50~80만 원','80만 원 이상'],g:{w:[16,34,32,18]}},
+  {id:'e5',type:'single',title:'한 달 생활비는 얼마쯤 쓰나요?',opts:['30만 원 미만','30~49만 원','50~79만 원','80만 원 이상'],g:{w:[16,34,32,18]}},
   {id:'e6',type:'single',title:'아르바이트를 하고 있나요?',opts:['안 해요','주 10시간 미만','주 10~20시간','주 20시간 이상'],g:{w:[40,24,26,10]}},
-  {id:'e7',type:'multi',title:'생활비 중 부담이 큰 항목을 모두 골라 주세요',opts:['월세','식비','교통비','교재·학습비','여가'],g:{p:[.34,.7,.36,.28,.22]}},
+  {id:'e7',type:'multi',title:'생활비 중 부담이 큰 항목은 무엇인가요?',opts:['월세','식비','교통비','교재·학습비','여가'],g:{p:[.34,.7,.36,.28,.22]}},
   {id:'e8',type:'rating',title:'요즘 잠은 충분히 자고 있나요?',g:{m:2.9}},
-  {id:'e9',type:'single',title:'하루에 휴대폰을 얼마나 쓰나요?',opts:['2시간 미만','2~4시간','4~6시간','6시간 이상'],g:{w:[6,28,40,26]}},
+  {id:'e9',type:'single',title:'하루에 휴대폰을 얼마나 쓰나요?',opts:['2시간 미만','2~3시간','4~5시간','6시간 이상'],g:{w:[6,28,40,26]}},
   {id:'e10',type:'rating',title:'원하는 진로가 얼마나 분명한가요?',g:{m:3.0}},
   {id:'e11',type:'single',title:'졸업 후 가장 가고 싶은 길은 무엇인가요?',opts:['기업 취업','공공기관·공무원','창업','대학원·연구','아직 모르겠어요'],g:{w:[36,20,8,10,26]}},
-  {id:'e12',type:'multi',title:'진로를 위해 준비하고 있는 것을 모두 골라 주세요',opts:['자격증','인턴','대외활동','어학 시험','포트폴리오'],g:{p:[.48,.16,.34,.42,.2]}},
+  {id:'e12',type:'multi',title:'진로를 위해 준비하고 있는 것은 무엇인가요?',opts:['자격증','인턴','대외활동','어학 시험','포트폴리오'],g:{p:[.48,.16,.34,.42,.2]}},
   {id:'e13',type:'single',title:'진로 고민은 주로 누구와 나누나요?',opts:['친구','가족','교수님','선배','혼자 고민해요'],g:{w:[36,24,8,10,22]}},
   {id:'e14',type:'rating',title:'학교의 취업 지원 프로그램은 도움이 됐나요?',g:{m:3.1}},
   {id:'e15',type:'single',title:'한 주에 며칠 운동하나요?',opts:['안 해요','1~2일','3~4일','5일 이상'],g:{w:[34,32,24,10],tilt:1}},
@@ -5898,6 +5927,138 @@ sheet=function(title,bodyHTML,{foot,wide,onMount}={}){
 };
 /* 응답 표: 창 높이에 들어가는 줄 수만큼만 한 쪽에 */
 function tblPer(){const z=.9,h=innerHeight/z*0.86-275;return Math.max(4,Math.min(14,Math.floor(h/38)))}
+
+/* ========= v25 · ① 문항 점검 더하기 (편집기 안 표시 + 새 기준) ② 나눠 보기에 '의미 있는 차이' 판정 ========= */
+
+/* ---- ① 문항 점검: 새 기준 ---- */
+const _checkQs25=checkQs;
+function rangesOf(o){return o.map(x=>{const m=String(x).replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*[~\-–]\s*(\d+(?:\.\d+)?)/);return m?{t:String(x),lo:+m[1],hi:+m[2]}:null}).filter(r=>r&&r.hi>r.lo)}
+const NEG25=/(불만|나쁘|나빴|싫|그렇지 않|아니|반대|동의하지 않|거의 안|전혀|낮|부족|불편|어렵)/,POS25=/(만족|좋|그렇다|그래요|동의|자주|높|편리|충분|쉬)/;
+checkQs=function(s){
+  /* ‘좋은 점을 골라 주세요’처럼 좋은 점 자체를 묻는 건 유도 질문이 아니에요 */
+  const out=_checkQs25(s).filter(it=>!(it.kind==='유도 질문'&&/(좋은|좋았던|나쁜|아쉬운) 점/.test((s.qs[it.qi]||{}).title||'')));
+  s.qs.forEach((q,i)=>{const t=(q.title||'').trim(),no=i+1;if(!t)return;
+    /* 물음표로 끝나는지 (객관식·별점·추천 점수만) */
+    if(!isTextQ(q)&&!/[?？]$/.test(t)){const ok=/(나요|까요|가요|습니까|니까|은지요|는지요|세요|예요|이에요|어요|아요)$/.test(t)&&!/주세요$/.test(t);
+      out.push({no,qi:i,kind:'물음표 없음',level:'orange',why:ok?'묻는 말인데 물음표가 빠졌어요. 물음표가 있으면 응답자가 질문이라는 걸 바로 알아요.':'‘~해 주세요’ 같은 부탁보다 ‘~하시나요?’처럼 묻는 말이 응답자에게 더 자연스러워요.',fix:ok?t+'?':'',act:ok?'title':null})}
+    if(hasOpts(q.type)){const o=(q.opts||[]).map(x=>String(x).trim()).filter(Boolean);
+      /* 숫자 범위가 겹치거나 비는지 */
+      const R=rangesOf(o).sort((a,b)=>a.lo-b.lo);
+      for(let k=1;k<R.length;k++){const a=R[k-1],b=R[k];
+        if(b.lo<=a.hi){out.push({no,qi:i,kind:'겹치는 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’에 '+(b.lo===a.hi?b.lo+jo(b.lo,'이가'):b.lo+'~'+a.hi+jo(a.hi,'이가'))+' 함께 들어 있어요. 딱 그 값인 사람은 어디를 골라야 할지 헷갈려요.'});break}
+        if(Number.isInteger(a.hi)&&Number.isInteger(b.lo)&&b.lo>a.hi+1){out.push({no,qi:i,kind:'빠진 범위',level:'orange',why:'‘'+a.t+'’'+jo(a.t,'과와')+' ‘'+b.t+'’ 사이에 '+(a.hi+1===b.lo-1?(a.hi+1)+jo(a.hi+1,'이가'):(a.hi+1)+'~'+(b.lo-1)+jo(b.lo-1,'이가'))+' 빠져 있어요. 그 값인 사람은 고를 보기가 없어요.'});break}}
+      /* 좋은 쪽·나쁜 쪽 보기 개수가 맞는지 */
+      if(q.type==='single'&&o.length>=3){let p=0,n=0;o.forEach(x=>{if(NEG25.test(x))n++;else if(POS25.test(x))p++});
+        if(p+n>=3&&Math.abs(p-n)>=2)out.push({no,qi:i,kind:'한쪽으로 쏠린 보기',level:'orange',why:(p>n?'좋은':'나쁜')+' 쪽 보기가 '+Math.max(p,n)+'개, '+(p>n?'나쁜':'좋은')+' 쪽이 '+Math.min(p,n)+'개예요. 양쪽 개수를 맞춰야 결과가 한쪽으로 쏠리지 않아요.'})}}
+  });
+  /* 고친 제목도 묻는 말이면 물음표로 끝나게 */
+  out.forEach(it=>{if(it.fix&&!/[?？]$/.test(it.fix)&&/(나요|까요|가요|습니까|은지요|는지요)$/.test(it.fix))it.fix+='?'});
+  return out.sort((a,b)=>(a.no||999)-(b.no||999));
+};
+
+/* 편집기 안 표시: 문항마다 걸린 점검 결과를 아래 줄에 칩으로 */
+const LV25={red:3,orange:2,gray:1};
+function lint25(){
+  const s=S(state.sid),B=$('#blocks');if(!s||!B||state.view!=='edit')return;
+  const items=checkQs(s),by={};items.forEach(it=>{if(it.no&&it.level!=='gray')(by[it.qi]=by[it.qi]||[]).push(it)});
+  /* 왼쪽 문항 목록: 번호 옆 점 */
+  $$('#qlist16 .ql-r[data-id]').forEach(r=>{const i=s.qs.findIndex(q=>q.id===r.dataset.id),no=$('.ql-no',r);if(!no)return;const o=$('.ld25',no);if(o)o.remove();const L=by[i];
+    if(L){const lv=L.some(x=>x.level==='red')?'red':'orange';no.insertAdjacentHTML('beforeend','<i class="ld25 '+lv+'" title="'+esc(L.map(x=>x.kind).join(', '))+'"></i>')}});
+  $$('.blk',B).forEach(el=>{const i=s.qs.findIndex(q=>q.id===el.dataset.id),bot=$('.bot',el);if(!bot)return;
+    const old=$('.lt25',bot),L=by[i];const key=L?L.map(x=>x.kind+x.why).join('|'):'';
+    if(old&&old.dataset.k===key)return;if(old)old.remove();if(!L)return;
+    L.sort((a,b)=>LV25[b.level]-LV25[a.level]);const top=L[0];
+    const b=document.createElement('button');b.className='lt25 '+(top.level||'gray');b.type='button';b.dataset.k=key;b.title=L.map(x=>x.kind+': '+x.why).join('\n');
+    b.innerHTML='<i></i>'+esc(top.kind)+(L.length>1?'<em>외 '+(L.length-1)+'개</em>':'');
+    b.onclick=e=>{e.stopPropagation();checkSheet(s);setTimeout(()=>{const c=$$('.ck-item').find(x=>$('.ci-no',x)&&$('.ci-no',x).textContent==='Q'+(i+1));if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hit25')}},260)};
+    bot.insertBefore(b,$('.kb',bot)||null)});
+  const eb=$('#eCheck');if(eb){const o=$('.ck25',eb);if(o)o.remove();const nn=items.filter(x=>x.level!=='gray').length;if(nn)eb.insertAdjacentHTML('beforeend','<span class="ck25">'+nn+'</span>')}
+}
+let _lt25T=0;const lintSoon=()=>{clearTimeout(_lt25T);_lt25T=setTimeout(lint25,450)};
+const _drawQList25=drawQList;
+drawQList=function(){_drawQList25();lint25()};
+const _renderBlocks25=renderBlocks;
+renderBlocks=function(st){_renderBlocks25(st);lintSoon()};
+document.addEventListener('input',e=>{if(e.target.closest('#blocks'))lintSoon()});
+document.addEventListener('click',e=>{if(e.target.closest('#blocks .type-btn,#blocks .del,#blocks .addopt,.ci-go,.tymenu button,.menu button'))setTimeout(lintSoon,60)});
+
+/* ---- ② 나눠 보기: 모든 객관식 문항으로 + 의미 있는 차이인지 ---- */
+segModes=function(q,s){
+  const m=[];const rq=s.qs.find(x=>x.type==='rating');
+  if(hasOpts(q.type)&&rq)m.push({id:'rq',label:'만족도와 함께 보기',q:rq});
+  s.qs.forEach((x,i)=>{if(x!==q&&x.type==='single'&&(x.opts||[]).length>=2)m.push({id:x.id,label:'Q'+(i+1)+' 답으로 나눠 보기',q:x})});
+  return m;
+};
+const mv25=v=>{const m=avg(v);return {n:v.length,m,va:v.length>1?v.reduce((a,x)=>a+(x-m)**2,0)/(v.length-1):0}};
+/* 가장 높은 그룹과 가장 낮은 그룹의 차이가 우연으로 생길 수 있는 크기보다 큰지 (95%) */
+function sig25(q,s,F,mode){
+  if(!mode||isTextQ(q))return null;
+  let G=[],kind='mean',unit='점',top=null;
+  if(mode.id==='rq'){const rq=mode.q;G=q.opts.map(o=>({k:o,v:F.filter(r=>picks(r,q).includes(o)&&r.a[rq.id]!=null).map(r=>r.a[rq.id])}))}
+  else{const g=groupsOf(mode.q,F);
+    if(q.type==='rating')G=g.map(x=>({k:x.k,v:x.R.map(r=>r.a[q.id]).filter(v=>v!=null)}));
+    else if(q.type==='nps'){unit='';G=g.map(x=>({k:x.k,v:x.R.map(r=>r.a[q.id]).filter(v=>v!=null).map(v=>v>=9?100:v<=6?-100:0)}))}
+    else{const rows=rqRows(q,s,F,s.res);top=rows[0]&&rows[0].v;if(top==null)return null;kind='prop';unit='%p';
+      G=g.map(x=>{const A=answered(x.R,q);return {k:x.k,v:A.map(r=>picks(r,q).includes(top)?1:0)}})}}
+  G=G.map(g=>({k:g.k,...mv25(g.v)})).filter(g=>g.n>=3);
+  if(G.length<2)return {few:true};
+  G.sort((a,b)=>b.m-a.m);const a=G[0],b=G[G.length-1];
+  let d,me;
+  if(kind==='prop'){const p=(a.m*a.n+b.m*b.n)/(a.n+b.n);me=1.96*Math.sqrt(Math.max(1e-9,p*(1-p)*(1/a.n+1/b.n)))*100;d=(a.m-b.m)*100}
+  else{me=1.96*Math.sqrt(Math.max(1e-9,a.va/a.n+b.va/b.n));d=a.m-b.m}
+  return {a,b,d,me,sure:d>me,small:Math.min(a.n,b.n)<10,unit,top,kind};
+}
+function sigText25(g){
+  if(!g)return '';
+  if(g.few)return '그룹마다 응답이 3명 이상 있어야 차이를 판단할 수 있어요.';
+  const f=v=>g.kind==='prop'?Math.round(v)+'%p':g.unit==='점'?v.toFixed(1)+'점':Math.round(v)+'점';
+  return g.sure?'이 차이는 우연으로 생기기 어려운 크기예요.':'다만 응답 수를 생각하면 이 정도 차이(±'+f(g.me)+' 안)는 우연일 수 있어요.';
+}
+const _segViz25=segViz;
+segViz=function(q,s,F,mode){
+  const r=_segViz25(q,s,F,mode),g=sig25(q,s,F,mode),t=sigText25(g);
+  if(t){if(r.ins.length)r.ins[r.ins.length-1]+=' '+t;else r.ins.push(t)}
+  r.sig=g;return r;
+};
+const _drawQTab25=drawQTab;
+drawQTab=function(s,F,q){
+  _drawQTab25(s,F,q);
+  const box=$('#tQ');if(!box)return;
+  const modes=segModes(q,s),cur=modes.find(m=>m.id===(state.segm||{})[q.id])||modes[0];
+  const H=$('.sg17-h',box);if(!H)return;
+  /* 기준이 4개 이상이면 버튼 대신 고르는 칸 */
+  if(modes.length>3){const sg=$('.seg17',H);if(sg)sg.remove();
+    H.insertAdjacentHTML('beforeend','<label class="sl25">'+'<select aria-label="나눠 볼 기준">'+modes.map(m=>'<option value="'+m.id+'"'+(m===cur?' selected':'')+'>'+(m.id==='rq'?'만족도와 함께':esc(tabLabel(m.q))+'별')+'</option>').join('')+'</select>'+ic('chevDown',14)+'</label>');
+    $('.sl25 select',H).onchange=e=>{state.segm[q.id]=e.target.value;drawQTab(s,filtered(s),q);grow17(box,false)}}
+  /* 제목 줄 오른쪽에 판정 칩 */
+  const g=sig25(q,s,F,cur);
+  if(g&&!g.few){H.insertAdjacentHTML('beforeend','<span class="sgc25 '+(g.sure?'ok':'')+'" title="가장 높은 그룹과 가장 낮은 그룹을 95% 기준으로 비교했어요'+(g.small?' · 그룹 응답이 10명보다 적어 참고만 해 주세요':'')+'">'+(g.sure?ic('check',12)+'의미 있는 차이':'우연일 수 있어요')+'</span>')}
+};
+
+/* 예전에 저장된 기본 설문: 바뀐 문항 제목·보기로 옮기기 */
+(function(){
+  const M={'주로 사는 메뉴를 모두 골라 주세요':'주로 사는 메뉴는 무엇인가요?','비대면 수업의 좋은 점을 모두 골라 주세요':'비대면 수업의 좋은 점은 무엇인가요?','비대면 수업에서 어려웠던 점을 모두 골라 주세요':'비대면 수업에서 어려웠던 점은 무엇인가요?','생활비 중 부담이 큰 항목을 모두 골라 주세요':'생활비 중 부담이 큰 항목은 무엇인가요?','진로를 위해 준비하고 있는 것을 모두 골라 주세요':'진로를 위해 준비하고 있는 것은 무엇인가요?'};
+  const O={d8:{'3~6시간':'3~5시간','6~10시간':'6~9시간'},e5:{'30~50만 원':'30~49만 원','50~80만 원':'50~79만 원'},e9:{'2~3시간':'2~3시간','2~4시간':'2~3시간','4~6시간':'4~5시간'}};
+  let ch=0;['demo3','demo4','demo5'].forEach(id=>{const s=S(id);if(!s)return;
+    s.qs.forEach(q=>{if(M[q.title]){q.title=M[q.title];ch=1}const m=O[q.id];if(!m||!q.opts)return;
+      if(q.opts.some(o=>m[o]&&m[o]!==o)){q.opts=q.opts.map(o=>m[o]||o);ch=1;s.res.forEach(r=>{const v=r.a[q.id];if(typeof v==='string'&&m[v])r.a[q.id]=m[v]})}})});
+  if(ch)persist();
+})();
+
+/* ---- ③ 공유 창에 QR 코드 + 이미지 저장 ---- */
+const _shareSheet25=shareSheet;
+shareSheet=async function(s){await _shareSheet25(s);qrInject25(s)};
+document.addEventListener('click',e=>{if(e.target.closest('#shOld')){const s=S(state.sid);setTimeout(()=>qrInject25(s),60)}});
+async function qrInject25(s){
+  const sh=$$('.sheet').filter(x=>$('#cp',x)).pop();if(!sh||$('.qr25',sh))return;
+  const inp=$('.copy input',sh),link=inp&&inp.value;if(!link||link.length>1800)return;
+  $('.copy',sh).insertAdjacentHTML('afterend','<div class="qr25"><div class="qr25-i" id="qr25"><span class="dots"><i></i><i></i><i></i></span></div><div class="qr25-t"><b>QR 코드로 나눠 주기</b><p>강의실 화면이나 포스터에 띄우면 휴대폰 카메라로 바로 응답 화면이 열려요.</p><button class="btn sm" id="qr25d" disabled>'+ic('download',15)+'QR 이미지 저장하기</button></div></div>');
+  try{const Q=(await import('https://esm.sh/qrcode@1.5.4')).default;
+    const url=await Q.toDataURL(link,{margin:2,width:600,errorCorrectionLevel:link.length>900?'L':'M',color:{dark:'#191F28',light:'#FFFFFF'}});
+    $('#qr25',sh).innerHTML='<img src="'+url+'" alt="응답 화면 QR 코드">';
+    const d=$('#qr25d',sh);d.disabled=false;d.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=(s.title||'설문').replace(/[\\/:*?"<>|]/g,'').slice(0,40)+'_QR.png';document.body.appendChild(a);a.click();a.remove();toast('QR 이미지를 저장했어요')}}
+  catch(e){$('#qr25',sh).innerHTML='<p class="qrerr">인터넷에 연결되지 않아<br>QR을 만들지 못했어요</p>'}
+};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
