@@ -2675,6 +2675,65 @@ body.guest25 .sc16-st,body.guest25 #stC,body.guest25 .stc,body.guest25 .sc-st,bo
 .thb26 span:not(.thv26){font-size:12.5px;font-weight:600;color:var(--t3)}
 .thb26 .btn{align-self:flex-start}
 @media (max-height:820px){.thv26{height:40px}.bt26{margin-top:16px}}
+.pv26-r{align-items:stretch}.pv26-big{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20px}
+.pc26{gap:10px}.pc26 i{max-width:none;width:72%}
+.pr26{transition:none}
+/* v27 · 약관·정책 */
+.lg27{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;height:min(62vh,600px)}
+.lg27 nav{display:flex;flex-direction:column;gap:4px}
+.lg27 nav button{text-align:left;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:600;color:var(--t2)}
+.lg27 nav button:hover{background:var(--sub-bg)}
+.lg27 nav button.on{background:var(--sub-bg);color:var(--t1);font-weight:700}
+.lg27 article{overflow-y:auto;padding-right:8px;scrollbar-width:thin}
+.lg27 h3{margin:0;font-size:20px;font-weight:800;color:var(--t1)}
+.lg27 .lgd{margin:4px 0 16px;font-size:12.5px;color:var(--t3);font-weight:600}
+.lg27 section{padding:12px 0;border-top:1px solid var(--line2)}
+.lg27 h4{margin:0 0 6px;font-size:14.5px;font-weight:700;color:var(--t1)}
+.lg27 section p{margin:0;font-size:13.5px;line-height:1.7;color:var(--t2);font-weight:500}
+.dev27{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sub-bg)}
+.dv27-ic{width:36px;height:36px;border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--ac,#D97757);flex:none}
+.dev27 b{display:block;font-size:14px;font-weight:700;color:var(--t1)}
+.dev27 div span{font-size:12.5px;color:var(--t3);font-weight:600}
+.dev27 a{margin-left:auto;font-size:13px;font-weight:700;color:var(--ac,#D97757);text-decoration:none}
+.hfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 0;padding:0 24px}
+.hfoot i{font-style:normal;margin:0 7px;opacity:.6}
+.hfoot a{color:inherit;text-decoration:none;font-weight:600}.hfoot a:hover{color:var(--t1);text-decoration:underline}
+@media (max-width:640px){.lg27{grid-template-columns:1fr;height:auto}.lg27 nav{flex-direction:row;overflow-x:auto}.lg27 article{max-height:60vh}.hfoot{position:static;margin:24px 0 12px}}
+
+/* v27 · PC 미리보기: 실제 브라우저 창 */
+.rs-stage{padding-top:62px}
+.bw27{width:min(1240px,calc(100vw - 80px));height:calc(100% - 4px);display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px rgba(31,30,29,.16);border:1px solid rgba(0,0,0,.08)}
+.bw27-top{display:flex;align-items:flex-end;gap:14px;height:40px;padding:0 12px;background:#E8E5E0}
+.bw27-dots{display:flex;gap:7px;align-self:center}.bw27-dots i{width:11px;height:11px;border-radius:50%;background:#E5867A}.bw27-dots i:nth-child(2){background:#E8C26A}.bw27-dots i:nth-child(3){background:#7FC08E}
+.bw27-tab{display:flex;align-items:center;gap:8px;height:32px;min-width:220px;max-width:280px;padding:0 12px;background:#fff;border-radius:10px 10px 0 0;font-size:12.5px;color:#3B3A38}
+.bw27-tab b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw27-tab em{font-style:normal;font-size:10px;color:#9A9792}
+.bw27-fav{width:16px;height:16px;border-radius:4px;background:#1F1E1D;color:#fff;display:grid;place-items:center}
+.bw27-bar{display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;background:#fff;border-bottom:1px solid #EDEAE5}
+.bw27-nav{display:flex;align-items:center;gap:12px;color:#8B8985}.bw27-a{font-style:normal;font-size:20px;line-height:1;color:#8B8985}
+.bw27-url{flex:1;display:flex;align-items:center;gap:7px;height:30px;padding:0 14px;border-radius:99px;background:#F1EFEB;font-size:13px;color:#3B3A38;font-weight:500}
+.bw27-url svg{color:#6B6966}.bw27-url em{font-style:normal;color:#8B8985}
+.bw27 > .bw27-pg{flex:1;min-height:0;height:auto!important;width:100%!important;overflow:auto}
+.bw27 > .bw27-pg > .rs{height:100%}
+
+/* v27 · 휴대폰 미리보기 크기 */
+.rs-stage .phone{height:min(74vh,650px)!important;width:calc(min(74vh,650px) * .48)!important;border-radius:40px;padding:9px}
+.rs-stage .phone .scr{border-radius:31px}
+
+
+.rs-stage:has(.bw27){display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 40px 24px;background:var(--bg,#F3F1EC)}
+.sn27{display:flex;align-items:center;gap:18px;margin:14px 0 0 48px;flex-wrap:wrap}
+.sn27-st{font-size:26px;letter-spacing:4px;color:var(--t4,#C9C2B8)}
+.sn27-c{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 6px 0 12px;border-radius:12px;background:var(--sub-bg)}
+.sn27-c em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--t3);margin-right:4px}
+.sn27-c button{width:26px;height:26px;border-radius:8px;background:var(--card);font-size:16px;font-weight:700;color:var(--t1);display:grid;place-items:center}
+.sn27-c button:disabled{opacity:.35}
+.sn27-c b{min-width:34px;text-align:center;font-size:13.5px;font-weight:800;color:var(--t1)}
+.rs .stars:has(> :nth-child(6)) button{font-size:min(1em,30px)}
+.rs.small .stars:has(> :nth-child(6)){gap:2px}
+.rs.small .stars:has(> :nth-child(6)) button{font-size:26px}
+.rs.small .stars:has(> :nth-child(8)) button{font-size:21px}
+.rs .stars{flex-wrap:wrap}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -2841,7 +2900,7 @@ function renderRail(){
   $('#rPlay').onclick=()=>openRespond(state.sid);$('#rShare').onclick=()=>shareSheet(S(state.sid));
   $('#themeBtn').onclick=toggleTheme;
   $('#rMe').onclick=e=>{const m=menu(e.currentTarget,[
-    {ic:'users',t:'조우빈',s:'AI 데이터자동화 기말과제',fn:()=>{}},'-',
+    {ic:'users',t:'개발자 조우빈',s:'kevinjo1018@hufs.ac.kr',fn:()=>{location.href='mailto:kevinjo1018@hufs.ac.kr'}},{ic:'file',t:'약관 및 정책',fn:()=>legalSheet('terms')},'-',
     {ic:document.documentElement.classList.contains('dark')?'sun':'moon',t:'화면 모드 바꾸기',fn:toggleTheme},
     {ic:'refresh',t:'견본 데이터로 되돌리기',s:'내가 만든 설문과 응답이 지워져요',fn:()=>popup({title:'견본 데이터로 되돌릴까요?',desc:'지금까지 만든 설문과 응답이 모두 지워져요.',ok:'되돌리기',danger:true,onOk:()=>{DB={surveys:[makeDemo(),makeDemo2()],seen:{}};persist();go('home');toast('견본 데이터로 되돌렸어요')}})},
     {ic:'info',t:'Askly 1.0',s:'토스 UI/UX를 참고해 만들었어요',fn:()=>{}}]);m.style.left=(e.currentTarget.getBoundingClientRect().right+10)+'px';m.style.top=Math.max(8,e.currentTarget.getBoundingClientRect().bottom-m.offsetHeight)+'px'};
@@ -3344,7 +3403,7 @@ function mountRespond(host,s,opt={}){
       h+='<div class="qn">'+(i+1)+' / '+qs.length+(q.req?'':' <em>· 선택</em>')+'</div><h2>'+esc(q.title||'(질문을 적어 주세요)')+'</h2>';
       if(q.type==='multi')h+='<div class="hint">여러 개를 골라도 돼요</div>';else if(q.type==='single')h+='<div class="hint">하나만 골라 주세요</div>';else h+='<div class="hint"></div>';
       if(hasOpts(q.type))h+='<div class="ch">'+(q.opts||[]).map((o,k)=>{const on=q.type==='multi'?(v||[]).includes(o):v===o;return '<button data-o="'+esc(o)+'" class="'+(on?'on':'')+'"><span class="key">'+String.fromCharCode(65+k)+'</span>'+esc(o||'보기 '+(k+1))+'</button>'}).join('')+'</div>';
-      else if(q.type==='rating')h+='<div class="stars">'+[1,2,3,4,5].map(n=>'<button data-n="'+n+'" class="'+(v>=n?'on':'')+'" aria-label="'+n+'점">★</button>').join('')+'</div><div class="stars-l"><span>별로예요</span><span>아주 좋아요</span></div>';
+      else if(q.type==='rating')h+='<div class="stars">'+SN5(typeof q!=='undefined'?q:null).map(n=>'<button data-n="'+n+'" class="'+(v>=n?'on':'')+'" aria-label="'+n+'점">★</button>').join('')+'</div><div class="stars-l"><span>별로예요</span><span>아주 좋아요</span></div>';
       else if(q.type==='nps')h+='<div class="nps">'+Array.from({length:11},(_,n)=>'<button data-n="'+n+'" class="'+(v===n?'on':'')+'">'+n+'</button>').join('')+'</div><div class="nps-l"><span>전혀 아니에요</span><span>꼭 추천할래요</span></div>';
       else h+=(q.type==='short'?'<input class="txi" id="tx" placeholder="여기에 적어 주세요" value="'+esc(v||'')+'">':'<textarea class="txi" id="tx" rows="3" placeholder="여기에 적어 주세요">'+esc(v||'')+'</textarea>');
       h+='<div id="err"></div><div class="nav">'+(i>0?'<button class="btn" id="prev">이전</button>':'')+'<button class="btn pri" id="next">'+(i===qs.length-1?'제출하기':'다음')+'</button><small>'+(q.type==='long'?'<span class="kbd">Ctrl</span>+<span class="kbd">Enter</span>':'<span class="kbd">Enter</span>')+' 로 넘어가요</small></div>';
@@ -3577,10 +3636,10 @@ function qBody(q,s,F,all){
   }
   if(q.type==='rating'){
     const vals=F.map(r=>r.a[q.id]).filter(v=>v!=null),av=avg(vals);
-    const mx=Math.max(1,...[1,2,3,4,5].map(n=>Math.max(pct(cF[n]||0,nF),pct(cA[n]||0,nA))));const anyOn=[1,2,3,4,5].some(n=>hasF(q.id,n));
-    const topN=[1,2,3,4,5].sort((a,b)=>(cF[b]||0)-(cF[a]||0))[0];const filt=state.filters.length>0;
+    const mx=Math.max(1,...SN5(typeof q!=='undefined'?q:null).map(n=>Math.max(pct(cF[n]||0,nF),pct(cA[n]||0,nA))));const anyOn=SN5(typeof q!=='undefined'?q:null).some(n=>hasF(q.id,n));
+    const topN=SN5(typeof q!=='undefined'?q:null).sort((a,b)=>(cF[b]||0)-(cF[a]||0))[0];const filt=state.filters.length>0;
     return '<div class="big"><b>'+av.toFixed(1)+'<small style="font-size:22px;font-weight:700;color:var(--t2)">점</small></b><span>5점 만점 평균 · '+(av>=4?'대체로 만족해요':av>=3?'보통이라는 답이 많아요':'아쉽다는 답이 많아요')+'</span></div>'+
-      '<div class="cols">'+[1,2,3,4,5].map(n=>{const on=hasF(q.id,n);return '<div class="col'+(n===topN?' first':'')+(on?' on':'')+(anyOn&&!on?' dim':'')+'" data-q="'+q.id+'" data-v="'+n+'" data-tip="<b>'+n+'점</b> · '+(cF[n]||0)+'명 '+pct(cF[n]||0,nF).toFixed(1)+'%"><span class="vv">'+Math.round(pct(cF[n]||0,nF))+'%</span><div class="stk"><span class="all" data-h="'+(filt?pct(cA[n]||0,nA)/mx*100:0).toFixed(1)+'%" style="height:0"></span><span class="f" data-h="'+(pct(cF[n]||0,nF)/mx*100).toFixed(1)+'%" style="height:0"></span></div><span class="lb">'+n+'점</span></div>'}).join('')+'</div>';
+      '<div class="cols">'+SN5(typeof q!=='undefined'?q:null).map(n=>{const on=hasF(q.id,n);return '<div class="col'+(n===topN?' first':'')+(on?' on':'')+(anyOn&&!on?' dim':'')+'" data-q="'+q.id+'" data-v="'+n+'" data-tip="<b>'+n+'점</b> · '+(cF[n]||0)+'명 '+pct(cF[n]||0,nF).toFixed(1)+'%"><span class="vv">'+Math.round(pct(cF[n]||0,nF))+'%</span><div class="stk"><span class="all" data-h="'+(filt?pct(cA[n]||0,nA)/mx*100:0).toFixed(1)+'%" style="height:0"></span><span class="f" data-h="'+(pct(cF[n]||0,nF)/mx*100).toFixed(1)+'%" style="height:0"></span></div><span class="lb">'+n+'점</span></div>'}).join('')+'</div>';
   }
   if(q.type==='nps'){
     const vals=F.map(r=>r.a[q.id]).filter(v=>v!=null);const g={추천:0,중립:0,비추천:0};vals.forEach(v=>g[npsGroup(v)]++);
@@ -3610,7 +3669,7 @@ function drawCross(s,F){
   if(cands.length<2){box.innerHTML='<div class="c-head"><h3>두 문항 비교</h3></div><div class="empty"><p>객관식·별점 문항이 두 개 이상이면 함께 비교할 수 있어요</p></div>';return}
   if(!state.cross||!cands.find(q=>q.id===state.cross[0])||!cands.find(q=>q.id===state.cross[1])){const a=cands.find(q=>q.type==='single')||cands[0];const b=cands.find(q=>q.id!==a.id&&q.type==='rating')||cands.find(q=>q.id!==a.id);state.cross=[a.id,b.id]}
   const A=s.qs.find(q=>q.id===state.cross[0]),B=s.qs.find(q=>q.id===state.cross[1]);
-  const vals=q=>q.type==='rating'?[1,2,3,4,5]:q.type==='nps'?['비추천','중립','추천']:q.opts.slice(0,6);
+  const vals=q=>q.type==='rating'?SN5(typeof q!=='undefined'?q:null):q.type==='nps'?['비추천','중립','추천']:q.opts.slice(0,6);
   const key=(q,v)=>q.type==='nps'?npsGroup(v):v,fv=(q,v)=>q.type==='nps'?'g:'+v:v,lab=(q,v)=>q.type==='rating'?v+'점':v;
   const rows=vals(A),cols=vals(B);
   const base=s.res.filter(r=>state.filters.every(f=>f.qid===A.id||f.qid===B.id||matchF(r,f,s)));
@@ -3854,7 +3913,7 @@ function renderSide(){
   $('#sAcct').onclick=e=>{e.stopPropagation();const items=AUTH.user?[{ic:'logout',t:'로그아웃',fn:()=>AUTH.logout()}]:[{ic:'users',t:'Google로 로그인',s:'이름과 사진이 화면에 보여요',fn:()=>AUTH.login()}];
     const m=menu(e.currentTarget,[...items,'-',{ic:dark?'sun':'moon',t:'화면 모드 바꾸기',fn:toggleTheme},
       {ic:'refresh',t:'견본 데이터로 되돌리기',fn:()=>popup({title:'견본 데이터로 되돌릴까요?',desc:'지금까지 만든 설문과 응답이 모두 지워져요.',ok:'되돌리기',danger:true,onOk:()=>{DB={surveys:[makeDemo(),makeDemo2()],seen:{}};persist();go('home');toast('견본 데이터로 되돌렸어요')}})},
-      {ic:'info',t:'Askly 1.0',s:'AI 데이터자동화 기말과제 · 조우빈',fn:()=>{}}]);
+      {ic:'info',t:'Askly 1.0',s:'개발 조우빈 · kevinjo1018@hufs.ac.kr',fn:()=>{}}]);
     if(!AUTH.user){const b=$$('button',m)[0];b.querySelector('.ic').innerHTML=GLOGO}
     const r=e.currentTarget.getBoundingClientRect();m.style.left=r.left+'px';m.style.width=r.width+'px';m.style.top=(r.top-m.offsetHeight-8)+'px'};
 }
@@ -3900,7 +3959,7 @@ function renderHome(){
    '<span class="chint">Enter로 만들기</span><button class="csend" id="askB" aria-label="AI로 만들기" disabled>'+ic('arrowUp',19,2.4)+'</button></div></form>'+
    '<div class="hchips up" style="animation-delay:.16s">'+CHIPS2.map(([i,c])=>'<button class="hchip" data-c="'+esc(c)+'">'+ic(i,15)+esc(c)+'</button>').join('')+'</div>'+
    '<section class="recent2 up" style="animation-delay:.24s"><div class="rh"><span>최근 설문</span><span class="sp"></span><button class="more" id="rAll">모두 보기</button></div><div class="rcards" id="rcards"></div></section>'+
-   '</div><p class="hfoot">Askly · 설문 생성·집계기 · AI 데이터자동화 기말과제 조우빈</p></div>';
+   '</div><p class="hfoot">Askly · 설문 생성·집계기</p></div>';
   drawRecent2();
   const ta=$('#askI'),send=$('#askB');
   ta.oninput=()=>{send.disabled=!ta.value.trim();ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'};
@@ -3915,7 +3974,7 @@ function thumbSVG(s){
   /* 설문의 첫 객관식·별점 결과로 작은 미리보기 그림 */
   const q=s.qs.find(x=>hasOpts(x.type))||s.qs.find(x=>x.type==='rating');
   if(!s.res.length||!q)return '<div class="th-empty">'+ic('file',26)+'<span>'+(s.qs.length?'문항 '+s.qs.length+'개 · 응답 기다리는 중':'아직 비어 있어요')+'</span></div>';
-  const [c,n]=countBy(s.res,q);const keys=hasOpts(q.type)?q.opts.slice(0,5):[1,2,3,4,5];const mx=Math.max(1,...keys.map(k=>c[k]||0));
+  const [c,n]=countBy(s.res,q);const keys=hasOpts(q.type)?q.opts.slice(0,5):SN5(typeof q!=='undefined'?q:null);const mx=Math.max(1,...keys.map(k=>c[k]||0));
   const rows=keys.map((k,i)=>'<div class="tb"><span>'+esc(q.type==='rating'?k+'점':k)+'</span><i style="width:'+((c[k]||0)/mx*100).toFixed(0)+'%;opacity:'+(i===keys.map(x=>c[x]||0).indexOf(Math.max(...keys.map(x=>c[x]||0)))?1:.35)+'"></i></div>').join('');
   return '<div class="th"><div class="th-h"><b>'+esc(shortQ(q.title))+'</b><small>'+n+'명</small></div>'+rows+'</div>';
 }
@@ -4305,7 +4364,7 @@ function openAcct(anchor){
      :'<button class="aglog" id="aLogin">'+GLOGO+'<span>Google로 로그인</span></button><p class="anote">로그인하면 설문이 계정에 저장되고, 다른 기기에서도 이어서 볼 수 있어요</p>')+
    '<div class="arow"><span class="al">'+ic(dark?'moon':'sun',16)+'화면 모드</span><div class="aseg" id="aSeg"><button data-m="light" class="'+(dark?'':'on')+'">밝게</button><button data-m="dark" class="'+(dark?'on':'')+'">어둡게</button></div></div>'+
    (u?'<button class="aitem" id="aOut">'+ic('logout',16)+'<span>로그아웃</span></button>':'')+
-   '<div class="afoot">Askly 1.0 · AI 데이터자동화 기말과제 · 조우빈</div>';
+   '<div class="afoot">Askly 1.0 · 개발 조우빈 (한국외국어대학교 차이나데이터큐레이션전공) · kevinjo1018@hufs.ac.kr</div>';
   const r=anchor.getBoundingClientRect();
   if(isMini()){m.style.left=(r.right+10)+'px';m.style.top=Math.max(8,r.bottom-m.offsetHeight)+'px'}
   else{m.style.left=r.left+'px';m.style.top=(r.top-m.offsetHeight-8)+'px'}
@@ -4957,9 +5016,9 @@ function card16(q,s,F,all,i){
   let body='';
   if(!n)body='';
   else if(q.type==='rating'){
-    const dist=[1,2,3,4,5].map(k=>{const r=rows.find(x=>x.v===k);return r||{c:0,p:0,v:k}});const mx=Math.max(1,...dist.map(d=>d.p));
+    const dist=SN5(typeof q!=='undefined'?q:null).map(k=>{const r=rows.find(x=>x.v===k);return r||{c:0,p:0,v:k}});const mx=Math.max(1,...dist.map(d=>d.p));
     const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);
-    body='<div class="rt16"><div class="rt16-g">'+gauge16(avg(v),5)+'<div class="rt16-n"><b>'+avg(v).toFixed(1)+'</b><small>/ 5점</small></div></div><div class="rt16-d">'+dist.map(d=>'<button class="col16'+(hasF(q.id,d.v)?' on':'')+'" data-v="'+d.v+'"><span class="col16-p">'+Math.round(d.p)+'%</span><span class="col16-b"><i data-h="'+(d.p/mx*100).toFixed(1)+'%"></i></span><span class="col16-k">'+d.v+'점</span></button>').join('')+'</div></div>';
+    body='<div class="rt16"><div class="rt16-g">'+gauge16(avg(v),MX5(q))+'<div class="rt16-n"><b>'+avg(v).toFixed(1)+'</b><small>/ '+MX5(typeof q!=='undefined'?q:null)+'점</small></div></div><div class="rt16-d">'+dist.map(d=>'<button class="col16'+(hasF(q.id,d.v)?' on':'')+'" data-v="'+d.v+'"><span class="col16-p">'+Math.round(d.p)+'%</span><span class="col16-b"><i data-h="'+(d.p/mx*100).toFixed(1)+'%"></i></span><span class="col16-k">'+d.v+'점</span></button>').join('')+'</div></div>';
   }else if(q.type==='nps'){
     body='<div class="np16"><div class="np16-bar">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><div class="np16-l">'+rows.map(r=>'<button class="np16-c'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span><i class="dot16 sg-'+r.k+'"></i>'+r.k+'</span><b>'+Math.round(r.p)+'%</b><small>'+r.d+' · '+r.c+'명</small></button>').join('')+'</div></div>';
   }else if(isText){
@@ -5065,7 +5124,7 @@ function goTab(s,t){
 function tile17(q,s,F,all,i){
   const H=hlTitle(q,F,s),rows=rqRows(q,s,F,all),[,n]=countBy(F,q);let viz='';
   if(!n)viz='<p class="q2-empty">답이 없어요</p>';
-  else if(q.type==='rating'){const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mc17">'+[1,2,3,4,5].map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<span><i style="height:'+(r.p/mx*100).toFixed(0)+'%"'+(k>=4?' class="hi"':'')+'></i><small>'+k+'</small></span>'}).join('')+'</div>'}
+  else if(q.type==='rating'){const mx=Math.max(1,...rows.map(r=>r.p));viz='<div class="mc17">'+SN5(typeof q!=='undefined'?q:null).map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<span><i style="height:'+(r.p/mx*100).toFixed(0)+'%"'+(k>=4?' class="hi"':'')+'></i><small>'+k+'</small></span>'}).join('')+'</div>'}
   else if(q.type==='nps'){const v=F.map(r=>r.a[q.id]).filter(x=>x!=null);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);
     viz='<div class="np16-bar sm">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><div class="mt17">'+rows.map(r=>'<span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' '+Math.round(r.p)+'%</span>').join('')+'</div><div class="mc17 n11">'+cnt.map((c,k)=>'<span><i style="height:'+(c/mx*100).toFixed(0)+'%" class="'+(k>=9?'hi':k>=7?'mid':'')+'"></i><small>'+k+'</small></span>').join('')+'</div>'}
   else if(q.type==='short'||q.type==='long'){const L=uniqT(F,q).slice(0,12);viz='<div class="th16 sm">'+rows.slice(0,3).map(r=>'<span class="tc16">'+esc(r.k)+'<b>'+r.c+'</b></span>').join('')+'</div><div class="bb16 sm">'+L.map(r=>'<div class="bub16"><p>'+esc(r.a[q.id])+'</p></div>').join('')+'</div>'}
@@ -5091,7 +5150,7 @@ function mainViz(q,s,F,all){
     return '<div class="mv17h"><div class="mvl"><div class="big17"><b>'+avg(pk).toFixed(1)+'<em>개</em></b><small>한 사람이 고른 평균</small></div><div class="pk17">'+dist.map((c,k)=>'<div><span>'+(k===3?'4개 이상':(k+1)+'개')+'</span><i><u style="width:'+(c/mx*100).toFixed(0)+'%"></u></i><b>'+c+'명</b></div>').join('')+'</div></div><div class="mvr">'+barRows(q,rows)+'</div></div>'}
   if(q.type==='rating'){const v=A.map(r=>r.a[q.id]);const L={1:'별로예요',2:'아쉬워요',3:'보통이에요',4:'좋아요',5:'아주 좋아요'};
     const seg=[5,4,3,2,1].map(k=>{const r=rows.find(x=>x.v===k)||{p:0};return '<i class="rs'+k+'" style="flex:'+Math.max(.0001,r.p)+'" title="'+k+'점 '+Math.round(r.p)+'%"></i>'}).join('');
-    return '<div class="mv17h"><div class="mvl"><div class="hd17-g big">'+gauge16(avg(v),5)+'<b>'+avg(v).toFixed(1)+'<small>/ 5점</small></b></div><div class="rsb17">'+seg+'</div><p class="mvl-c">4점 이상 '+Math.round(v.filter(x=>x>=4).length/v.length*100)+'% · 2점 이하 '+Math.round(v.filter(x=>x<=2).length/v.length*100)+'%</p></div><div class="mvr">'+barRows(q,rows,{lab:L,noRank:true})+'</div></div>'}
+    return '<div class="mv17h"><div class="mvl"><div class="hd17-g big">'+gauge16(avg(v),MX5(q))+'<b>'+avg(v).toFixed(1)+'<small>/ '+MX5(typeof q!=='undefined'?q:null)+'점</small></b></div><div class="rsb17">'+seg+'</div><p class="mvl-c">4점 이상 '+Math.round(v.filter(x=>x>=4).length/v.length*100)+'% · 2점 이하 '+Math.round(v.filter(x=>x<=2).length/v.length*100)+'%</p></div><div class="mvr">'+barRows(q,rows,{lab:L,noRank:true})+'</div></div>'}
   if(q.type==='nps'){const v=A.map(r=>r.a[q.id]);const cnt=Array.from({length:11},(_,k)=>v.filter(x=>x===k).length);const mx=Math.max(1,...cnt);const sc=Math.round((v.filter(x=>x>=9).length-v.filter(x=>x<=6).length)/v.length*100);
     return '<div class="mv17h"><div class="mvl"><div class="big17"><b>'+(sc>0?'+':'')+sc+'</b><small>추천 점수 (−100 ~ +100)</small></div><div class="np16-bar">'+rows.map(r=>'<i class="sg-'+r.k+'" style="flex:'+Math.max(.0001,r.p)+'"></i>').join('')+'</div><p class="mvl-c">추천한 사람 비율에서 추천하지 않은 사람 비율을 뺀 값이에요</p></div>'+
       '<div class="mvr np17r"><div class="np17-l">'+rows.map(r=>'<button class="np16-c'+(hasF(q.id,r.v)?' on':'')+'" data-v="'+esc(r.v)+'"><span><i class="dot16 sg-'+r.k+'"></i>'+r.k+' <small>'+r.d+'</small></span><b>'+Math.round(r.p)+'%</b><small>'+r.c+'명</small></button>').join('')+'</div>'+
@@ -5179,7 +5238,7 @@ function drawQTab(s,F,q){
   const box=$('#tQ');if(!box)return;const i=s.qs.indexOf(q),[,n]=countBy(F,q),H=hlTitle(q,F,s);
   const modes=segModes(q,s);state.segm=state.segm||{};let mode=modes.find(m=>m.id===state.segm[q.id])||modes[0];
   const sv=segViz(q,s,F,mode);const ins=insights17(q,s,F,sv.ins);
-  const side=q.type==='rating'?'<div class="hd17-g">'+gauge16(n?avg(F.map(r=>r.a[q.id]).filter(x=>x!=null)):0,5)+'<b>'+(n?H.big.replace('점',''):'-')+'<small>/ 5점</small></b></div>'
+  const side=q.type==='rating'?'<div class="hd17-g">'+gauge16(n?avg(F.map(r=>r.a[q.id]).filter(x=>x!=null)):0,5)+'<b>'+(n?H.big.replace('점',''):'-')+'<small>/ '+MX5(typeof q!=='undefined'?q:null)+'점</small></b></div>'
     :q.type==='single'&&n?donut17(rqRows(q,s,F,s.res)[0].p)
     :H.big?'<div class="hd17-n"><b>'+H.big+'</b><small>'+H.sub+'</small></div>':'';
   box.innerHTML='<section class="top17"><div class="hd17-x"><div class="c16-t"><span class="c16-no">Q'+(i+1)+'</span><span class="c16-ty">'+typeName(q)+'</span><span class="c16-n">'+n+'명 답함</span></div><p class="c16-q">'+esc(q.title||'(제목 없음)')+'</p><h2 class="hd17-h">'+H.h+'</h2></div>'+stats17(q,s,F)+'</section>'+
@@ -5457,7 +5516,7 @@ function mountChat(host,s,opt={}){
     let h='';
     if(q.type==='single')h='<div class="ct-hint">하나만 골라 주세요<span class="ct-err"></span></div><div class="ct-ch end">'+chips+'</div><div class="ct-ch end ct-row2">'+skip+'<button class="ct-go" id="ctSend" disabled>보내기</button></div>';
     else if(q.type==='multi')h='<div class="ct-hint">여러 개를 골라도 돼요<span class="ct-err"></span></div><div class="ct-ch end">'+chips+'</div><div class="ct-ch end ct-row2">'+skip+'<button class="ct-go" id="ctSend" disabled>다 골랐어요</button></div>';
-    else if(q.type==='rating')h='<div class="ct-hint">별을 눌러 주세요 · 5점이 가장 좋아요<span class="ct-err"></span></div><div class="ct-ch end"><span class="ct-stars">'+[1,2,3,4,5].map(n=>'<button data-n="'+n+'" aria-label="'+n+'점">★</button>').join('')+'</span></div><div class="ct-ch end ct-row2">'+skip+'<button class="ct-go" id="ctSend" disabled>보내기</button></div>';
+    else if(q.type==='rating')h='<div class="ct-hint">별을 눌러 주세요 · '+MX5(q)+'점이 가장 좋아요<span class="ct-err"></span></div><div class="ct-ch end"><span class="ct-stars">'+SN5(typeof q!=='undefined'?q:null).map(n=>'<button data-n="'+n+'" aria-label="'+n+'점">★</button>').join('')+'</span></div><div class="ct-ch end ct-row2">'+skip+'<button class="ct-go" id="ctSend" disabled>보내기</button></div>';
     else if(q.type==='nps')h='<div class="ct-hint">0점 전혀 아니에요 · 10점 꼭 추천할래요<span class="ct-err"></span></div><div class="ct-nps">'+Array.from({length:11},(_,n)=>'<button data-n="'+n+'">'+n+'</button>').join('')+'</div><div class="ct-ch end ct-row2">'+skip+'<button class="ct-go" id="ctSend" disabled>보내기</button></div>';
     else h='<div class="ct-hint">'+(q.type==='long'?'줄을 바꾸려면 Shift+Enter':'Enter로 보내요')+'<span class="ct-err"></span></div><div class="ct-tx">'+(q.type==='long'?'<textarea id="tx" rows="1" placeholder="여기에 적어 주세요"></textarea>':'<input id="tx" placeholder="여기에 적어 주세요" autocomplete="off">')+'<button class="ct-send" id="ctSend" aria-label="보내기">'+ic('arrowUp',18,2.4)+'</button>'+skip+'</div>';
     inp.innerHTML=h;inp.querySelector('.ct-hint,.ct-ch,.ct-nps,.ct-tx')&&inp.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:E.out});
@@ -5935,7 +5994,7 @@ drawQTab=function(s,F,q){
     else if(/답한 사람|남긴 의견/.test(lab))h=area22(F,q);
     else if(/건너뛴|답한 비율/.test(lab))h=seg22([[n,'답함',/답한/.test(lab)],[sk,'건너뜀',/건너뛴/.test(lab)]],'답함 <strong>'+n+'</strong> · 건너뜀 <strong>'+sk+'</strong>');
     else if(/고른 수/.test(lab)){const k=A.map(r=>(r.a[q.id]||[]).length);h=cols22([1,2,3,4].map(x=>k.filter(y=>x===4?y>=4:y===x).length),['1개','2개','3개','4+'],Math.min(3,Math.round(val)-1))}
-    else if(/^평균$/.test(lab)){const v=A.map(r=>r.a[q.id]);h=cols22([1,2,3,4,5].map(k=>v.filter(x=>x===k).length),['1','2','3','4','5'],Math.round(val)-1)}
+    else if(/^평균$/.test(lab)){const v=A.map(r=>r.a[q.id]);h=cols22(SN5(typeof q!=='undefined'?q:null).map(k=>v.filter(x=>x===k).length),SN5(typeof q!=='undefined'?q:null).map(String),Math.round(val)-1)}
     else if(/4점 이상|2점 이하/.test(lab)){const v=A.map(r=>r.a[q.id]),g=v.filter(x=>x>=4).length,b=v.filter(x=>x<=2).length;h=seg22([[b,'1~2점',/2점 이하/.test(lab)],[n-g-b,'3점',false],[g,'4~5점',/4점 이상/.test(lab)]],'1~2점 <strong>'+pct22(b/Math.max(1,n)*100)+'</strong> · 4~5점 <strong>'+pct22(g/Math.max(1,n)*100)+'</strong>')}
     else if(/^추천 \(|^비추천/.test(lab)){const v=A.map(r=>r.a[q.id]),pr=v.filter(x=>x>=9).length,de=v.filter(x=>x<=6).length;h=seg22([[de,'비추천',/^비추천/.test(lab)],[n-pr-de,'중립',false],[pr,'추천',/^추천 \(/.test(lab)]],'비추천 <strong>'+de+'</strong> · 중립 <strong>'+(n-pr-de)+'</strong> · 추천 <strong>'+pr+'</strong>명')}
     else if(/추천 점수/.test(lab))h=gauge22(val);
@@ -6280,12 +6339,18 @@ function pv26(){
   if(!n){body='<div class="pv26-e"><div class="sk26"><i style="width:72%"></i><i style="width:48%"></i><i style="width:30%"></i></div><p>응답이 들어오면 여기에서 바로 결과가 보여요.<br>미리 보려면 위쪽 「응답 화면」에서 직접 답해 보세요.</p></div>'}
   else if(hasOpts(q.type)){const R=rqRows(q,s,F,s.res),mx=Math.max(...R.map(r=>r.p),1);
     body='<div class="pv26-b">'+R.slice(0,rows).map((r,i)=>'<div class="pr26'+(i===0?' top':'')+'"><span class="pk26">'+(KEY26[q.opts.indexOf(r.k)]||'')+'</span><span class="pl26">'+esc(r.k)+'</span><span class="pt26"><i style="width:'+(r.p/mx*100).toFixed(1)+'%"></i></span><b>'+Math.round(r.p)+'%</b></div>').join('')+(R.length>rows?'<p class="pm26">외 '+(R.length-rows)+'개 보기</p>':'')+'</div>'}
-  else if(q.type==='rating'||q.type==='nps'){const v=A.map(r=>r.a[q.id]),mxv=q.type==='nps'?10:5,mn=q.type==='nps'?0:1,c={};v.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c),1);
-    const big=q.type==='nps'?(()=>{const p=v.filter(x=>x>=9).length,d=v.filter(x=>x<=6).length;return Math.round((p-d)/v.length*100)+'<small>점</small>'})():(avg(v).toFixed(1)+'<small>/ 5</small>');
+  else if(q.type==='rating'||q.type==='nps'){const v=A.map(r=>r.a[q.id]),mxv=q.type==='nps'?10:MX5(q),mn=q.type==='nps'?0:1,c={};v.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c),1);
+    const big=q.type==='nps'?(()=>{const p=v.filter(x=>x>=9).length,d=v.filter(x=>x<=6).length;return Math.round((p-d)/v.length*100)+'<small>점</small>'})():(avg(v).toFixed(1)+'<small>/ '+MX5(q)+'</small>');
     body='<div class="pv26-r"><div class="pv26-big"><b>'+big+'</b><span>'+(q.type==='nps'?'추천 점수':'평균')+'</span></div><div class="pc26">'+Array.from({length:mxv-mn+1},(_,i)=>{const k=i+mn;return '<span><i style="height:'+Math.max(4,(c[k]||0)/m*100)+'%"></i><em>'+k+'</em></span>'}).join('')+'</div></div>'}
   else{const T=A.map(r=>String(r.a[q.id])).filter(Boolean).slice(-Math.max(1,Math.min(3,rows-1))).reverse();
     body='<div class="pv26-t">'+T.map(t=>'<p>“'+esc(t)+'”</p>').join('')+'</div>'}
   P.innerHTML=head+body;
+  /* 남는 높이를 그래프가 채우게 */
+  const ex=Math.max(0,room-P.scrollHeight/z);
+  if(ex>8){const pc=$('.pc26',P);if(pc)pc.style.height=Math.min(280,64+ex)+'px';
+    const pr=$$('.pr26',P);if(pr.length){const h=Math.min(48,26+ex/pr.length);pr.forEach(r=>{r.style.height=h+'px';r.style.marginTop=Math.min(8,4+ex/pr.length/6)+'px'});const th=Math.min(16,8+ex/pr.length/4);$$('.pt26',P).forEach(x=>x.style.height=th+'px')}
+    const tp=$$('.pv26-t p',P);if(tp.length){const more=A.map(r=>String(r.a[q.id])).filter(Boolean).reverse().slice(0,Math.max(tp.length,Math.floor((room-52)/44)));$('.pv26-t',P).innerHTML=more.map(t=>'<p>“'+esc(t)+'”</p>').join('')}
+    if(!n){const e=$('.pv26-e',P);if(e)e.style.minHeight=(room-52)+'px'}}
   const g=$('.pv26-go',P);if(g)g.onclick=()=>{go('results',s.id);setTimeout(()=>goTab(S(s.id),q.id),350)};
 }
 (function(){let t=0;const go=()=>{const B=$('#blocks');if(B&&!B._o26){B._o26=1;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(pv26,40)}).observe(B,{attributes:true,subtree:true,attributeFilter:['class']})}};
@@ -6338,6 +6403,122 @@ function info26(s,P){
     '<div class="thb26"><span class="thv26" style="background:'+(th.cover?'url(\''+th.cover+'\') center/cover':th.ac)+'"></span><div><b>'+esc(th.name)+' 디자인</b><span>'+esc(ly.name)+' · '+esc(th.tag||'')+'</span></div><button class="btn sm" data-a="th" type="button">디자인 바꾸기</button></div></div>');
   $('[data-a=ck]',P).onclick=()=>checkSheet(s);$('[data-a=th]',P).onclick=()=>openThemes();
 }
+
+/* ========= v27 · 약관·정책 페이지, 개발자 정보, 설문지 내보내기, 미리보기 창(PC 브라우저·작은 휴대폰), 모인 답 크게 ========= */
+
+const DEV27={name:'조우빈',org:'한국외국어대학교 차이나데이터큐레이션전공',mail:'kevinjo1018@hufs.ac.kr'};
+
+/* ---- 약관·정책 ---- */
+const LEGAL27=[
+ {id:'terms',t:'이용약관',d:'2026년 12월 9일부터 적용',b:[
+  ['제1조 목적','이 약관은 Askly(이하 ‘서비스’)가 제공하는 설문 만들기·응답 받기·결과 보기 기능을 이용할 때 이용자와 서비스 운영자 사이의 권리, 의무, 책임을 정합니다.'],
+  ['제2조 용어','‘이용자’는 서비스에서 설문을 만드는 사람, ‘응답자’는 공유된 링크로 설문에 답하는 사람을 말합니다. ‘설문’은 이용자가 만든 문항·보기·디자인 설정을, ‘응답’은 응답자가 남긴 답을 말합니다.'],
+  ['제3조 서비스 내용','서비스는 ① AI 문항 만들기 ② 설문 편집과 디자인 ③ 링크·QR 코드 공유 ④ 응답 집계와 분석 ⑤ 결과·설문지 내보내기 기능을 무료로 제공합니다. 로그인하지 않으면 설문과 응답은 이용자의 브라우저에만 저장되고, 다른 사람에게 응답을 받으려면 Google 계정으로 로그인해야 합니다.'],
+  ['제4조 이용자의 의무','이용자는 ① 다른 사람의 개인정보를 동의 없이 묻거나 모으는 설문 ② 특정인을 비방하거나 차별·혐오를 부추기는 설문 ③ 법령이나 학교 규정에 어긋나는 내용을 만들거나 공유해서는 안 됩니다. 설문 내용과 받은 응답의 관리 책임은 그 설문을 만든 이용자에게 있습니다.'],
+  ['제5조 AI 기능','AI가 만든 문항과 요약은 참고용 초안입니다. 이용자는 공유하기 전에 문항이 정확하고 공정한지 직접 확인해야 하며, ‘문항 점검’ 결과도 판단을 돕는 안내일 뿐입니다.'],
+  ['제6조 서비스 변경과 중단','서비스는 학습·연구 목적으로 운영되는 개인 프로젝트입니다. 기능은 미리 알리고 바뀌거나 멈출 수 있으며, 서버 점검이나 외부 서비스(Supabase, Google, AI 모델) 문제로 잠시 쓸 수 없을 수 있습니다.'],
+  ['제7조 책임의 한계','서비스는 무료로 제공되며, 이용자가 서비스를 통해 얻은 결과를 바탕으로 내린 판단에 대해서는 책임지지 않습니다. 다만 운영자의 고의나 중대한 잘못으로 생긴 손해는 예외로 합니다.'],
+  ['제8조 문의','약관에 관한 문의는 아래 개발자 이메일로 보내 주세요.']]},
+ {id:'privacy',t:'개인정보 처리방침',d:'2026년 12월 9일부터 적용',b:[
+  ['1. 모으는 정보','• 이용자: Google 로그인 시 이메일 주소, 이름, 프로필 사진 주소\n• 응답자: 이름·연락처를 따로 받지 않으며, 응답 내용과 응답한 시각, 응답에 걸린 시간만 저장해요\n• 공통: 화면 모드, 최근 본 설문 같은 설정은 이용자의 브라우저(로컬 저장소)에만 남아요'],
+  ['2. 쓰는 목적','로그인 확인, 설문과 응답 저장·집계, 성의 없어 보이는 응답 걸러내기, 서비스 오류 확인에만 씁니다. 광고나 마케팅에는 쓰지 않습니다.'],
+  ['3. 보관 기간','설문과 응답은 이용자가 직접 지우거나 계정을 지울 때까지 보관하고, 지우면 바로 파기합니다. 로그인하지 않은 상태의 데이터는 서버에 보내지 않습니다.'],
+  ['4. 맡기는 곳','• Supabase: 계정 확인과 설문·응답 저장\n• Google: 로그인(OAuth)\n• AI 모델 제공사: AI 문항 만들기를 누를 때 입력한 주제와 문항만 보내며, 응답 내용은 보내지 않아요'],
+  ['5. 이용자의 권리','이용자는 언제든 자신의 설문·응답을 내려받거나 지울 수 있고, 로그아웃으로 동기화를 멈출 수 있습니다. 응답자는 설문을 만든 이용자에게 자신의 응답을 지워 달라고 요청할 수 있습니다.'],
+  ['6. 설문을 만드는 이용자에게','설문에서 학번·전화번호 같은 개인정보를 물을 때는 응답자에게 목적과 보관 기간을 먼저 알리고 동의를 받아야 합니다. 서비스의 문항 점검은 개인정보를 묻는 문항을 찾아 알려 드려요.'],
+  ['7. 개인정보 담당','아래 개발자가 개인정보 보호 책임을 맡습니다.']]},
+ {id:'policy',t:'서비스 운영 정책',d:'2026년 12월 9일부터 적용',b:[
+  ['설문 공개 범위','공유 링크를 아는 사람만 설문에 답할 수 있어요. 검색 엔진에는 노출되지 않으며, 결과 화면은 설문을 만든 이용자만 볼 수 있어요.'],
+  ['응답 품질','너무 빨리 끝낸 응답, 모든 문항에 같은 번호를 고른 응답, 필수 문항을 절반 넘게 비운 응답은 ‘성의 없어 보이는 응답’으로 표시돼요. 이용자가 직접 빼고 보거나 다시 넣을 수 있고, 원래 응답은 지워지지 않아요.'],
+  ['결과 해석','결과에 함께 보이는 오차범위와 ‘의미 있는 차이’ 판정은 95% 신뢰 수준을 기준으로 한 참고 값이에요. 응답자가 무작위로 뽑히지 않은 설문이라면 실제 차이와 다를 수 있어요.'],
+  ['금지하는 설문','다른 사람의 계정·비밀번호·금융 정보를 묻는 설문, 사칭·피싱 목적 설문, 차별·혐오·괴롭힘을 담은 설문은 발견하면 공유를 막을 수 있어요.'],
+  ['신고와 문의','문제가 있는 설문을 보거나 서비스에 오류가 있으면 아래 이메일로 알려 주세요. 확인 후 이메일로 답장드려요.']]}];
+function devCard27(){return '<div class="dev27"><span class="dv27-ic">'+ic('users',16)+'</span><div><b>개발자 '+DEV27.name+'</b><span>'+DEV27.org+'</span></div><a href="mailto:'+DEV27.mail+'">'+DEV27.mail+'</a></div>'}
+function legalSheet(id='terms'){
+  const body='<div class="lg27"><nav>'+LEGAL27.map(L=>'<button data-l="'+L.id+'">'+L.t+'</button>').join('')+'</nav><article id="lgA"></article></div>';
+  sheet('약관 및 정책',body,{wide:true,onMount:sh=>{
+    const show=k=>{const L=LEGAL27.find(x=>x.id===k)||LEGAL27[0];$$('.lg27 nav button',sh).forEach(b=>b.classList.toggle('on',b.dataset.l===L.id));
+      $('#lgA',sh).innerHTML='<h3>'+L.t+'</h3><p class="lgd">'+L.d+'</p>'+L.b.map(([h,p])=>'<section><h4>'+h+'</h4><p>'+esc(p).replace(/\n/g,'<br>')+'</p></section>').join('')+devCard27();$('#lgA',sh).scrollTop=0};
+    $$('.lg27 nav button',sh).forEach(b=>b.onclick=()=>show(b.dataset.l));show(id)}});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();legalSheet(a.dataset.legal)}});
+
+/* ---- 설문지 내보내기 ---- */
+function surveyText27(s){return (s.title||'제목 없는 설문')+'\n'+(s.desc?unpackDesc(s.desc).d+'\n':'')+'\n'+s.qs.map((q,i)=>(i+1)+'. '+q.title+(q.req?' (필수)':'')+' ['+TYPES[q.type].name+']'+(hasOpts(q.type)?'\n'+q.opts.map((o,k)=>'   '+KEY26[k]+') '+o).join('\n'):q.type==='rating'?'\n   ★ 1~'+(q.max||5)+'점':q.type==='nps'?'\n   0~10점':'\n   ____________________')).join('\n\n')}
+function dl27(name,mime,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fname27=s=>(s.title||'설문').replace(/[\\/:*?"<>|]/g,'').slice(0,40);
+function printSurvey27(s){
+  const d=s.desc?unpackDesc(s.desc).d:'';
+  const q=s.qs.map((q,i)=>{let a='';
+    if(hasOpts(q.type))a='<ul class="'+(q.type==='multi'?'sq':'')+'">'+q.opts.map(o=>'<li><i></i>'+esc(o)+'</li>').join('')+'</ul>'+(q.type==='multi'?'<p class="h">여러 개 고를 수 있어요</p>':'');
+    else if(q.type==='rating')a='<div class="st">'+Array.from({length:q.max||5},(_,k)=>'<span>☆<em>'+(k+1)+'</em></span>').join('')+'</div>';
+    else if(q.type==='nps')a='<div class="np">'+Array.from({length:11},(_,k)=>'<span>'+k+'</span>').join('')+'</div><p class="h np2"><span>전혀 아니에요</span><span>매우 그래요</span></p>';
+    else a='<div class="ln"></div>'+(q.type==='long'?'<div class="ln"></div><div class="ln"></div>':'');
+    return '<section><h3><b>'+(i+1)+'</b>'+esc(q.title)+(q.req?'<em>필수</em>':'')+'</h3>'+a+'</section>'}).join('');
+  const html='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(s.title||'설문')+'</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>'+
+   '@page{size:A4;margin:18mm 16mm}body{font-family:Pretendard,system-ui,sans-serif;color:#1F1E1D;margin:0}header{border-bottom:2px solid #D97757;padding-bottom:12px;margin-bottom:18px}header h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:#6B6966;font-size:13px}header .m{margin-top:8px;font-size:11.5px;color:#8B8985}'+
+   'section{break-inside:avoid;margin:0 0 16px}h3{display:flex;gap:8px;align-items:baseline;font-size:14.5px;margin:0 0 8px}h3 b{color:#D97757}h3 em{font-style:normal;font-size:10.5px;color:#D97757;border:1px solid #D97757;border-radius:4px;padding:0 4px}'+
+   'ul{list-style:none;margin:0;padding:0 0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px}li{display:flex;align-items:center;gap:8px}li i{width:12px;height:12px;border:1.5px solid #8B8985;border-radius:50%}ul.sq li i{border-radius:3px}'+
+   '.h{margin:6px 0 0 20px;font-size:11px;color:#8B8985}.st{padding-left:20px;display:flex;gap:14px;font-size:22px;color:#8B8985}.st span{display:flex;flex-direction:column;align-items:center}.st em{font-style:normal;font-size:10px}'+
+   '.np{padding-left:20px;display:flex;gap:6px}.np span{width:26px;height:26px;border:1.5px solid #8B8985;border-radius:6px;display:grid;place-items:center;font-size:12px}.np2{display:flex;justify-content:space-between;width:340px}'+
+   '.ln{margin:14px 0 0 20px;border-bottom:1px solid #B7B3AD}footer{margin-top:24px;padding-top:10px;border-top:1px solid #E5E2DC;font-size:10.5px;color:#8B8985;display:flex;justify-content:space-between}</style></head><body>'+
+   '<header><h1>'+esc(s.title||'제목 없는 설문')+'</h1>'+(d?'<p>'+esc(d)+'</p>':'')+'<div class="m">문항 '+s.qs.length+'개 · 약 '+Math.max(1,Math.round(s.qs.length*.4))+'분 · 이름은 남지 않아요</div></header>'+q+
+   '<footer><span>Askly로 만든 설문지</span><span>응답해 주셔서 고맙습니다</span></footer></body></html>';
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();
+  const go=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)};
+  f.onload=()=>setTimeout(go,350);setTimeout(()=>{if(document.body.contains(f)&&!f._p){f._p=1}},2000);
+  toast('인쇄 창에서 ‘PDF로 저장’을 고르면 파일로 저장돼요');
+}
+function importSurvey27(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t),src=j.survey||j;if(!Array.isArray(src.qs))throw 0;
+    const s={id:uid(),title:(src.title||'불러온 설문'),desc:src.desc||'',qs:src.qs.map(q=>({...q,id:uid()})),res:[],starts:0,created:Date.now(),updated:Date.now(),theme:src.theme,layout:src.layout};
+    DB.surveys.unshift(s);persist();go('edit',s.id);toast('‘'+s.title+'’ 설문을 불러왔어요')}catch(e){toast('Askly 설문 파일이 아니에요')}})};inp.click();
+}
+function exportMenu27(btn,s){
+  menu(btn,[
+    {ic:'printer',t:'설문지 인쇄·PDF로 저장',s:'종이 설문지 모양으로 뽑아요',fn:()=>printSurvey27(s)},
+    {ic:'download',t:'설문 파일(.json) 내려받기',s:'다른 기기에서 그대로 불러올 수 있어요',fn:()=>{dl27(fname27(s)+'.askly.json','application/json',JSON.stringify({app:'Askly',v:1,survey:{title:s.title,desc:s.desc,qs:s.qs,theme:s.theme,layout:s.layout}},null,2));toast('설문 파일을 내려받았어요')}},
+    {ic:'file',t:'문항 목록 엑셀(CSV) 내려받기',s:'번호·질문·종류·보기를 한 줄씩',fn:()=>{const rows=[['번호','질문','종류','필수','보기']].concat(s.qs.map((q,i)=>[i+1,q.title,TYPES[q.type].name,q.req?'예':'아니요',hasOpts(q.type)?q.opts.join(' / '):q.type==='rating'?'1~'+(q.max||5)+'점':q.type==='nps'?'0~10점':'']));
+      dl27(fname27(s)+'_문항.csv','text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'));toast('문항 목록을 내려받았어요')}},
+    {ic:'copy',t:'문항을 글로 복사',s:'메신저·문서에 바로 붙여 넣어요',fn:()=>{navigator.clipboard&&navigator.clipboard.writeText(surveyText27(s)).then(()=>toast('문항을 복사했어요'),()=>toast('복사하지 못했어요'))}},
+    '-',
+    {ic:'file',t:'설문 파일 불러오기',s:'.json 파일로 새 설문 만들기',fn:importSurvey27}],{alignRight:true});
+}
+const _renderEditor27=renderEditor;
+renderEditor=function(){_renderEditor27.apply(this,arguments);
+  const g=$('#gfB');if(g&&!$('#eExp')){g.insertAdjacentHTML('afterend','<button class="btn sm" id="eExp" title="설문지 내보내기">'+ic('download',15)+'설문 내보내기</button>');
+    $('#eExp').onclick=e=>{e.stopPropagation();exportMenu27(e.currentTarget,S(state.sid))};if(typeof fitToolbar==='function')fitToolbar()}};
+
+/* ---- 응답 화면 미리보기: PC는 실제 브라우저 창처럼, 휴대폰은 화면에 맞는 크기로 ---- */
+function wrapPC27(){
+  const st=$('#rsStage');if(!st)return;const h=$('#rsH',st);if(!h||h.parentElement!==st)return;
+  const s=S(window._rs27||state.sid)||{};const w=document.createElement('div');w.className='bw27';
+  w.innerHTML='<div class="bw27-top"><span class="bw27-dots"><i></i><i></i><i></i></span><div class="bw27-tab"><span class="bw27-fav">'+ic('askly',12,2.2)+'</span><b>'+esc(s.title||'설문')+'</b><em>✕</em></div></div>'+
+    '<div class="bw27-bar"><span class="bw27-nav">'+'<i class="bw27-a">‹</i><i class="bw27-a">›</i>'+ic('refresh',14)+'</span><div class="bw27-url">'+ic('lock',12)+'<span>woobin-1018.github.io<em>/Askly/?s='+esc(String(s.id||'').slice(0,8))+'</em></span></div></div>';
+  st.insertBefore(w,h);w.appendChild(h);h.classList.add('bw27-pg');
+}
+(function(){setInterval(()=>{const st=$('#rsStage');if(st&&!st._o27){st._o27=1;new MutationObserver(wrapPC27).observe(st,{childList:true});wrapPC27()}},400)})();
+
+/* ---- 홈 아래 줄: 약관·정책 링크 + 개발자 ---- */
+function foot27(){const f=$('.hfoot');if(!f||f._27)return;f._27=1;
+  f.innerHTML='Askly · 설문 생성·집계기<i>·</i><a href="#" data-legal="terms">이용약관</a><i>·</i><a href="#" data-legal="privacy"><b>개인정보 처리방침</b></a><i>·</i><a href="#" data-legal="policy">운영 정책</a><i>·</i>개발 '+DEV27.name+' ('+DEV27.org+')<i>·</i><a href="mailto:'+DEV27.mail+'">'+DEV27.mail+'</a>'}
+setInterval(foot27,600);
+
+const _openRespond27=openRespond;openRespond=function(id){window._rs27=id;return _openRespond27.apply(this,arguments)};
+
+/* ---- 별점 개수 바꾸기 (3~10개) ---- */
+function MX5(q){return (q&&q.type==='rating'&&q.max)||5}
+function SN5(q){return Array.from({length:MX5(q)},(_,i)=>i+1)}
+const _deco27=deco26;
+deco26=function(){_deco27();const s=S(state.sid),B=$('#blocks');if(!s||!B)return;
+  $$('.blk',B).forEach(el=>{const q=s.qs.find(x=>x.id===el.dataset.id);if(!q||q.type!=='rating'||$('.sn27',el))return;
+    const top=$('.top',el);const box=document.createElement('div');box.className='sn27';
+    const draw=()=>{const m=MX5(q);box.innerHTML='<span class="sn27-st">'+'★'.repeat(m)+'</span><span class="sn27-c"><em>별 개수</em><button data-d="-1" aria-label="별 줄이기"'+(m<=3?' disabled':'')+'>−</button><b>'+m+'개</b><button data-d="1" aria-label="별 늘리기"'+(m>=10?' disabled':'')+'>+</button></span>';
+      $$('button',box).forEach(b=>b.onclick=e=>{e.stopPropagation();touch();q.max=Math.min(10,Math.max(3,MX5(q)+(+b.dataset.d)));draw();if(pvCtl)pvCtl.goto(s.qs.indexOf(q));pv26()})};
+    draw();const old=[...el.children].find(c=>c!==top&&c.classList&&!c.classList.contains('bot')&&!c.classList.contains('hdl')&&/★/.test(c.textContent));
+    if(old)old.replaceWith(box);else top.after(box)})};
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
