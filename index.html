@@ -2747,6 +2747,7 @@ body.guest25 #sBell .bdg,body.guest25 #bellN{display:none!important}
 .af27 dd{margin:0;font-size:12.5px;font-weight:600;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .af27 dd a{color:var(--ac,#D97757);text-decoration:none;font-weight:700}
 .anote{white-space:nowrap}
+body.guest25 .hs22{display:none!important}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -6552,6 +6553,23 @@ function fitPhone27(){
   const cap=$('.rs-cap',st);if(cap)cap.textContent='아이폰 18 Pro Max 화면(440×956) 기준이에요 · 실제 휴대폰으로 열려면 ‘휴대폰으로 열기’를 눌러 주세요';
 }
 (function(){setInterval(()=>{const st=$('#rsStage');if(st&&!st._o27b){st._o27b=1;new MutationObserver(()=>requestAnimationFrame(fitPhone27)).observe(st,{childList:true});fitPhone27()}},400);addEventListener('resize',()=>requestAnimationFrame(fitPhone27))})();
+
+/* ---- 로그아웃 상태: 설문 만들기는 로그인 후에, 내 설문 목록은 비워 두기 ---- */
+function loginGate27(what){
+  popup({title:what||'설문을 만들려면 로그인해 주세요',desc:'로그인하면 설문을 만들고 결과를 볼 수 있어요.',ok:'Google로 로그인',cancel:'닫기',onOk:()=>AUTH.login()});
+}
+const gateFn27=(fn,msg)=>function(){if(isGuest27()){loginGate27(msg);return}return fn.apply(this,arguments)};
+newBlank=gateFn27(newBlank);
+createFromTopic=gateFn27(createFromTopic);
+importSurvey27=gateFn27(importSurvey27,'설문을 불러오려면 로그인해 주세요');
+const _go27=go;
+go=function(v,id){if(isGuest27()&&(v==='edit'||v==='results')){loginGate27(v==='edit'?'설문을 만들려면 로그인해 주세요':'결과를 보려면 로그인해 주세요');if(state.view!=='home')_go27('home');return}return _go27.apply(this,arguments)};
+const hideList27=fn=>function(){if(!isGuest27())return fn.apply(this,arguments);const keep=DB.surveys;DB.surveys=[];try{return fn.apply(this,arguments)}finally{DB.surveys=keep}};
+renderSide=hideList27(renderSide);renderHome=hideList27(renderHome);
+if(typeof drawHomeList==='function')drawHomeList=hideList27(drawHomeList);
+(function(){let g=null;setInterval(()=>{const now=isGuest27();if(now===g)return;g=now;
+  if(now&&(state.view==='edit'||state.view==='results'))_go27('home');
+  renderSide();if(state.view==='home')renderHome()},600)})();
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
