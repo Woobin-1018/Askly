@@ -2717,8 +2717,6 @@ body.guest25 .sc16-st,body.guest25 #stC,body.guest25 .stc,body.guest25 .sc-st,bo
 .bw27 > .bw27-pg > .rs{height:100%}
 
 /* v27 · 휴대폰 미리보기 크기 */
-.rs-stage .phone{height:min(74vh,650px)!important;width:calc(min(74vh,650px) * .48)!important;border-radius:40px;padding:9px}
-.rs-stage .phone .scr{border-radius:31px}
 
 
 .rs-stage:has(.bw27){display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 40px 24px;background:var(--bg,#F3F1EC)}
@@ -2734,6 +2732,21 @@ body.guest25 .sc16-st,body.guest25 #stC,body.guest25 .stc,body.guest25 .sc-st,bo
 .rs.small .stars:has(> :nth-child(6)) button{font-size:26px}
 .rs.small .stars:has(> :nth-child(8)) button{font-size:21px}
 .rs .stars{flex-wrap:wrap}
+
+.nb27{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 22px;text-align:center;color:var(--t3);width:280px}
+.nb27 svg{color:var(--t4)}.nb27 b{font-size:14.5px;font-weight:700;color:var(--t1)}.nb27 span{font-size:12.5px;font-weight:500;line-height:1.5}
+body.guest25 #sBell .bdg,body.guest25 #bellN{display:none!important}
+.rs-stage .phone{box-sizing:border-box}
+/* 계정 메뉴 아래 개발자 정보: 줄바꿈 없이 항목별로 */
+.afoot{padding:12px 12px 4px}
+.af27-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.af27-h b{font-size:13px;font-weight:800;color:var(--t1)}
+.af27-h a{font-size:12px;font-weight:700;color:var(--t3);text-decoration:none}.af27-h a:hover{color:var(--t1)}
+.af27{display:grid;grid-template-columns:44px minmax(0,1fr);gap:5px 8px;margin:0}
+.af27 dt{font-size:12px;font-weight:600;color:var(--t3)}
+.af27 dd{margin:0;font-size:12.5px;font-weight:600;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.af27 dd a{color:var(--ac,#D97757);text-decoration:none;font-weight:700}
+.anote{white-space:nowrap}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -4361,10 +4374,10 @@ function openAcct(anchor){
   m.innerHTML=
    '<div class="ah">'+ava+'<div class="at"><b>'+(u?esc(u.name):'게스트')+'</b><small>'+(u?esc(u.email):'로그인하지 않았어요')+'</small></div></div>'+
    (u?'<div class="async"><i></i>설문이 Google 계정에 저장되고 있어요</div>'
-     :'<button class="aglog" id="aLogin">'+GLOGO+'<span>Google로 로그인</span></button><p class="anote">로그인하면 설문이 계정에 저장되고, 다른 기기에서도 이어서 볼 수 있어요</p>')+
+     :'<button class="aglog" id="aLogin">'+GLOGO+'<span>Google로 로그인</span></button><p class="anote">로그인하면 다른 기기에서도 이어서 볼 수 있어요</p>')+
    '<div class="arow"><span class="al">'+ic(dark?'moon':'sun',16)+'화면 모드</span><div class="aseg" id="aSeg"><button data-m="light" class="'+(dark?'':'on')+'">밝게</button><button data-m="dark" class="'+(dark?'on':'')+'">어둡게</button></div></div>'+
    (u?'<button class="aitem" id="aOut">'+ic('logout',16)+'<span>로그아웃</span></button>':'')+
-   '<div class="afoot">Askly 1.0 · 개발 조우빈 (한국외국어대학교 차이나데이터큐레이션전공) · kevinjo1018@hufs.ac.kr</div>';
+   '<div class="afoot"><div class="af27-h"><b>Askly 1.0</b><a href="#" data-legal="terms">약관 및 정책 ›</a></div><dl class="af27"><dt>개발</dt><dd>조우빈</dd><dt>학교</dt><dd>한국외국어대학교</dd><dt>전공</dt><dd>차이나데이터큐레이션전공</dd><dt>이메일</dt><dd><a href="mailto:kevinjo1018@hufs.ac.kr">kevinjo1018@hufs.ac.kr</a></dd></dl></div>';
   const r=anchor.getBoundingClientRect();
   if(isMini()){m.style.left=(r.right+10)+'px';m.style.top=Math.max(8,r.bottom-m.offsetHeight)+'px'}
   else{m.style.left=r.left+'px';m.style.top=(r.top-m.offsetHeight-8)+'px'}
@@ -6142,8 +6155,9 @@ checkQs=function(s){
   const out=_checkQs25(s).filter(it=>!(it.kind==='유도 질문'&&/(좋은|좋았던|나쁜|아쉬운) 점/.test((s.qs[it.qi]||{}).title||'')));
   s.qs.forEach((q,i)=>{const t=(q.title||'').trim(),no=i+1;if(!t)return;
     /* 물음표로 끝나는지 (객관식·별점·추천 점수만) */
-    if(!isTextQ(q)&&!/[?？]$/.test(t)){const ok=/(나요|까요|가요|습니까|니까|은지요|는지요|세요|예요|이에요|어요|아요)$/.test(t)&&!/주세요$/.test(t);
-      out.push({no,qi:i,kind:'물음표 없음',level:'orange',why:ok?'묻는 말인데 물음표가 빠졌어요. 물음표가 있으면 응답자가 질문이라는 걸 바로 알아요.':'‘~해 주세요’ 같은 부탁보다 ‘~하시나요?’처럼 묻는 말이 응답자에게 더 자연스러워요.',fix:ok?t+'?':'',act:ok?'title':null})}
+    if(!isTextQ(q)&&!/[?？]$/.test(t)){const ok=/(나요|까요|가요|습니까|은지요|는지요|인가요|던가요)$/.test(t);
+      /* ‘모두 골라 주세요’처럼 부탁하는 문장은 물음표가 없어도 자연스러워서 묻는 말(~나요·~까요)에만 표시 */
+      if(ok)out.push({no,qi:i,kind:'물음표 없음',level:'orange',why:'묻는 말인데 물음표가 빠졌어요. 물음표가 있으면 응답자가 질문이라는 걸 바로 알아요.',fix:t+'?',act:'title'})}
     if(hasOpts(q.type)){const o=(q.opts||[]).map(x=>String(x).trim()).filter(Boolean);
       /* 숫자 범위가 겹치거나 비는지 */
       const R=rangesOf(o).sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
@@ -6399,7 +6413,7 @@ function info26(s,P){
   /* 아래: 문항 점검 요약 + 지금 디자인 */
   const ck=checkQs(s).filter(x=>x.level!=='gray'),th=TH(s.theme),ly=(LAYOUTS.find(l=>l.id===s.layout)||LAYOUTS[0]);
   P.insertAdjacentHTML('beforeend','<div class="bt26"><div class="cka26"><div class="pv26-h"><b>'+ic('shield',15)+'문항 점검</b><span>'+(ck.length?'고쳐 볼 곳 '+ck.length+'군데':'고칠 곳이 없어요')+'</span><button class="pv26-go" data-a="ck" type="button">자세히 ›</button></div>'+
-    (ck.length?ck.slice(0,3).map(x=>'<p><em>Q'+x.no+'</em>'+esc(x.kind)+'<span>'+esc(x.why)+'</span></p>').join(''):['답을 한쪽으로 미는 유도 질문이 없어요','겹치거나 빠진 숫자 범위가 없어요','모든 질문이 물음표로 끝나요'].map(x=>'<p class="ok26">'+ic('check',14)+x+'</p>').join(''))+'</div>'+
+    (ck.length?ck.slice(0,3).map(x=>'<p><em>Q'+x.no+'</em>'+esc(x.kind)+'<span>'+esc(x.why)+'</span></p>').join(''):['답을 한쪽으로 미는 유도 질문이 없어요','겹치거나 빠진 숫자 범위가 없어요','묻는 문장에는 물음표가 잘 붙어 있어요'].map(x=>'<p class="ok26">'+ic('check',14)+x+'</p>').join(''))+'</div>'+
     '<div class="thb26"><span class="thv26" style="background:'+(th.cover?'url(\''+th.cover+'\') center/cover':th.ac)+'"></span><div><b>'+esc(th.name)+' 디자인</b><span>'+esc(ly.name)+' · '+esc(th.tag||'')+'</span></div><button class="btn sm" data-a="th" type="button">디자인 바꾸기</button></div></div>');
   $('[data-a=ck]',P).onclick=()=>checkSheet(s);$('[data-a=th]',P).onclick=()=>openThemes();
 }
@@ -6519,6 +6533,25 @@ deco26=function(){_deco27();const s=S(state.sid),B=$('#blocks');if(!s||!B)return
       $$('button',box).forEach(b=>b.onclick=e=>{e.stopPropagation();touch();q.max=Math.min(10,Math.max(3,MX5(q)+(+b.dataset.d)));draw();if(pvCtl)pvCtl.goto(s.qs.indexOf(q));pv26()})};
     draw();const old=[...el.children].find(c=>c!==top&&c.classList&&!c.classList.contains('bot')&&!c.classList.contains('hdl')&&/★/.test(c.textContent));
     if(old)old.replaceWith(box);else top.after(box)})};
+
+/* ---- 로그아웃이면 알림 0개·내역 숨김 ---- */
+const isGuest27=()=>!(typeof AUTH!=='undefined'&&AUTH.user);
+const _newResp27=newResp;newResp=function(){return isGuest27()?[]:_newResp27.apply(this,arguments)};
+const _openBell27=openBell;openBell=function(a){if(!isGuest27())return _openBell27(a);
+  const m=menu(a,[],{alignRight:true});m.classList.add('notif');m.dataset.keep=1;
+  m.innerHTML='<div class="nb27">'+ic('bell',22)+'<b>로그인하면 알림이 와요</b><span>새 응답이 들어오면 여기에서 바로 알려 드려요.</span></div>'};
+(function(){let g=null;setInterval(()=>{const now=isGuest27();if(now!==g){g=now;if(typeof bellBadge==='function')bellBadge();const b=$('#sBell .bdg');if(b)b.style.display=now?'none':''}},700)})();
+
+/* ---- 휴대폰 미리보기: 아이폰 18 Pro Max (화면 440×956pt) 비율 그대로, 화면에 맞게 줄여서 ---- */
+function fitPhone27(){
+  const st=$('#rsStage'),ph=st&&$('.phone',st),sc=ph&&$('.scr',ph);if(!sc)return;
+  const avail=Math.min(st.clientHeight-130,700),bz=10,k=Math.max(.45,(avail-bz*2)/956);
+  ph.style.setProperty('width',(440*k+bz*2)+'px','important');ph.style.setProperty('height',(956*k+bz*2)+'px','important');ph.style.padding=bz+'px';ph.style.borderRadius=(56*k+bz)+'px';
+  sc.style.cssText='width:440px!important;height:956px!important;transform:scale('+k+');transform-origin:0 0;border-radius:'+(56)+'px;position:absolute;left:'+bz+'px;top:'+bz+'px';
+  const isl=$('.isl',ph);if(isl){isl.style.cssText='position:absolute;z-index:3;left:50%;top:'+(bz+11*k)+'px;width:'+(125*k)+'px;height:'+(37*k)+'px;transform:translateX(-50%);border-radius:99px;background:#0B0B0C'}
+  const cap=$('.rs-cap',st);if(cap)cap.textContent='아이폰 18 Pro Max 화면(440×956) 기준이에요 · 실제 휴대폰으로 열려면 ‘휴대폰으로 열기’를 눌러 주세요';
+}
+(function(){setInterval(()=>{const st=$('#rsStage');if(st&&!st._o27b){st._o27b=1;new MutationObserver(()=>requestAnimationFrame(fitPhone27)).observe(st,{childList:true});fitPhone27()}},400);addEventListener('resize',()=>requestAnimationFrame(fitPhone27))})();
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
