@@ -2750,6 +2750,8 @@ body.guest25 #sBell .bdg,body.guest25 #bellN{display:none!important}
 body.guest25 .hs22{display:none!important}
 #askI.g27{cursor:pointer}
 body.guest25 #side .sitem,body.guest25 .sc16:not(.sc16-new){display:none!important}
+.rs-stage .phone .rs:not(.at-intro):not(.at-done):not(.ly-chat) .body{display:flex;flex-direction:column;justify-content:center}
+.rs-stage .phone .rs:not(.ly-chat) .body > *{margin-top:0}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -6548,11 +6550,11 @@ const _openBell27=openBell;openBell=function(a){if(!isGuest27())return _openBell
 /* ---- 휴대폰 미리보기: 아이폰 18 Pro Max (화면 440×956pt) 비율 그대로, 화면에 맞게 줄여서 ---- */
 function fitPhone27(){
   const st=$('#rsStage'),ph=st&&$('.phone',st),sc=ph&&$('.scr',ph);if(!sc)return;
-  const avail=Math.min(st.clientHeight-130,700),bz=10,k=Math.max(.45,(avail-bz*2)/956);
-  ph.style.setProperty('width',(440*k+bz*2)+'px','important');ph.style.setProperty('height',(956*k+bz*2)+'px','important');ph.style.padding=bz+'px';ph.style.borderRadius=(56*k+bz)+'px';
-  sc.style.cssText='width:440px!important;height:956px!important;transform:scale('+k+');transform-origin:0 0;border-radius:'+(56)+'px;position:absolute;left:'+bz+'px;top:'+bz+'px';
+  const avail=Math.min(st.clientHeight-130,700),bz=10,k=Math.max(.45,(Math.min(avail,600)-bz*2)/720);
+  ph.style.setProperty('width',(380*k+bz*2)+'px','important');ph.style.setProperty('height',(720*k+bz*2)+'px','important');ph.style.padding=bz+'px';ph.style.borderRadius=(56*k+bz)+'px';
+  sc.style.cssText='width:380px!important;height:720px!important;transform:scale('+k+');transform-origin:0 0;border-radius:'+(56)+'px;position:absolute;left:'+bz+'px;top:'+bz+'px';
   const isl=$('.isl',ph);if(isl){isl.style.cssText='position:absolute;z-index:3;left:50%;top:'+(bz+11*k)+'px;width:'+(125*k)+'px;height:'+(37*k)+'px;transform:translateX(-50%);border-radius:99px;background:#0B0B0C'}
-  const cap=$('.rs-cap',st);if(cap)cap.textContent='아이폰 18 Pro Max 화면(440×956) 기준이에요 · 실제 휴대폰으로 열려면 ‘휴대폰으로 열기’를 눌러 주세요';
+  const cap=$('.rs-cap',st);if(cap)cap.textContent='휴대폰에서 이렇게 보여요 · 실제 휴대폰으로 열려면 ‘휴대폰으로 열기’를 눌러 주세요';
 }
 (function(){setInterval(()=>{const st=$('#rsStage');if(st&&!st._o27b){st._o27b=1;new MutationObserver(()=>requestAnimationFrame(fitPhone27)).observe(st,{childList:true});fitPhone27()}},400);addEventListener('resize',()=>requestAnimationFrame(fitPhone27))})();
 
