@@ -2748,6 +2748,7 @@ body.guest25 #sBell .bdg,body.guest25 #bellN{display:none!important}
 .af27 dd a{color:var(--ac,#D97757);text-decoration:none;font-weight:700}
 .anote{white-space:nowrap}
 body.guest25 .hs22{display:none!important}
+#askI.g27{cursor:pointer}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -6570,6 +6571,16 @@ if(typeof drawHomeList==='function')drawHomeList=hideList27(drawHomeList);
 (function(){let g=null;setInterval(()=>{const now=isGuest27();if(now===g)return;g=now;
   if(now&&(state.view==='edit'||state.view==='results'))_go27('home');
   renderSide();if(state.view==='home')renderHome()},600)})();
+
+/* ---- 로그아웃 상태: 홈에서 문항 만들기 자체를 막기 (입력·버튼 모두) ---- */
+const GATE_SEL27='#askB,#cNew,#cBlank,.sc22,#rNew,.sc16-new,#sNew,#sAdd';
+document.addEventListener('click',e=>{if(!isGuest27())return;const b=e.target.closest(GATE_SEL27);if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();loginGate27()},true);
+document.addEventListener('keydown',e=>{if(!isGuest27())return;
+  if(e.target&&e.target.id==='askI'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();loginGate27()}
+  else if((e.key==='n'||e.key==='N')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.isContentEditable)){e.stopImmediatePropagation();e.preventDefault();loginGate27()}},true);
+setInterval(()=>{const t=$('#askI');if(!t)return;const g=isGuest27();const want=g?'Google로 로그인하면 주제만 적어도 AI가 문항을 만들어 드려요':'어떤 설문을 만들까요? 주제를 적으면 AI가 문항을 만들어 드려요';if(t.placeholder!==want)t.placeholder=want;t.readOnly=g;t.classList.toggle('g27',g)},500);
+document.addEventListener('mousedown',e=>{if(isGuest27()&&e.target.id==='askI'){e.preventDefault();loginGate27()}},true);
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
