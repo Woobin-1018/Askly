@@ -2573,6 +2573,108 @@ body:has(.view.ed.t16) .toast{bottom:104px}
   .thsheet .thg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .thsheet .thc-d{white-space:normal}
 }
+/* v26 · 로그아웃이면 응답 상태 표시 숨김 */
+body.guest25 .sc16-st,body.guest25 #stC,body.guest25 .stc,body.guest25 .sc-st,body.guest25 .cv-st,body.guest25 .hs22 span:has(.dot22){display:none!important}
+
+/* v26 · 만들기 카드 (Google 설문지·Typeform 참고) */
+.view.ed.t16 .blk.sel{position:relative}
+.view.ed.t16 .blk.sel::before{content:"";position:absolute;left:-40px;top:6px;bottom:6px;width:4px;border-radius:0 4px 4px 0;background:var(--ac,#D97757)}
+.opt .mk.k26{width:26px;height:26px;border:1.5px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--t3);background:var(--card,#fff);letter-spacing:0;transition:background .15s,color .15s,border-color .15s}
+.opt .mk.k26.rd{border-radius:7px}
+.opt:focus-within .mk.k26{background:var(--ac,#D97757);border-color:var(--ac,#D97757);color:#fff}
+.opt:hover .mk.k26{border-color:var(--t4)}
+.addrow26{display:flex;align-items:center;gap:12px}
+.addrow26 .addopt{flex:1;width:auto}
+.or26{font-size:13px;color:var(--t3);font-weight:600;flex:none}
+.etc26{flex:none;height:48px;padding:0 18px;border-radius:14px;font-size:14px;font-weight:700;color:var(--ac,#D97757);background:var(--ac-l,rgba(217,119,87,.1))}
+.etc26:hover{filter:brightness(.97)}
+.blk .bot .ib26{display:inline-flex;align-items:center;gap:2px;margin-left:auto}
+.blk .bot .lt25 ~ .ib26{margin-left:6px}
+.blk .bot .ib26 .icon-btn{width:34px;height:34px;border-radius:10px;color:var(--t3);display:grid;place-items:center}
+.blk .bot .ib26 .icon-btn:hover{background:var(--sub-bg);color:var(--t1)}
+.blk .bot .ib26 .icon-btn[data-a=del]:hover{color:var(--red,#F04452)}
+.blk .bot .sep26{width:1px;height:20px;background:var(--line);margin:0 6px}
+.blk .bot .ib26 ~ .kb{margin-left:0!important}
+
+/* v26 · 이 문항에 모인 답 */
+#pv26{margin:18px 0 0 48px;padding:14px 16px;border-radius:16px;background:var(--sub-bg,#F2F4F6);overflow:hidden}
+#pv26[hidden]{display:none}
+.pv26-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pv26-h b{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--t1)}
+.pv26-h b svg{color:var(--ac,#D97757)}
+.pv26-h span{font-size:12.5px;font-weight:600;color:var(--t3)}
+.pv26-go{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--t2);padding:4px 8px;border-radius:8px}
+.pv26-go:hover{background:var(--card);color:var(--t1)}
+.pr26{display:grid;grid-template-columns:22px minmax(0,160px) 1fr 44px;align-items:center;gap:10px;height:26px;margin-top:4px}
+.pk26{width:20px;height:20px;border-radius:6px;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--t3)}
+.pr26.top .pk26{background:var(--ac,#D97757);color:#fff}
+.pl26{font-size:13px;font-weight:600;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt26{height:8px;border-radius:99px;background:var(--line2,#E9E5DD);overflow:hidden}
+.pt26 i{display:block;height:100%;border-radius:99px;background:var(--t4,#C9C2B8)}
+.pr26.top .pt26 i{background:var(--ac,#D97757)}
+.pr26 b{font-size:13px;font-weight:800;color:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+.pm26{margin:6px 0 0 32px;font-size:12px;color:var(--t3);font-weight:600}
+.pv26-r{display:flex;align-items:flex-end;gap:22px}
+.pv26-big b{display:block;font-size:30px;font-weight:800;color:var(--t1);letter-spacing:-.02em;line-height:1}
+.pv26-big b small{font-size:14px;color:var(--t3);margin-left:3px;font-weight:700}
+.pv26-big span{font-size:12.5px;color:var(--t3);font-weight:600}
+.pc26{flex:1;display:flex;gap:6px;align-items:flex-end;height:64px}
+.pc26 span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.pc26 i{display:block;width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:var(--ac,#D97757);opacity:.85}
+.pc26 em{font-style:normal;font-size:11px;font-weight:700;color:var(--t3)}
+.pv26-t p{margin:0 0 6px;padding:9px 12px;border-radius:10px;background:var(--card);font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv26-e{display:flex;align-items:center;gap:18px}
+.sk26{width:160px;flex:none;display:grid;gap:7px}
+.sk26 i{display:block;height:9px;border-radius:99px;background:var(--line2,#E9E5DD)}
+.pv26-e p{margin:0;font-size:12.5px;line-height:1.55;color:var(--t3);font-weight:600}
+
+/* v26 · 문항 넣기 창 */
+.sheet.ts26{width:min(760px,calc(100vw - 48px))}
+.ts26 .tg16{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tsh26{margin:2px 0 10px;font-size:13px;font-weight:700;color:var(--t2)}
+.tsh26 span{margin-left:6px;font-weight:600;color:var(--t3);font-size:12px}
+.tg16 + .tsh26{margin-top:20px}
+.bk26{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bq26{display:grid;grid-template-columns:32px 1fr 24px;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:var(--sub-bg);transition:background .15s,transform .1s}
+.bq26 .lt16{grid-row:1/3;width:32px;height:32px;border-radius:9px}
+.bq26 b{font-size:13.5px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bq26 small{font-size:12px;font-weight:600;color:var(--t3)}
+.bq26 > i{grid-row:1/3;grid-column:3;color:var(--t4);display:grid;place-items:center}
+.bq26:hover{background:var(--line2)}.bq26:hover > i{color:var(--ac,#D97757)}
+.bq26:active{transform:scale(.985)}
+@media (max-height:820px){.ts26 .tt16{padding:12px 14px}.ts26 .tt16 small{display:none}}
+@media (max-width:640px){.ts26 .tg16{grid-template-columns:1fr 1fr!important}.bk26{grid-template-columns:1fr}#pv26{margin-left:0}}
+#pv26.in26{background:none;padding:0;margin:26px 0 0}
+.in26 .pv26-h{margin-bottom:12px}
+.ty26{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.tq26{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:14px;background:var(--sub-bg);font-size:13px;font-weight:700;color:var(--t1);transition:background .15s,transform .1s}
+.tq26 .lt16{width:36px;height:36px;border-radius:10px}
+.tq26:hover{background:var(--line2)}.tq26:active{transform:scale(.97)}
+.hint26{display:flex;align-items:center;gap:6px;margin:16px 0 0;font-size:12.5px;font-weight:600;color:var(--t3)}
+.hint26 svg{color:var(--ac,#D97757)}
+.sm26{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sm26 > div{padding:14px 16px;border-radius:14px;background:var(--sub-bg)}
+.sm26 b{display:block;font-size:24px;font-weight:800;color:var(--t1);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sm26 b small{font-size:13px;color:var(--t3);margin-left:2px;font-weight:700}
+.sm26 span{font-size:12.5px;font-weight:600;color:var(--t3)}
+.tb26{display:flex;gap:3px;height:10px;margin-top:16px;border-radius:99px;overflow:hidden}
+.tb26 i{display:block;height:100%}
+.tl26{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.tl26 span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--t2)}
+.tl26 i{width:8px;height:8px;border-radius:3px}
+.bt26{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.cka26,.thb26{padding:14px 16px;border-radius:14px;background:var(--sub-bg)}
+.cka26 .pv26-h{margin-bottom:8px}
+.cka26 p{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden}
+.cka26 p em{font-style:normal;flex:none;font-size:11.5px;font-weight:800;color:var(--orange,#E8880C);background:var(--orange-l,#FFF3E0);padding:2px 7px;border-radius:6px}
+.cka26 p span{font-weight:500;color:var(--t3);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.cka26 p.ok26{color:var(--green,#0F9D69);font-weight:600}
+.thb26{display:flex;flex-direction:column;gap:10px}
+.thv26{display:block;height:64px;border-radius:10px;border:1px solid var(--line)}
+.thb26 b{display:block;font-size:14px;font-weight:700;color:var(--t1)}
+.thb26 span:not(.thv26){font-size:12.5px;font-weight:600;color:var(--t3)}
+.thb26 .btn{align-self:flex-start}
+@media (max-height:820px){.thv26{height:40px}.bt26{margin-top:16px}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -6013,7 +6115,7 @@ function lint25(){
     const b=document.createElement('button');b.className='lt25 '+(top.level||'gray');b.type='button';b.dataset.k=key;b.title=L.map(x=>x.kind+': '+x.why).join('\n');
     b.innerHTML='<i></i>'+esc(top.kind)+(L.length>1?'<em>외 '+(L.length-1)+'개</em>':'');
     b.onclick=e=>{e.stopPropagation();checkSheet(s);setTimeout(()=>{const c=$$('.ck-item').find(x=>$('.ci-no',x)&&$('.ci-no',x).textContent==='Q'+(i+1));if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hit25')}},260)};
-    bot.insertBefore(b,$('.kb',bot)||null)});
+    bot.insertBefore(b,$('.ib26',bot)||$('.kb',bot)||null)});
   const eb=$('#eCheck');if(eb){const o=$('.ck25',eb);if(o)o.remove();const nn=items.filter(x=>x.level!=='gray').length;if(nn)eb.insertAdjacentHTML('beforeend','<span class="ck25">'+nn+'</span>')}
 }
 let _lt25T=0;const lintSoon=()=>{clearTimeout(_lt25T);_lt25T=setTimeout(lint25,450)};
@@ -6131,6 +6233,111 @@ addEventListener('resize',()=>{clearTimeout(window._ql25);window._ql25=setTimeou
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitSide();fitTiles25()})})();
 /* 표·목록에서 말줄임된 칸은 마우스를 올리면 전체 내용을 보여 줘요 */
 document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('#tblBox td,#tblBox th,.ti17-q,.sname .tt,.hb17-l');if(c&&!c.title&&c.scrollWidth>c.clientWidth+1)c.title=c.textContent.trim()},{passive:true});
+
+/* ========= v26 · 로그아웃 상태 문구 숨김 + 만들기 화면 보강 (Google 설문지·Typeform·Tally 참고) ========= */
+
+/* ---- 로그아웃(게스트)일 때는 실제로 응답을 받을 수 없으니 ‘응답 받는 중’ 같은 상태 표시를 숨김 ---- */
+(function(){const upd=()=>document.body.classList.toggle('guest25',!(typeof AUTH!=='undefined'&&AUTH.user));upd();setInterval(upd,800)})();
+
+/* ---- 문항 카드: 보기 글자 키(A·B·C), ‘기타’ 추가, 복제·삭제 아이콘 ---- */
+const KEY26='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function deco26(){
+  const s=S(state.sid),B=$('#blocks');if(!s||!B)return;
+  $$('.blk',B).forEach(el=>{const q=s.qs.find(x=>x.id===el.dataset.id);if(!q)return;
+    if(hasOpts(q.type))$$('.opt .mk',el).forEach((m,k)=>{m.textContent=KEY26[k]||'';m.classList.add('k26',q.type==='multi'?'sq':'rd')});
+    const add=$('.addopt',el);
+    if(add&&!$('.etc26',el)&&!(q.opts||[]).some(o=>/^기타/.test(String(o).trim()))){
+      const w=document.createElement('div');w.className='addrow26';add.replaceWith(w);w.appendChild(add);
+      w.insertAdjacentHTML('beforeend','<span class="or26">또는</span><button class="etc26" type="button">‘기타’ 추가</button>');
+      $('.etc26',w).onclick=()=>{touch();q.opts.push('기타');renderBlocks();toast('‘기타’ 보기를 넣었어요')}}
+    const bot=$('.bot',el);if(bot&&!$('.ib26',bot)){
+      const g=document.createElement('span');g.className='ib26';
+      g.innerHTML='<button class="icon-btn" data-a="copy" data-tip="문항 복제">'+ic('copy',17)+'</button><button class="icon-btn" data-a="del" data-tip="문항 삭제">'+ic('trash',17)+'</button><i class="sep26"></i>';
+      bot.insertBefore(g,$('.kb',bot));
+      $('[data-a=copy]',g).onclick=e=>{e.stopPropagation();const i=s.qs.indexOf(q);touch();const c=JSON.parse(JSON.stringify(q));c.id=uid();s.qs.splice(i+1,0,c);state.sel=c.id;renderBlocks();toast('문항을 복제했어요')};
+      $('[data-a=del]',g).onclick=e=>{e.stopPropagation();const i=s.qs.indexOf(q);touch();s.qs.splice(i,1);state.sel=(s.qs[i]||s.qs[i-1]||{}).id||'__info';renderBlocks();toast('문항을 지웠어요','실행 취소',undo,5000)};
+    }
+  });
+  pv26();requestAnimationFrame(pv26);setTimeout(pv26,260);
+}
+const _renderBlocks26=renderBlocks;
+renderBlocks=function(st){_renderBlocks26(st);deco26();if(typeof drawQList==='function')drawQList()};
+
+/* ---- 빈 아래쪽: 이 문항에 지금까지 모인 답 미리 보기 (Google 설문지 ‘응답’ 탭을 카드 안으로) ---- */
+function pv26(){
+  const s=S(state.sid),doc=$('.view.ed.t16 .doc');if(!s||!doc)return;
+  let P=$('#pv26');if(!P){P=document.createElement('section');P.id='pv26';const nav=$('#qnav16',doc);doc.insertBefore(P,nav||null)}
+  const q=s.qs.find(x=>x.id===state.sel);
+  if(state.sel==='__info'||!q){info26(s,P);return}
+  P.hidden=false;P.innerHTML='';
+  /* 남은 높이만큼만 그림 */
+  const nav=$('#qnav16',doc),top=P.getBoundingClientRect().top,bot=nav?nav.getBoundingClientRect().top:doc.getBoundingClientRect().bottom-26;
+  const z=parseFloat(getComputedStyle(document.body).zoom)||1,room=(bot-top)/z-22;
+  if(room<92){P.hidden=true;return}
+  const F=filtered(s),A=answered(F,q),n=A.length;
+  const head='<div class="pv26-h"><b>'+ic('chart',15)+'이 문항에 모인 답</b><span>'+(n?n+'명 답함':'아직 없음')+'</span>'+(n?'<button class="pv26-go" type="button">결과에서 자세히 보기 ›</button>':'')+'</div>';
+  const rows=Math.max(1,Math.floor((room-52)/30));let body='';
+  if(!n){body='<div class="pv26-e"><div class="sk26"><i style="width:72%"></i><i style="width:48%"></i><i style="width:30%"></i></div><p>응답이 들어오면 여기에서 바로 결과가 보여요.<br>미리 보려면 위쪽 「응답 화면」에서 직접 답해 보세요.</p></div>'}
+  else if(hasOpts(q.type)){const R=rqRows(q,s,F,s.res),mx=Math.max(...R.map(r=>r.p),1);
+    body='<div class="pv26-b">'+R.slice(0,rows).map((r,i)=>'<div class="pr26'+(i===0?' top':'')+'"><span class="pk26">'+(KEY26[q.opts.indexOf(r.k)]||'')+'</span><span class="pl26">'+esc(r.k)+'</span><span class="pt26"><i style="width:'+(r.p/mx*100).toFixed(1)+'%"></i></span><b>'+Math.round(r.p)+'%</b></div>').join('')+(R.length>rows?'<p class="pm26">외 '+(R.length-rows)+'개 보기</p>':'')+'</div>'}
+  else if(q.type==='rating'||q.type==='nps'){const v=A.map(r=>r.a[q.id]),mxv=q.type==='nps'?10:5,mn=q.type==='nps'?0:1,c={};v.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c),1);
+    const big=q.type==='nps'?(()=>{const p=v.filter(x=>x>=9).length,d=v.filter(x=>x<=6).length;return Math.round((p-d)/v.length*100)+'<small>점</small>'})():(avg(v).toFixed(1)+'<small>/ 5</small>');
+    body='<div class="pv26-r"><div class="pv26-big"><b>'+big+'</b><span>'+(q.type==='nps'?'추천 점수':'평균')+'</span></div><div class="pc26">'+Array.from({length:mxv-mn+1},(_,i)=>{const k=i+mn;return '<span><i style="height:'+Math.max(4,(c[k]||0)/m*100)+'%"></i><em>'+k+'</em></span>'}).join('')+'</div></div>'}
+  else{const T=A.map(r=>String(r.a[q.id])).filter(Boolean).slice(-Math.max(1,Math.min(3,rows-1))).reverse();
+    body='<div class="pv26-t">'+T.map(t=>'<p>“'+esc(t)+'”</p>').join('')+'</div>'}
+  P.innerHTML=head+body;
+  const g=$('.pv26-go',P);if(g)g.onclick=()=>{go('results',s.id);setTimeout(()=>goTab(S(s.id),q.id),350)};
+}
+(function(){let t=0;const go=()=>{const B=$('#blocks');if(B&&!B._o26){B._o26=1;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(pv26,40)}).observe(B,{attributes:true,subtree:true,attributeFilter:['class']})}};
+  setInterval(go,700);addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(pv26,120)});
+  document.addEventListener('input',e=>{if(e.target.closest('#blocks')){clearTimeout(t);t=setTimeout(pv26,300)}})})();
+
+/* ---- 문항 넣기 창: 자주 쓰는 문항 바로 넣기 (SurveyMonkey 문항 은행·Typeform 템플릿 참고) ---- */
+const BANK26=[
+  {t:'single',ti:'몇 학년인가요?',o:['1학년','2학년','3학년','4학년 이상']},
+  {t:'rating',ti:'전반적으로 얼마나 만족하시나요?'},
+  {t:'single',ti:'얼마나 자주 이용하나요?',o:['거의 매일','주 3~4회','주 1~2회','거의 안 해요']},
+  {t:'nps',ti:'친구에게 얼마나 추천하고 싶나요?'},
+  {t:'multi',ti:'어떤 경로로 알게 되었나요?',o:['친구·선배','학과 공지','SNS','포스터','기타']},
+  {t:'single',ti:'다음에도 참여할 생각이 있나요?',o:['꼭 참여할래요','아마 참여할 것 같아요','잘 모르겠어요','참여하지 않을 것 같아요']},
+  {t:'short',ti:'가장 좋았던 점은 무엇인가요?'},
+  {t:'long',ti:'더 바라는 점이 있다면 자유롭게 적어 주세요.'}];
+const _typeSheet26=typeSheet;
+typeSheet=function(onPick){
+  _typeSheet26(onPick);
+  const sh=$$('.sheet').filter(x=>$('.tg16',x)).pop();if(!sh)return;sh.classList.add('ts26');
+  $('.tg16',sh).insertAdjacentHTML('beforebegin','<p class="tsh26">빈 문항으로 시작하기</p>');
+  $('.tg16',sh).insertAdjacentHTML('afterend','<p class="tsh26">자주 쓰는 문항 바로 넣기 <span>눌러서 바로 추가돼요 · 넣은 뒤 고칠 수 있어요</span></p><div class="bk26">'+BANK26.map((b,i)=>{const T=TYPES[b.t];return '<button class="bq26" data-i="'+i+'"><span class="lt16 tint-'+T.c+'">'+ic(T.ic,16)+'</span><b>'+esc(b.ti)+'</b><small>'+T.name+(b.o?' · 보기 '+b.o.length+'개':'')+'</small><i>'+ic('plus',15)+'</i></button>'}).join('')+'</div>');
+  $$('.bq26',sh).forEach(btn=>btn.onclick=()=>{const b=BANK26[+btn.dataset.i];const x=$('[data-x]',sh);x&&x.click();
+    setTimeout(()=>{addQ(b.t,b.ti);const s=S(state.sid),q=s.qs[s.qs.length-1];if(b.o){q.opts=b.o.slice();renderBlocks()}toast('‘'+b.ti+'’ 문항을 넣었어요')},140)});
+};
+
+/* ---- 설문 정보 화면: 문항이 없으면 첫 문항 넣기, 있으면 설문 한눈에 보기 ---- */
+function info26(s,P){
+  P.hidden=false;P.className='in26';
+  if(!s.qs.length){
+    P.innerHTML='<div class="pv26-h"><b>'+ic('plus',15)+'첫 문항을 넣어 볼까요?</b><span>종류를 고르거나, 자주 쓰는 문항을 바로 넣을 수 있어요</span></div>'+
+      '<div class="ty26">'+Object.entries(TYPES).map(([k,T])=>'<button class="tq26" data-k="'+k+'"><span class="lt16 tint-'+T.c+'">'+ic(T.ic,17)+'</span><b>'+T.name+'</b></button>').join('')+'</div>'+
+      '<p class="tsh26">자주 쓰는 문항</p><div class="bk26">'+BANK26.slice(0,6).map((b,i)=>{const T=TYPES[b.t];return '<button class="bq26" data-i="'+i+'"><span class="lt16 tint-'+T.c+'">'+ic(T.ic,16)+'</span><b>'+esc(b.ti)+'</b><small>'+T.name+'</small><i>'+ic('plus',15)+'</i></button>'}).join('')+'</div>'+
+      '<p class="hint26">'+ic('spark',14)+'주제만 적으면 위쪽 입력칸에서 AI가 문항을 한 번에 만들어 드려요.</p>';
+    $$('.tq26',P).forEach(b=>b.onclick=()=>addQ(b.dataset.k));
+    $$('.bq26',P).forEach(btn=>btn.onclick=()=>{const b=BANK26[+btn.dataset.i];addQ(b.t,b.ti);const q=s.qs[s.qs.length-1];if(b.o){q.opts=b.o.slice();renderBlocks()}});
+    return}
+  const n=s.qs.length,req=s.qs.filter(q=>q.req).length,mins=Math.max(1,Math.round(n*.4));
+  const cnt={};s.qs.forEach(q=>cnt[q.type]=(cnt[q.type]||0)+1);
+  const ORD=['single','multi','rating','nps','short','long'],SH=['var(--ac,#D97757)','#E79A7E','#F0BCA8','#C9B8AA','#B0A89F','#D8D1C8'];
+  const col=k=>SH[Math.max(0,ORD.indexOf(k))%SH.length];
+  P.innerHTML='<div class="pv26-h"><b>'+ic('chart',15)+'이 설문 한눈에</b><span>응답자가 보게 될 모습이에요</span></div>'+
+    '<div class="sm26"><div><b>'+n+'<small>개</small></b><span>문항</span></div><div><b>약 '+mins+'<small>분</small></b><span>예상 소요 시간</span></div><div><b>'+req+'<small>개</small></b><span>필수 문항</span></div><div><b>'+s.res.length+'<small>명</small></b><span>지금까지 응답</span></div></div>'+
+    '<div class="tb26">'+Object.keys(cnt).map(k=>'<i style="flex:'+cnt[k]+';background:'+col(k)+'" title="'+TYPES[k].name+' '+cnt[k]+'개"></i>').join('')+'</div>'+
+    '<div class="tl26">'+Object.keys(cnt).map(k=>'<span><i style="background:'+col(k)+'"></i>'+TYPES[k].name+' '+cnt[k]+'</span>').join('')+'</div>';
+  /* 아래: 문항 점검 요약 + 지금 디자인 */
+  const ck=checkQs(s).filter(x=>x.level!=='gray'),th=TH(s.theme),ly=(LAYOUTS.find(l=>l.id===s.layout)||LAYOUTS[0]);
+  P.insertAdjacentHTML('beforeend','<div class="bt26"><div class="cka26"><div class="pv26-h"><b>'+ic('shield',15)+'문항 점검</b><span>'+(ck.length?'고쳐 볼 곳 '+ck.length+'군데':'고칠 곳이 없어요')+'</span><button class="pv26-go" data-a="ck" type="button">자세히 ›</button></div>'+
+    (ck.length?ck.slice(0,3).map(x=>'<p><em>Q'+x.no+'</em>'+esc(x.kind)+'<span>'+esc(x.why)+'</span></p>').join(''):['답을 한쪽으로 미는 유도 질문이 없어요','겹치거나 빠진 숫자 범위가 없어요','모든 질문이 물음표로 끝나요'].map(x=>'<p class="ok26">'+ic('check',14)+x+'</p>').join(''))+'</div>'+
+    '<div class="thb26"><span class="thv26" style="background:'+(th.cover?'url(\''+th.cover+'\') center/cover':th.ac)+'"></span><div><b>'+esc(th.name)+' 디자인</b><span>'+esc(ly.name)+' · '+esc(th.tag||'')+'</span></div><button class="btn sm" data-a="th" type="button">디자인 바꾸기</button></div></div>');
+  $('[data-a=ck]',P).onclick=()=>checkSheet(s);$('[data-a=th]',P).onclick=()=>openThemes();
+}
 
 (function boot(){
   const m=location.hash.match(/^#r=(.+)$/);
